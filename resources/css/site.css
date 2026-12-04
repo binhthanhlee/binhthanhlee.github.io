@@ -189,7 +189,7 @@ details.earlier[open] summary { margin-bottom: 6px; }
 
 /* ---------- Publications ---------- */
 .pub { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: start; }
-.pub .thumb { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.pub .thumb { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; padding: 8px; }
 .pub .thumb img { display: block; width: 100%; height: auto; }
 .pub h3 { font-size: 17px; line-height: 1.4; margin: 0 0 6px; }
 .pub h3 a { color: var(--ink); text-decoration: none; }

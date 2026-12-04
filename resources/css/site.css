@@ -18,7 +18,7 @@
   --wash: #F2F5F9;
   --sans: 'Be Vietnam Pro', system-ui, sans-serif;
   --serif: 'Literata', Georgia, serif;
-  --measure: 680px;
+  --measure: 960px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,9 +43,9 @@ strong { font-weight: 600; }
 
 /* ---------- Top bar ---------- */
 .topbar { border-bottom: 1px solid var(--rule); }
-.topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+.topbar .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; }
 .topbar .home { font-family: var(--sans); font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; }
-.topbar nav { display: flex; gap: 26px; }
+.topbar nav { display: flex; gap: 28px; justify-self: center; }
 .topbar nav a { font-family: var(--sans); font-weight: 500; font-size: 14.5px; color: var(--ink-2); text-decoration: none; padding: 4px 0; }
 .topbar nav a:hover { color: var(--ink); }
 .topbar nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--link); }
@@ -158,3 +158,58 @@ footer .wrap { padding-top: 20px; padding-bottom: 48px; font-size: 14px; color: 
   main.wrap { padding: 0; }
   section { margin-top: 28px; break-inside: avoid; }
 }
+
+/* ---------- Home: two-column intro ---------- */
+.hero { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+.idcard { text-align: center; }
+.idcard img.photo { width: 240px; height: 240px; object-fit: cover; border-radius: 16px; display: block; margin: 0 auto 18px; }
+.idcard h1 { font-size: 28px; margin: 0 0 2px; }
+.idcard .en { font-size: 14.5px; color: var(--ink-2); margin: 0 0 10px; }
+.idcard .title { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0; }
+.idcard .org { font-size: 15px; margin: 0 0 14px; }
+.icons { display: flex; justify-content: center; gap: 14px; }
+.icons a { color: var(--ink); display: inline-flex; padding: 4px; border-radius: 6px; }
+.icons a:hover { color: var(--link); background: var(--wash); }
+.icons svg { width: 21px; height: 21px; }
+.about {
+  background: var(--wash); border: 1px solid var(--rule); border-radius: 16px;
+  padding: 26px 30px 10px;
+}
+.about h2 { font-size: 22px; margin-bottom: 14px; }
+.about p { font-size: 17px; line-height: 1.7; }
+.about .next { color: var(--ink-2); }
+
+/* ---------- News ---------- */
+.news { margin: 0; padding: 0; list-style: none; }
+.news li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 6px 0; }
+.news .when { padding-top: 4px; }
+details.earlier { margin-top: 8px; }
+details.earlier summary { cursor: pointer; font-family: var(--sans); font-size: 14px; color: var(--ink-2); }
+details.earlier[open] summary { margin-bottom: 6px; }
+
+/* ---------- Publications ---------- */
+.pub { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: start; }
+.pub .thumb { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.pub .thumb img { display: block; width: 100%; height: auto; }
+.pub h3 { font-size: 17px; line-height: 1.4; margin: 0 0 6px; }
+.pub h3 a { color: var(--ink); text-decoration: none; }
+.pub h3 a:hover { color: var(--link); }
+.pub .authors { font-size: 15.5px; margin: 0 0 2px; }
+.pub .authors u { text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
+.pub .venue { font-size: 14.5px; color: var(--ink-2); margin: 0 0 10px; }
+.pub .icons { justify-content: flex-start; gap: 10px; }
+.pub .icons a { font-family: var(--sans); font-size: 13.5px; gap: 6px; align-items: center; text-decoration: none; border: 1px solid var(--rule); padding: 4px 10px; }
+.pub .icons svg { width: 16px; height: 16px; }
+
+@media (max-width: 760px) {
+  .topbar .wrap { grid-template-columns: 1fr auto; }
+  .topbar nav { justify-self: end; }
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .idcard img.photo { width: 180px; height: 180px; }
+  .about { padding: 22px 20px 6px; }
+  .news li { grid-template-columns: 1fr; gap: 0; }
+  .pub { grid-template-columns: 1fr; gap: 14px; }
+  .pub .thumb { max-width: 360px; }
+}
+
+.wrap.narrow { max-width: 760px; }

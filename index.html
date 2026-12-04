@@ -46,43 +46,61 @@
 
   <main class="wrap">
 
-    <div class="profile">
-      <img src="resources/img/profile.jpg" alt="Portrait of Le Thanh Binh" width="120" height="120">
-      <div>
+    <div class="hero">
+      <div class="idcard">
+        <img class="photo" src="resources/img/profile.jpg" alt="Portrait of Le Thanh Binh" width="240" height="240">
         <h1 lang="vi">Lê Thanh Bình</h1>
-        <p class="en">Le Thanh Binh, Hanoi, Vietnam</p>
-        <p class="role">Senior Data Scientist, Cake by VPBank</p>
-        <p class="role muted">Applying for a master's in Data Engineering and AI, September 2027</p>
-        <p class="links">
-          <a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a>
-          <a href="cv/">CV (PDF)</a>
-          <a href="https://www.linkedin.com/in/hinetabi/">LinkedIn</a>
-          <a href="https://github.com/hinetabi">GitHub</a>
-        </p>
+        <p class="en">Le Thanh Binh</p>
+        <p class="title">Senior Data Scientist</p>
+        <p class="org">Cake by VPBank, Hanoi</p>
+        <div class="icons">
+          <a href="mailto:binhlethanhfptu@gmail.com" aria-label="Email" title="binhlethanhfptu@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+          <a href="cv/" aria-label="CV (PDF)" title="CV (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>
+          <a href="https://github.com/hinetabi" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="https://www.linkedin.com/in/hinetabi/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18.3H5.7V9.7h2.6v8.6zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11.3 9.7h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.6V9.7h2.5v1.2h.04a2.7 2.7 0 0 1 2.5-1.4c2.6 0 3.1 1.7 3.1 4v4.8z"/></svg></a>
+        </div>
       </div>
-    </div>
 
-    <div class="story">
-      <p>I'm Bình, a Senior Data Scientist at Cake by VPBank. I build credit scoring models and the data systems behind them.</p>
-      <p>Mathematics brought me here, from Vinh Phuc High School for the Gifted to AI at FPT University, where I graduated with a GPA of 9.00/10. At Coc Coc, Vietnam's local search engine, I built an embedding search service handling 7M requests a day, and learned that a model in production is a system.</p>
-      <p>At Cake, my models help decide whether a person can borrow. My application scoring models cut the credit card roll rate by 30% at a stable approval rate. The hardest problems are not inside the models: protecting personal data, keeping pipelines consistent, and keeping models fair after they go live. I learned data engineering on the job. Now I need its foundations: data warehousing, data governance and statistical learning.</p>
-      <p>I think most about new graduates, like many of my friends, who need financial support but have no credit history yet. I want to study whether alternative data can score them as well as credit bureau data, and stay fair in production. Then I plan to return to Vietnam's banking sector and lead data and AI work for credit risk.</p>
+      <div class="about">
+        <h2>About me</h2>
+        <p>I'm Bình, a Senior Data Scientist at Cake by VPBank. I build credit scoring models and the data systems behind them.</p>
+        <p>Mathematics brought me here, from Vinh Phuc High School for the Gifted to AI at FPT University, where I graduated with a GPA of 9.00/10. At Coc Coc, Vietnam's local search engine, I built an embedding search service handling 7M requests a day, and learned that a model in production is a system.</p>
+        <p>At Cake, my models help decide whether a person can borrow. My application scoring models cut the credit card roll rate by 30% at a stable approval rate. The hardest problems are not inside the models: protecting personal data, keeping pipelines consistent, and keeping models fair after they go live. I learned data engineering on the job. Now I need its foundations: data warehousing, data governance and statistical learning.</p>
+        <p>I think most about new graduates, like many of my friends, who need financial support but have no credit history yet. I want to study whether alternative data can score them as well as credit bureau data, and stay fair in production. Then I plan to return to Vietnam's banking sector and lead data and AI work for credit risk.</p>
+        <p class="next">I'm applying for a master's in Data Engineering and AI, starting September 2027.</p>
+      </div>
     </div>
 
     <section id="news">
       <h2>News</h2>
-      <ul class="list dated">
+      <ul class="news">
         <li><span class="when">Jul 2026</span><span>Promoted to Senior Data Scientist at Cake by VPBank.</span></li>
-        <li><span class="when">2025</span><span>Won Second Prize at Hack &lt;CX&gt; Together 2025, a banking hackathon (second of about 50 teams).</span></li>
+        <li><span class="when">2025</span><span>Won Second Prize at Hack &lt;CX&gt; Together 2025, a banking hackathon by BK Fintech (Hanoi University of Science and Technology) with Techcombank, second of about 50 teams.</span></li>
         <li><span class="when">Jun 2025</span><span>Joined Cake by VPBank, moving from search to credit scoring.</span></li>
-        <li><span class="when">Jun 2024</span><span>Graduated from FPT University with a GPA of 9.00/10 (Excellent).</span></li>
       </ul>
+      <details class="earlier">
+        <summary>Earlier news (2)</summary>
+        <ul class="news">
+          <li><span class="when">Jun 2024</span><span>Graduated from FPT University with a GPA of 9.00/10 (Excellent).</span></li>
+          <li><span class="when">Apr 2024</span><span>Joined Coc Coc as a Data Scientist in search and advertising.</span></li>
+        </ul>
+      </details>
     </section>
 
-    <section id="publication">
-      <h2>Publication</h2>
-      <p><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction</a><br>
-      <span class="small">Nguyen Ba Chuan, <strong>Le Thanh Binh</strong>, Phan Duy Hung. ICAISC 2024, Springer. From my graduation thesis. <a href="https://github.com/hinetabi/Pointer-Network">Code</a></span></p>
+    <section id="publications">
+      <h2>Publications</h2>
+      <article class="pub">
+        <a class="thumb" href="https://doi.org/10.1007/978-3-031-84353-2_3"><img src="resources/img/pointer-generator.svg" alt="Diagram: the model either generates a word or copies a rare word from the input" width="320" height="200"></a>
+        <div>
+          <h3><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction</a></h3>
+          <p class="authors">Nguyen Ba Chuan, <u>Le Thanh Binh</u>, Phan Duy Hung</p>
+          <p class="venue">International Conference on Artificial Intelligence and Soft Computing (ICAISC) 2024, Springer. From my graduation thesis.</p>
+          <div class="icons">
+            <a href="https://doi.org/10.1007/978-3-031-84353-2_3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Paper</a>
+            <a href="https://github.com/hinetabi/Pointer-Network"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+          </div>
+        </div>
+      </article>
     </section>
 
   </main>

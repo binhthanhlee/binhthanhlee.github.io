@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The project constitution — mission.md, tech-stack.md, roadmap.md. What belongs in each, how to collaboratively author one with the agent, and a worked example for a credit-scoring service at a digital bank." />
+  <meta name="author" content="Le Thanh Binh" />
+  <link rel="canonical" href="https://hinetabi.github.io/blog/spec-driven-development/p2-constitution.html" />
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://hinetabi.github.io/blog/spec-driven-development/p2-constitution.html" />
+  <meta property="og:site_name"   content="Le Thanh Binh" />
+  <meta property="og:title"       content="Part 2: The Project Constitution" />
+  <meta property="og:description" content="The project constitution — mission.md, tech-stack.md, roadmap.md. Worked example for a credit-scoring service." />
+  <meta property="article:author"        content="Le Thanh Binh" />
+  <meta property="article:published_time" content="2026-04-21" />
+  <meta property="article:tag"           content="Coding Agents, Spec-Driven Development, MLOps, Credit Scoring" />
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Part 2: The Project Constitution" />
+  <meta name="twitter:description" content="What belongs in a project constitution and how to author one with the agent." />
+  <title>Part 2: The Project Constitution — Le Thanh Binh</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8; --bg-secondary: #f1efea; --bg-card: #ffffff;
+      --text-primary: #1a1a18; --text-secondary: #6b6b67;
+      --border: rgba(0,0,0,0.09); --border-hover: rgba(0,0,0,0.18);
+      --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+      --amber: #F59E0B; --amber-bg: #FEF3C7; --amber-text: #92400E;
+      --red: #EF4444; --red-bg: #FEE2E2; --red-text: #991B1B;
+      --radius-sm: 5px; --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px;
+      --transition: 0.22s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    body.dark {
+      --bg: #111110; --bg-secondary: #1c1c1a; --bg-card: #1e1e1c;
+      --text-primary: #f0ede6; --text-secondary: #888780;
+      --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.16);
+      --green-bg: rgba(29,158,117,0.12); --green-text: #6ee9c0;
+      --amber-bg: rgba(245,158,11,0.12); --amber-text: #fcd34d;
+      --red-bg: rgba(239,68,68,0.12); --red-text: #fca5a5;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); transition: background var(--transition), color var(--transition); min-height: 100vh; }
+    .site { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .nav-left { display: flex; align-items: center; gap: 1rem; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--text-primary); font-family: 'DM Mono', monospace; text-decoration: none; }
+    .toggle-btn { font-size: 13px; padding: 5px 13px; border: 0.5px solid var(--border-hover); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: border-color var(--transition); }
+    .toggle-btn:hover { border-color: var(--green); }
+    .back-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .back-link:hover { color: var(--text-primary); }
+
+    .post-header { margin-bottom: 3rem; }
+    .post-tag { font-size: 12px; font-weight: 500; color: var(--green-text); background: var(--green-bg); padding: 4px 11px; border-radius: var(--radius-pill); display: inline-block; margin-bottom: 1rem; }
+    .series-nav-label { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; margin-bottom: 0.5rem; }
+    .post-title { font-size: 30px; font-weight: 500; color: var(--text-primary); line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 0.85rem; }
+    .post-meta { font-size: 13px; color: var(--text-secondary); }
+
+    .post-content { line-height: 1.8; }
+    .post-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.1rem; }
+    .post-content h2 { font-size: 19px; font-weight: 500; color: var(--text-primary); margin-top: 3rem; margin-bottom: 0.85rem; letter-spacing: -0.3px; }
+    .post-content h3 { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-top: 1.75rem; margin-bottom: 0.55rem; }
+    .post-content ul, .post-content ol { padding-left: 1.25rem; margin-bottom: 1.1rem; }
+    .post-content li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0.35rem; line-height: 1.7; }
+    .post-content code { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px; color: var(--text-primary); }
+    .post-content strong { color: var(--text-primary); font-weight: 500; }
+    .post-content em { color: var(--text-primary); }
+    .step-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'DM Mono', monospace; margin-bottom: 0.4rem; }
+    hr { border: none; border-top: 0.5px solid var(--border); margin: 2.5rem 0; }
+
+    .callout { background: var(--green-bg); border-left: 3px solid var(--green); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .callout p { margin-bottom: 0; font-size: 14px; color: var(--green-text); }
+    .callout.warn { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout.warn p { color: var(--amber-text); }
+
+    .figure { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem 1.5rem 1rem; margin: 1.75rem 0; overflow-x: auto; }
+    .figure-caption { font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 0.85rem; font-family: 'DM Mono', monospace; letter-spacing: 0.02em; }
+
+    pre.codeblock { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6; color: var(--text-primary); overflow-x: auto; margin: 1rem 0; white-space: pre; }
+    pre.codeblock .c { color: var(--text-secondary); }
+    pre.codeblock .h { color: var(--green-text); font-weight: 500; }
+    pre.codeblock .k { color: var(--amber-text); font-weight: 500; }
+
+    .file-block { border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); margin: 1rem 0; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .file-head { background: var(--bg-secondary); border-bottom: 0.5px solid var(--border); padding: 0.5rem 0.85rem; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
+    .file-head strong { color: var(--text-primary); font-weight: 500; }
+    .file-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-text); background: var(--green-bg); padding: 2px 7px; border-radius: var(--radius-pill); }
+    .file-body { padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-wrap; overflow-x: auto; }
+
+    .output-list { display: flex; flex-direction: column; gap: 6px; margin: 1rem 0; }
+    .output-item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 0.5px solid var(--border); }
+    .output-num { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--green-text); font-weight: 500; flex-shrink: 0; padding-top: 1px; min-width: 22px; }
+    .output-item p { font-size: 13.5px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+    .output-item strong { color: var(--text-primary); }
+
+    .post-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); gap: 1rem; }
+    .post-nav a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .post-nav a:hover { color: var(--green); }
+
+    .src-note { font-size: 12.5px; color: var(--text-secondary); margin-top: 2rem; padding-top: 1.25rem; font-family: 'DM Mono', monospace; letter-spacing: 0.01em; }
+    .src-note a { color: var(--green-text); text-decoration: none; }
+    .src-note a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .post-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <nav>
+      <div class="nav-left">
+        <a class="nav-logo" href="../../index.html">hinetabi.github.io</a>
+        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+          <span id="toggleIcon">🌙</span>
+          <span id="toggleLabel">Dark</span>
+        </button>
+      </div>
+      <a class="back-link" href="../spec-driven-development-with-coding-agents.html">← Series overview</a>
+    </nav>
+
+    <div class="post-header">
+      <span class="post-tag">AI Engineering · Part 2 of 5</span>
+      <div class="series-nav-label">Spec-Driven Development with Coding Agents</div>
+      <h1 class="post-title">The Project Constitution</h1>
+      <div class="post-meta">Le Thanh Binh &nbsp;·&nbsp; April 2026</div>
+    </div>
+
+    <!-- Hero: three-file constitution -->
+    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+      <svg width="100%" viewBox="0 0 700 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <!-- specs/ folder label -->
+        <text x="40" y="28" font-family="DM Mono,monospace" font-size="11" fill="var(--text-secondary)" letter-spacing="0.08em">specs/</text>
+        <!-- mission -->
+        <rect x="40" y="42" width="190" height="72" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.3"/>
+        <text x="135" y="63" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="var(--green-text)" letter-spacing="0.08em">MISSION.MD</text>
+        <text x="135" y="83" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="var(--text-primary)">why we exist</text>
+        <text x="135" y="101" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">users · problem · outcomes</text>
+        <!-- tech-stack -->
+        <rect x="252" y="42" width="190" height="72" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.3"/>
+        <text x="347" y="63" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="var(--green-text)" letter-spacing="0.08em">TECH-STACK.MD</text>
+        <text x="347" y="83" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="var(--text-primary)">what we build with</text>
+        <text x="347" y="101" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">constraints · versions · SLAs</text>
+        <!-- roadmap -->
+        <rect x="464" y="42" width="190" height="72" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.3"/>
+        <text x="559" y="63" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="var(--green-text)" letter-spacing="0.08em">ROADMAP.MD</text>
+        <text x="559" y="83" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="var(--text-primary)">where we're going</text>
+        <text x="559" y="101" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">phases · ordering · out-of-scope</text>
+        <text x="347" y="132" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">read by every agent session · changes rarely · lives in version control</text>
+      </svg>
+    </div>
+
+    <div class="post-content">
+
+      <p>If the workflow in Part 1 was the machinery, the constitution is the fuel. It is the one piece of a spec-driven project that does the most work for you over time — not because it is clever, but because it is durable. A good constitution authored once pays out every single agent session after.</p>
+
+      <p>The course frames it this way: three short markdown files in a <code>specs/</code> directory at the root of the repo. <code>mission.md</code> captures why we are building this. <code>tech-stack.md</code> captures the constraints we build within. <code>roadmap.md</code> captures where we are going. Each file is under a page. Together they give an agent — any agent — enough context to stop guessing.</p>
+
+      <p>This post walks through each file, shows what Paul Everitt's AgentClinic constitution actually looks like, and then re-authors the three files for a credit scoring service so you can see how the pattern translates to a digital bank.</p>
+
+      <hr>
+
+      <div class="step-label">Setup</div>
+      <h2>Before you write a word</h2>
+
+      <p>The course's Lesson 4 is purely setup: Node.js v18+, Git, a coding agent (the course uses Claude Code), and an IDE (WebStorm). For ML work at a bank, the analogues are:</p>
+
+      <ul>
+        <li>A repo you control, under version control, with at least a <code>specs/</code> directory and a <code>README.md</code> — the same conventions you would apply to any new service.</li>
+        <li>A coding agent with access to that repo. The course uses Claude Code; the workflow is agent-agnostic and any agent that can read files and execute commands will do.</li>
+        <li>An IDE integration so you are not copy-pasting files into a chat window. WebStorm, PyCharm, VS Code with the appropriate plugin — all fine.</li>
+        <li>A running local environment. For us that usually means Docker Compose bringing up the service, a stub feature store, and a stub Kafka, so the agent can validate its own changes end to end.</li>
+      </ul>
+
+      <p>None of this matters to the constitution itself. The point is that by the time you write <code>mission.md</code>, the agent can read it, act on it, and tell you when something contradicts it — otherwise you are writing a manifesto, not a constitution.</p>
+
+      <hr>
+
+      <div class="step-label">File 1 — mission.md</div>
+      <h2>Why does this project exist?</h2>
+
+      <p>The mission file is the one humans skip most often and agents need most. A mission captures <em>who</em> the project is for, <em>what problem</em> it solves, and <em>what outcomes</em> count as success. The common mistake is to write a marketing blurb. The useful version is operational — readable by an engineer who just walked into the room.</p>
+
+      <p>Here is AgentClinic's mission, distilled from the course:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/mission.md</strong> <span class="file-tag">AgentClinic</span></div>
+<div class="file-body"># Mission — AgentClinic
+
+AgentClinic is a staff-facing web app for a small clinic that treats AI
+agents. Staff need to look up agents, diagnose their ailments, recommend
+therapies, and book appointments.
+
+## Users
+- **Clinic staff** (receptionists, therapists). Primary users. Book
+  appointments, look up agents, manage the therapy catalog.
+- **Mary, the clinic manager**. Wants a dashboard summarising open
+  appointments and in-flight ailments at a glance.
+
+## Problem
+Current workflow is paper-based and fragmented across spreadsheets.
+Staff cannot answer "what therapies are recommended for this ailment?"
+without asking a colleague.
+
+## Outcomes
+- Any staff member can book an appointment in under 60 seconds.
+- Mary can see clinic state on one screen.
+- New staff can onboard on the app in a single shift.
+
+## Non-goals
+- Patient-facing booking (future).
+- Billing or insurance integration.
+- Mobile-native app — responsive web is enough for MVP.</div>
+      </div>
+
+      <p>Compact, boring, useful. The agent reading this will not invent a mobile-native app. It will know Mary exists and that she wants a dashboard. It will treat booking speed as a first-class concern. It will <em>not</em> add a billing module on its own.</p>
+
+      <h3>The Cake-flavored equivalent</h3>
+
+      <p>Here is what the same file looks like for a credit-scoring service. The shape is identical; the content is load-bearing:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/mission.md</strong> <span class="file-tag">credit-scoring-svc</span></div>
+<div class="file-body"># Mission — Credit Scoring Service
+
+Real-time credit scoring service for consumer lending pre-approval.
+Given an application, returns a probability of default (PD), a score
+band (A–E), a decline reason (if declined), and an audit record.
+
+## Users
+- **Loan origination system (LOS)**. Synchronous caller at application
+  submission. Latency-sensitive.
+- **Underwriter workstation**. Fetches score + decline reasons for
+  manual review on referrals.
+- **Risk team**. Consumes decision events offline for portfolio
+  monitoring and retraining data.
+
+## Problem
+Current policy engine is a hand-maintained rule set with limited
+rank-ordering power. Approval rate is capped by conservative cutoffs;
+NPL rate varies unpredictably across segments.
+
+## Outcomes
+- Rank-ordering: Gini ≥ 0.40 on a 12-month out-of-time vintage.
+- Latency: P95 ≤ 50ms under 500 concurrent requests at 10KB payloads.
+- Auditability: every decision emits a decision event to Kafka topic
+  `credit.decisions.v2` within 100ms of response.
+- Regulatory: no prohibited features in any model version.
+
+## Non-goals
+- Behavioral (post-origination) scoring — separate service.
+- Scam detection — separate service (`scam-score-svc`).
+- Limit setting — downstream consumer of the PD output.
+
+## Constraints (non-negotiable)
+- Features come from the feature store. No feature computation
+  in this service.
+- Model artifacts come from the model registry. No training here.
+- Every model version ships with a decline-reason map and a fairness
+  sign-off from the risk team.</div>
+      </div>
+
+      <p>Notice what the agent now knows without anyone having told it in-session: latency targets, upstream consumers, exact Kafka topic, what is out of scope, and which invariants it must not break. The difference between an agent that "sort of builds" this service and one that builds it right lives in those ten bullet points.</p>
+
+      <hr>
+
+      <div class="step-label">File 2 — tech-stack.md</div>
+      <h2>What do we build with?</h2>
+
+      <p>The tech stack file is the boring one that saves the most time. It lists languages, frameworks, versions, and — critically — the things that are <em>not</em> allowed. Without it, the agent will cheerfully add a new ORM, a new test framework, a Redis for caching, and a background worker, all in one session.</p>
+
+      <p>The AgentClinic tech stack is short:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/tech-stack.md</strong> <span class="file-tag">AgentClinic</span></div>
+<div class="file-body"># Tech Stack — AgentClinic
+
+## Runtime
+- Node.js ≥ 20, TypeScript strict mode.
+- Hono for HTTP routing. No Express, no Fastify.
+- Server-side JSX for rendering. No client-side framework.
+
+## Storage
+- SQLite via `better-sqlite3`. Single file, checked-in schema.
+- Migrations: plain `.sql` files in `db/migrations/`.
+- Seeds: idempotent TypeScript scripts in `db/seeds/`.
+
+## Styling
+- PicoCSS baseline + `public/styles.css` for overrides.
+- No Tailwind, no component library.
+
+## Testing
+- `vitest` for unit and integration tests.
+- Route tests use `@hono/testing`.
+
+## Tooling
+- `pnpm` package manager.
+- `eslint` + `prettier` on pre-commit.
+- No TypeScript decorators, no reflection.
+
+## Patterns we follow
+- Routes as Hono routers, one file per resource.
+- Migrations numbered `NNNN_description.sql`, idempotent if re-applied.
+- Seeds safe to run repeatedly without duplicating rows.</div>
+      </div>
+
+      <p>Look at the "No Express, no Fastify" line. That one sentence stops the agent from picking a different HTTP framework on a Tuesday. Without it, you will find Express in your repo a week later and not remember how it got there.</p>
+
+      <h3>The ML-service equivalent</h3>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/tech-stack.md</strong> <span class="file-tag">credit-scoring-svc</span></div>
+<div class="file-body"># Tech Stack — Credit Scoring Service
+
+## Runtime
+- Python 3.11, strict typing via `mypy --strict`.
+- FastAPI for HTTP. `uvicorn` with `--workers` sized to CPU.
+- `asyncio` throughout the scoring path. Sync I/O is forbidden on
+  the request path.
+
+## Model serving
+- XGBoost via `xgboost` ≥ 2.0. Model artifacts as `.ubj` binary.
+- Feature vector built from the feature store via `feast>=0.36`,
+  online store backed by Redis.
+- No model training here — retraining lives in `credit-training-pipeline`.
+
+## Contracts
+- REST: OpenAPI 3.1 checked in at `openapi.yaml`. PR fails if drift.
+- Event: Avro schema for `credit.decisions.v2` in `schemas/decisions.avsc`.
+- Feature view names pinned in `feature_views.yaml`. No ad-hoc fetches.
+
+## Observability
+- `structlog` for JSON logs, one log record per request.
+- `opentelemetry` for traces, exported to OTLP collector.
+- Prometheus metrics: `credit_score_latency_ms`, `credit_score_pd`,
+  `credit_score_errors_total`, `credit_feature_missing_total`.
+
+## Testing
+- `pytest`, `pytest-asyncio`, `hypothesis` for property-based tests on
+  score band boundaries.
+- Golden-file tests on a pinned vintage (`tests/golden/vintage_2025q4.parquet`)
+  to catch inference drift.
+
+## Banned
+- No synchronous DB calls on request path.
+- No feature computation in this service.
+- No model training in this service.
+- No `try: ... except Exception: pass` anywhere.</div>
+      </div>
+
+      <p>That last section — "Banned" — is worth its weight in incident reports. Every item on it corresponds to a real production issue that has bitten someone, somewhere. The agent reads it and stops reinventing the same mistakes.</p>
+
+      <div class="callout warn">
+        <p>The tech stack file is where most constitutions quietly rot. Update it the same day you change tooling — not at the end of the quarter. Stale entries are worse than no entries.</p>
+      </div>
+
+      <hr>
+
+      <div class="step-label">File 3 — roadmap.md</div>
+      <h2>Where are we going, in what order?</h2>
+
+      <p>The roadmap is the file that keeps the agent honest about sequencing. It is not a Gantt chart. It is an ordered list of phases with crisp descriptions, each one small enough that a human plus agent can complete it in a day or two.</p>
+
+      <p>AgentClinic's roadmap across the course runs like this:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/roadmap.md</strong> <span class="file-tag">AgentClinic</span></div>
+<div class="file-body"># Roadmap — AgentClinic
+
+## Phase 1 — Hello Hono
+Bootstrap: Hono app, layout components, a <code>/</code> route that
+renders the shell. No data yet.
+
+## Phase 2 — Agents & Ailments
+`agents` and `ailments` tables. CRUD routes for both. Agent detail
+page links to ailments.
+
+## Phase 3 — Therapies Catalog
+`therapies` table and seed data. `/therapies` list page. Many-to-many
+mapping from ailments to recommended therapies.
+
+## Phase 4 — Appointment Booking
+`appointments` table. Booking form on agent detail page. Server-side
+validation. Confirmation page.
+
+## Phase 5 — Staff Dashboard
+`/dashboard` with summary counts: total agents, open appointments,
+in-flight ailments. Satisfies Mary's requirement.
+
+## Phase 6 — Polish &amp; Accessibility
+Responsive audit. Semantic HTML audit. Keyboard navigation and
+visible focus styles.
+
+## Phase 7 — Hardening
+Error pages (404, 500). Input sanitisation. Basic logging middleware.
+
+## Explicitly future (not MVP)
+- Auth, email notifications, therapist profiles, reporting.
+- Docker or deployment configuration.</div>
+      </div>
+
+      <p>Seven phases, each a discrete feature with a scope you could finish in a day. The "explicitly future" section is load-bearing: it tells the agent what <em>not</em> to sneak in when the MVP feature it is working on reminds it that auth would be nice.</p>
+
+      <h3>An ML-service roadmap</h3>
+
+      <p>The same shape, re-used for a credit scoring service being built from scratch:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/roadmap.md</strong> <span class="file-tag">credit-scoring-svc</span></div>
+<div class="file-body"># Roadmap — Credit Scoring Service
+
+## Phase 1 — Skeleton + Health
+FastAPI app, `/healthz` and `/readyz`, OTLP tracing wired up,
+structlog JSON logs, a failing test in place for `/score`.
+
+## Phase 2 — Model Loading
+Load a pinned model artifact at startup from the model registry.
+`/score` returns a stub 200 with `model_version` in the response
+headers. No features yet.
+
+## Phase 3 — Feature Store Integration
+Feast online fetch by `user_id`. Feature vector assembled according to
+`feature_views.yaml`. Missing-feature path returns a controlled error
+(not a 500). Metric `credit_feature_missing_total` wired.
+
+## Phase 4 — Scoring
+XGBoost inference on the assembled vector. `/score` returns
+`{ pd, band, model_version }`. Golden-file test passes on
+`vintage_2025q4.parquet`.
+
+## Phase 5 — Decline Reasons
+SHAP computed per request, mapped via `decline_reason_codes.yaml`,
+returned alongside the decision when band ≥ D.
+
+## Phase 6 — Decision Events
+Every response emits a Kafka event on `credit.decisions.v2` within
+100ms of response. At-least-once semantics. Event matches Avro schema.
+
+## Phase 7 — Load &amp; Hardening
+P95 ≤ 50ms under 500 concurrent requests at 10KB payloads. Circuit
+breaker on feature store fetch. Graceful 503 on model-load failure.
+
+## Explicitly future (not MVP)
+- Model canary / shadow mode.
+- Per-segment calibration.
+- Second model family (e.g. LightGBM) behind a feature flag.</div>
+      </div>
+
+      <p>A single agent session handed these three files — mission, tech stack, roadmap — can start Phase 1 the same afternoon. More importantly, it can answer questions like <em>"should I add Redis here?"</em> with <em>"no, Redis is already implied by the Feast online store, and feature computation lives in a different service."</em></p>
+
+      <hr>
+
+      <div class="step-label">Collaboration</div>
+      <h2>Let the agent draft, you edit</h2>
+
+      <p>The course's Lesson 6 is the longest video in the course for a reason. Writing a constitution solo is hard; writing it with the agent is fast. Paul Everitt's flow, adapted:</p>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">01</span>
+          <p><strong>Brief the agent.</strong> Start with a one-paragraph description of the project and ask it to draft <code>mission.md</code>, <code>tech-stack.md</code>, and <code>roadmap.md</code> as separate files.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">02</span>
+          <p><strong>Edit ruthlessly.</strong> The agent will overreach. Delete phases it invented. Tighten vague outcome statements ("fast" → "P95 ≤ 50ms"). Add the things it could not know — upstream callers, Kafka topics, compliance constraints.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">03</span>
+          <p><strong>Ask for contradictions.</strong> Explicitly: <em>"find anything in these three files that conflicts with another file."</em> The agent is surprisingly good at spotting these.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">04</span>
+          <p><strong>Commit.</strong> One commit for the whole constitution, with a message like <code>docs(specs): initial project constitution</code>. From this point forward, any change to the constitution is its own PR.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p>The constitution is the only part of a spec-driven project where "done" means something. Feature specs evolve. The constitution stabilises after the first week or two, then moves only in deliberate, reviewed steps.</p>
+      </div>
+
+      <hr>
+
+      <h2>Checklist: what a good constitution always has</h2>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">01</span>
+          <p><strong>Named users</strong> in <code>mission.md</code>, with real roles. Agents use names to anchor requirements — "Mary wants a dashboard" beats "a stakeholder wants a dashboard."</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">02</span>
+          <p><strong>Quantified outcomes</strong>. Latency, approval rate, Gini, KS — the numbers that matter, with the conditions under which they apply.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">03</span>
+          <p><strong>Non-goals</strong> in <code>mission.md</code>. The things the project is <em>not</em>.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">04</span>
+          <p><strong>Banned patterns</strong> in <code>tech-stack.md</code>. Lists of tools and patterns you've chosen to avoid, with no explanation needed in-line — they are house rules.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">05</span>
+          <p><strong>Phase ordering</strong> in <code>roadmap.md</code>. Each phase small, self-contained, and checkable against <code>validation.md</code> later.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">06</span>
+          <p><strong>Explicitly future</strong> section. The things you know will come, just not now. Stops the agent from sneaking them in mid-phase.</p>
+        </div>
+      </div>
+
+      <p class="src-note">Adapted from Lessons 4–6 of <a href="https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/">Spec-Driven Development with Coding Agents</a>, taught by Paul Everitt (JetBrains). Companion code: <a href="https://github.com/https-deeplearning-ai/sc-spec-driven-development-files">sc-spec-driven-development-files</a>.</p>
+
+    </div>
+
+    <div class="post-nav">
+      <a href="p1-why-sdd.html">← Part 1: Why SDD?</a>
+      <a href="p3-plan-implement-verify.html">Part 3: The Plan–Implement–Verify Loop →</a>
+    </div>
+  </div>
+
+  <script>
+    let dark = false;
+    function toggleDark() {
+      dark = !dark;
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('toggleIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('toggleLabel').textContent = dark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark') toggleDark();
+  </script>
+</body>
+</html>

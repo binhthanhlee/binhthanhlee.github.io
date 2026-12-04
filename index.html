@@ -10,18 +10,20 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Le Thanh Binh — Data Scientist</title>
-  <meta name="description" content="Le Thanh Binh is a Data Scientist with 3+ years building production ML systems at scale — credit scoring, search relevance, NLP, and MLOps. Based in Vietnam." />
+  <title>Le Thanh Binh — Data Scientist · Credit Risk &amp; Data Engineering</title>
+  <meta name="description" content="Le Thanh Binh — Senior Data Scientist at Cake by VPBank (credit scoring, alternative data, data engineering). B.IT (AI), GPA 9.00/10, ICAISC 2024. Applying for an MSc in Data Engineering & AI, Sept 2027." />
   <meta name="author" content="Le Thanh Binh" />
   <link rel="canonical" href="https://hinetabi.github.io/" />
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://hinetabi.github.io/" />
   <meta property="og:site_name"   content="Le Thanh Binh" />
-  <meta property="og:title"       content="Le Thanh Binh — Data Scientist" />
-  <meta property="og:description" content="Data Scientist with 3+ years building production ML systems at scale — credit scoring, search relevance, NLP, and MLOps." />
+  <meta property="og:title"       content="Le Thanh Binh — Data Scientist · Credit Risk & Data Engineering" />
+  <meta property="og:description" content="Senior Data Scientist in credit risk & data engineering. GPA 9.00/10, ICAISC 2024 author, 4 years of industry experience. Applying for an MSc in Data Engineering & AI." />
+  <meta property="og:image"       content="https://hinetabi.github.io/resources/img/profile.jpg" />
   <meta name="twitter:card"        content="summary" />
-  <meta name="twitter:title"       content="Le Thanh Binh — Data Scientist" />
-  <meta name="twitter:description" content="Data Scientist with 3+ years building production ML systems at scale — credit scoring, search relevance, NLP, and MLOps." />
+  <meta name="twitter:image"       content="https://hinetabi.github.io/resources/img/profile.jpg" />
+  <meta name="twitter:title"       content="Le Thanh Binh — Data Scientist · Credit Risk & Data Engineering" />
+  <meta name="twitter:description" content="Senior Data Scientist in credit risk & data engineering. GPA 9.00/10, ICAISC 2024 author, 4 years of industry experience. Applying for an MSc in Data Engineering & AI." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -512,6 +514,7 @@
     /* RESPONSIVE */
     @media (max-width: 640px) {
       .site { padding: 0 1.25rem 4rem; }
+      nav { margin-bottom: 2rem; padding: 1.25rem 0; }
       .nav-links { display: none; }
       .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem 0; }
       .stat-num { font-size: 26px; }
@@ -526,7 +529,168 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+
+    /* ---------- SCHOLARSHIP PROFILE ADDITIONS ---------- */
+    .nav-links { gap: 1.15rem; }
+
+    .hero-sub + .hero-sub { margin-top: -0.75rem; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
+      font-family: var(--mono); font-size: 12px; color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+    .hero-meta a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+    .hero-meta a:hover { color: var(--green-text); border-color: var(--green); }
+
+    .stats { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .stat-num { font-size: 28px; }
+    .stat-num small { font-size: 15px; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+
+    .prose p { font-size: 15px; line-height: 1.75; color: var(--text-dim); margin-bottom: 1rem; }
+    .prose p strong { color: var(--text); font-weight: 500; }
+
+    .question {
+      border-left: 2px solid var(--green);
+      background: var(--bg-subtle);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.25rem 1.4rem;
+      margin: 0.5rem 0 1.75rem;
+    }
+    .question-label {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green-text); margin-bottom: 0.6rem;
+    }
+    .question p { font-size: 16px; line-height: 1.6; color: var(--text); font-weight: 500; letter-spacing: -0.01em; }
+    .question .note { font-size: 13px; color: var(--text-dim); font-weight: 400; margin-top: 0.7rem; line-height: 1.6; letter-spacing: 0; }
+
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.75rem; }
+    .pillar { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; }
+    .pillar-num { font-family: var(--mono); font-size: 11px; color: var(--green-text); margin-bottom: 0.45rem; }
+    .pillar-title { font-size: 14px; font-weight: 500; margin-bottom: 0.35rem; }
+    .pillar-text { font-size: 12.5px; color: var(--text-dim); line-height: 1.55; }
+
+    .goal {
+      display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start;
+      padding: 1rem 0 0; border-top: 1px solid var(--border);
+    }
+    .goal-tag {
+      font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.08em; padding-top: 3px; min-width: 76px;
+    }
+    .goal-text { font-size: 14px; color: var(--text-dim); line-height: 1.65; }
+    .goal-text strong { color: var(--text); font-weight: 500; }
+    .goal + .goal { margin-top: 0.9rem; }
+
+    /* Education */
+    .edu-grade {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      font-size: 12px; font-weight: 500; color: var(--green-text); background: var(--green-bg);
+      padding: 3px 9px; border-radius: var(--radius-pill); margin-left: 6px; vertical-align: 2px;
+    }
+    .courses { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.9rem 0 0.2rem 3.5rem; }
+    .course {
+      font-size: 12px; padding: 4px 10px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); color: var(--text-dim);
+    }
+    .course b { font-family: var(--mono); font-weight: 500; color: var(--text); margin-left: 4px; }
+
+    /* Publications */
+    .pub { padding: 1.1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pub-venue { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .pub-title { font-size: 15.5px; font-weight: 500; line-height: 1.4; margin-bottom: 6px; }
+    .pub-title a { color: var(--text); text-decoration: none; }
+    .pub-title a:hover { color: var(--green); }
+    .pub-authors { font-size: 13.5px; color: var(--text-dim); margin-bottom: 6px; }
+    .pub-authors strong { color: var(--text); font-weight: 500; }
+    .pub-note { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+    .pub-links { display: flex; gap: 0.5rem; margin-top: 0.7rem; }
+    .pill-link {
+      font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); text-decoration: none;
+      border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 3px 10px;
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .pill-link:hover { border-color: var(--green); color: var(--green-text); }
+
+    .exp-promo { font-size: 12.5px; color: var(--green-text); margin-top: 3px; }
+
+    /* Awards / languages: two-column rows */
+    .rows .row {
+      display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline;
+      padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    }
+    .rows .row:first-child { border-top: 1px solid var(--border); }
+    .row-title { font-size: 14.5px; font-weight: 500; line-height: 1.35; }
+    .row-sub { font-size: 13px; color: var(--text-dim); margin-top: 3px; line-height: 1.5; }
+    .row-date { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+
+    .skill-groups { display: grid; gap: 1.1rem; }
+    .skill-group-label {
+      font-size: 12.5px; color: var(--text-muted); margin-bottom: 0.55rem;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+      .pillars { grid-template-columns: 1fr; }
+      .courses { margin-left: 0; }
+      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .two-col > .section { margin-bottom: 3rem; }
+    }
+
+
+
+    .rows.news .row { grid-template-columns: 76px 1fr; gap: 1rem; padding: 0.6rem 0; }
+    .rows.news .row-title { font-size: 14px; font-weight: 400; color: var(--text-dim); }
+
+    .avatar {
+      display: block; width: 112px; height: 112px; border-radius: 50%;
+      object-fit: cover; border: 1px solid var(--border-strong);
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 640px) { .avatar { width: 92px; height: 92px; } }
+
+    /* ---------- JOURNEY TIMELINE ---------- */
+    .tl { position: relative; padding-left: 1.75rem; }
+    .tl::before {
+      content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px;
+      width: 1.5px; background: var(--border-strong);
+    }
+    .tl-item { position: relative; padding-bottom: 2.25rem; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: calc(-1.75rem + 1px); top: 5px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--text-muted);
+    }
+    .tl-item.now .tl-dot { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 4px var(--green-bg); }
+    .tl-item.next .tl-dot { border-style: dashed; border-color: var(--green); }
+    .tl-when { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .tl-item.now .tl-when, .tl-item.next .tl-when { color: var(--green-text); }
+    .tl-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+    .tl-head .exp-logo { width: 34px; height: 34px; font-size: 12px; }
+    .tl-story { font-size: 14.5px; line-height: 1.7; color: var(--text-dim); margin-bottom: 0.6rem; }
+    .tl-story strong { color: var(--text); font-weight: 500; }
+    .tl .exp-bullets { margin: 0.4rem 0 0; }
+    @media (max-width: 640px) { .tl { padding-left: 1.5rem; } .tl-dot { left: calc(-1.5rem + 1px); } }
+
+    /* Print / "Save as PDF" — the page doubles as a one-file profile */
+    @media print {
+      @page { margin: 14mm 14mm; }
+      body { background: #fff !important; color: #111 !important; }
+      .progress, nav, .hero-btns, .eyebrow .live, #writing .item-arrow, .no-print { display: none !important; }
+      .site { max-width: none; padding: 0; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .hero { margin-bottom: 1.5rem; }
+      .section, .stats { margin-bottom: 1.6rem; }
+      .exp, .pub, .row, .pillar, .question, .tl-item { break-inside: avoid; }
+      a { color: inherit; }
+      .item:hover { padding: 1.1rem 0; margin: 0; }
+    }
   </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Le Thanh Binh","url":"https://hinetabi.github.io/","jobTitle":"Senior Data Scientist","worksFor":{"@type":"Organization","name":"Cake by VPBank"},"alumniOf":{"@type":"CollegeOrUniversity","name":"FPT University"},"sameAs":["https://www.linkedin.com/in/hinetabi/","https://github.com/hinetabi"]}
+  </script>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -539,8 +703,10 @@
       </div>
       <div class="nav-links" id="navLinks">
         <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Journey</a>
+        <a href="#education">Education</a>
         <a href="#writing">Writing</a>
-        <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </div>
       <button class="toggle-btn" onclick="toggleDark()">
@@ -551,49 +717,287 @@
 
     <!-- HERO -->
     <section id="about" class="hero reveal">
-      <div class="eyebrow"><span class="live"></span> Available for collaborations</div>
+      <img class="avatar" src="resources/img/profile.jpg" alt="Le Thanh Binh" width="112" height="112">
+      <div class="eyebrow"><span class="live"></span> Applying for an MSc in Data Engineering &amp; AI · Sept 2027</div>
       <h1>Hi <span class="wave" title="Hi!">👋</span>, I'm Le Thanh Binh.</h1>
-      <p class="hero-sub">A data scientist with <strong>3+ years</strong> shipping production ML — credit scoring, search relevance, NLP, and the MLOps plumbing that keeps them reliable. Currently at <strong>Cake by VPBank</strong> in Ho Chi Minh City.</p>
+      <p class="hero-sub">I'm a <strong>Senior Data Scientist at Cake by VPBank</strong>, a digital bank in Vietnam. I build credit scoring models for <strong>new-to-bank and existing customers</strong>, and the data pipelines behind them, combining credit bureau data with <strong>alternative data</strong> such as CASA transactions, telco and postal records.</p>
+      <p class="hero-sub">Before that, at Coc Coc, I built search and recommendation models, including an embedding search service handling <strong>7M requests a day</strong>. Next, I want to deepen my foundation in data engineering and data science, so that I can build credit systems in Vietnam that are <strong>reliable, well-governed and fair</strong>.</p>
+      <div class="hero-meta">
+        <span>Hanoi, Vietnam</span>
+        <span>Bachelor in IT (AI) · GPA 9.00/10</span>
+        <a href="https://doi.org/10.1007/978-3-031-84353-2_3" target="_blank" rel="noopener">ICAISC 2024 paper</a>
+      </div>
       <div class="hero-btns">
-        <a class="btn btn-primary" href="#contact">Get in touch <span class="arrow">→</span></a>
+        <a class="btn btn-primary" href="#research">My research interests <span class="arrow">→</span></a>
+        <a class="btn btn-secondary" href="resources/cv/LeThanhBinh_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
       </div>
     </section>
 
     <!-- STATS -->
     <section class="stats reveal">
       <div>
-        <div class="stat-num" data-count="3" data-suffix="+">0</div>
-        <div class="stat-label">Years experience</div>
+        <div class="stat-num">9.00<small>/10</small></div>
+        <div class="stat-label">Bachelor's GPA, Excellent classification</div>
       </div>
       <div>
-        <div class="stat-num" data-count="10" data-suffix="+">0</div>
-        <div class="stat-label">Production ML deployments</div>
+        <div class="stat-num">4<small> yrs</small></div>
+        <div class="stat-label">Industry experience, incl. 1+ year during my bachelor's</div>
       </div>
       <div>
-        <div class="stat-num">$ X</div>
-        <div class="stat-label">Impact on revenue</div>
+        <div class="stat-num">−30%</div>
+        <div class="stat-label">Credit card roll rate, at the same approval rate</div>
+      </div>
+      <div>
+        <div class="stat-num">7M</div>
+        <div class="stat-label">Search requests per day at ~30 ms P95</div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section reveal">
-      <div class="section-title">Skills</div>
-      <div class="skills">
-        <span class="skill">Deep Learning</span>
-        <span class="skill">Machine Learning</span>
-        <span class="skill">Data Analytics</span>
-        <span class="skill">Data Engineering</span>
-        <span class="skill">PyTorch</span>
-        <span class="skill">Python</span>
-        <span class="skill">SQL</span>
-        <span class="skill">NLP</span>
+    <!-- NEWS -->
+    <section id="news" class="section reveal">
+      <div class="section-title">News</div>
+      <div class="rows news">
+        <div class="row"><div class="row-date">Jul 2026</div><div class="row-title">Promoted to Senior Data Scientist at Cake by VPBank.</div></div>
+        <div class="row"><div class="row-date">2025</div><div class="row-title">Won Second Prize at Hack &lt;CX&gt; Together 2025, a banking hackathon (2nd of ~50 teams).</div></div>
+        <div class="row"><div class="row-date">Jun 2025</div><div class="row-title">Joined Cake by VPBank as a Data Scientist, moving from search to credit scoring.</div></div>
+        <div class="row"><div class="row-date">Jun 2024</div><div class="row-title">Graduated from FPT University with a GPA of 9.00/10 (Excellent).</div></div>
+        <div class="row"><div class="row-date">Apr 2024</div><div class="row-title">Joined Coc Coc as a Data Scientist in search and advertising.</div></div>
+        <div class="row"><div class="row-date">2024</div><div class="row-title">Co-authored a paper at ICAISC 2024 (Springer), based on my graduation thesis.</div></div>
       </div>
     </section>
 
-    <!-- WRITING -->
+    <!-- RESEARCH & GOALS -->
+    <section id="research" class="section reveal">
+      <div class="section-title">Research interests &amp; goals</div>
+
+      <div class="prose">
+        <p>Working on credit models taught me that a model is only as reliable and fair as the <strong>data system behind it</strong>. In my current work I keep running into three problems that better modelling alone does not solve:</p>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">01 · Privacy</div>
+          <div class="pillar-title">Governed access</div>
+          <div class="pillar-text">Credit data contains personal and confidential records, so every pipeline needs access control by design.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 · Scale</div>
+          <div class="pillar-title">Organised data</div>
+          <div class="pillar-text">As tables, data marts and pipelines multiply, it becomes hard to track lineage and keep data consistent.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 · Trust</div>
+          <div class="pillar-title">Reliable models</div>
+          <div class="pillar-text">Models must be explainable, fair across customer groups, and behave in production as they did in testing.</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">The question I want to study</div>
+        <p>Can alternative data, such as telco and transaction records, score people without a credit history as well as credit bureau data? And do such models stay stable, explainable and fair in production?</p>
+        <p class="note">Key studies use data from Germany and South America (Berg et al., <em>RFS</em> 2020; Björkegren &amp; Grissen, <em>WBER</em> 2020). Answering it well also needs reject inference and causal inference. I want to add evidence from markets like Vietnam.</p>
+      </div>
+
+      <div class="goal">
+        <div class="goal-tag">Next</div>
+        <div class="goal-text">A master's in <strong>data engineering and AI with a financial data science track</strong>, starting September 2027, to learn data warehouse design, database internals, data governance and statistical inference properly instead of learning them only on the job.</div>
+      </div>
+      <div class="goal">
+        <div class="goal-tag">Long term</div>
+        <div class="goal-text">Return to Vietnam's banking sector and <strong>lead data and AI work for credit risk</strong>, building credit systems that are scalable, well-governed and open to people without a credit history.</div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="experience" class="section reveal">
+      <div class="section-title">Journey · latest first</div>
+      <div class="tl">
+
+        <div class="tl-item now">
+          <span class="tl-dot"></span>
+          <div class="tl-when">Jun 2025 — now</div>
+          <div class="tl-head">
+            <div class="exp-logo logo-img"><img src="resources/logo/cake_by_vp.png" alt="Cake by VPBank"></div>
+            <div>
+              <div class="exp-title">Senior Data Scientist · Credit Scoring</div>
+              <div class="exp-company">Cake by VPBank, digital bank · Hanoi</div>
+            </div>
+          </div>
+          <p class="tl-story">At Cake, I moved to banking, where <strong>my models help decide whether a person can borrow</strong>. I joined as a Data Scientist and was promoted to Senior in July 2026.</p>
+          <ul class="exp-bullets">
+            <li>Built 6 credit scoring models for new-to-bank and existing-to-bank customers across product lines and partners, combining credit bureau data with alternative data (CASA transactions, telco, postal service).</li>
+            <li>Kept the Cake Credit Card approval rate stable while reducing the roll rate by 30% with new application scoring models.</li>
+            <li>Built behavioural scoring models for Paylater limit increases, raising monthly spending by 10% at a stable portfolio bad rate.</li>
+            <li>Developed the bank's feature store and AutoML system; build and maintain ETL pipelines and data marts (BigQuery, dbt, Airflow) with access control for personal data.</li>
+            <li>Monitor models in production (approval rate, bad rate, score and feature PSI) and check explainability and fairness across customer groups.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-when">Apr 2024 — May 2025</div>
+          <div class="tl-head">
+            <div class="exp-logo logo-img"><img src="resources/logo/coccoc.png" alt="Coc Coc"></div>
+            <div>
+              <div class="exp-title">Data Scientist · Search &amp; Advertising</div>
+              <div class="exp-company">Coc Coc, Vietnamese search engine &amp; browser · Hanoi</div>
+            </div>
+          </div>
+          <p class="tl-story">At Coc Coc, I learned that <strong>a model in production is a system</strong>: data flow, latency and monitoring matter as much as accuracy.</p>
+          <ul class="exp-bullets">
+            <li>Designed an embedding search service (FastAPI, Milvus, Kubernetes) over 30M ads: 7M requests/day (~150 RPS) at ~30 ms P95 latency.</li>
+            <li>Raised shopping-ad search accuracy from 65% to 85% with text-embedding retrieval and ranking models.</li>
+            <li>Doubled new-tab ad CTR with a content-based recommender built on browser history.</li>
+            <li>Improved demographic prediction F1 (age 0.35 → 0.47, gender 0.70 → 0.85), evaluated through A/B tests.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-when">Dec 2022 — Mar 2024</div>
+          <div class="tl-head">
+            <div class="exp-logo">U</div>
+            <div>
+              <div class="exp-title">Data Scientist · LLM Applications</div>
+              <div class="exp-company">UPP Global Technology JSC · Hanoi</div>
+            </div>
+          </div>
+          <p class="tl-story">During my bachelor's, I started working on <strong>LLM applications</strong> in industry.</p>
+          <ul class="exp-bullets">
+            <li>Developed a hybrid (semantic + taxonomy) retrieval algorithm for a RAG system, reaching MRR 0.95.</li>
+            <li>Built a Mistral-based assistant that detects bugs and suggests fixes in Salesforce projects, and a multi-agent Korean healthcare chatbot, deployed with Docker on Azure.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-when">May 2021 — Jun 2024</div>
+          <div class="tl-head">
+            <div class="exp-logo">FU</div>
+            <div>
+              <div class="exp-title">Bachelor in Information Technology, AI specialisation</div>
+              <div class="exp-company">FPT University · Hanoi</div>
+            </div>
+          </div>
+          <p class="tl-story">Graduated with a GPA of <strong>9.00/10 (Excellent)</strong> on a full-tuition scholarship. My graduation thesis became my first publication, at ICAISC 2024. <a href="#education" style="color:var(--green-text)">Details below →</a></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section reveal">
+      <div class="section-title">Education</div>
+
+      <div class="exp">
+        <div class="exp-head">
+          <div class="exp-logo">FU</div>
+          <div>
+            <div class="exp-title">Bachelor in Information Technology, AI specialisation <span class="edu-grade">GPA 9.00/10</span></div>
+            <div class="exp-company">FPT University · Hanoi</div>
+          </div>
+          <div class="exp-date">2021 — 2024</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Graduated with <strong>Excellent</strong> classification, the highest degree class (9.0–10 on a 10-point scale), on a full-tuition scholarship.</li>
+          <li>Graduation thesis: <em>Handling OOV Problem in Vietnamese Spelling Error Correction</em> (9.9/10). Built a pointer-generator seq2seq model that copies out-of-vocabulary words from the input. Published at ICAISC 2024.</li>
+        </ul>
+        <div class="courses">
+          <span class="course">Artificial Intelligence<b>9.8</b></span>
+          <span class="course">Discrete Mathematics<b>9.8</b></span>
+          <span class="course">Statistics &amp; Probability<b>9.4</b></span>
+          <span class="course">Introduction to Databases<b>9.1</b></span>
+          <span class="course">Data Structures &amp; Algorithms<b>9.0</b></span>
+          <span class="course">Big Data<b>8.8</b></span>
+          <span class="course">Deep Learning<b>8.7</b></span>
+          <span class="course">Data Mining<b>8.6</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section reveal">
+      <div class="section-title">Publications</div>
+      <div class="pub">
+        <div class="pub-venue">ICAISC 2024 · Springer</div>
+        <div class="pub-title"><a href="https://doi.org/10.1007/978-3-031-84353-2_3" target="_blank" rel="noopener">Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction</a></div>
+        <div class="pub-authors">Nguyen Ba Chuan, <strong>Le Thanh Binh</strong>, Phan Duy Hung</div>
+        <div class="pub-note">A pointer-generator seq2seq model that copies out-of-vocabulary words from the input, based on my graduation thesis (9.9/10). I worked with the first author through the whole project: data preparation, model implementation, experiments and writing.</div>
+        <div class="pub-links">
+          <a class="pill-link" href="https://doi.org/10.1007/978-3-031-84353-2_3" target="_blank" rel="noopener">DOI ↗</a>
+          <a class="pill-link" href="https://github.com/hinetabi/Pointer-Network" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- HONORS -->
+    <section id="honors" class="section reveal">
+      <div class="section-title">Honors &amp; awards</div>
+      <div class="rows">
+        <div class="row">
+          <div>
+            <div class="row-title">Second Prize, Hack &lt;CX&gt; Together 2025</div>
+            <div class="row-sub">Banking hackathon by BK Fintech (Hanoi University of Science and Technology) with Techcombank. 2nd of ~50 teams, with a personalised recommender for bank customers.</div>
+          </div>
+          <div class="row-date">2025</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">Excellent degree classification, FPT University</div>
+            <div class="row-sub">GPA 9.00/10, the highest degree class at FPT University (9.0–10 on a 10-point scale)</div>
+          </div>
+          <div class="row-date">2024</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">Full-tuition scholarship, FPT University</div>
+            <div class="row-sub">Covering the entire degree</div>
+          </div>
+          <div class="row-date">2021 — 2024</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">Second Prize (Division B), F Talent Code 2022</div>
+            <div class="row-sub">FPT University competitive programming contest</div>
+          </div>
+          <div class="row-date">2022</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">Highest-scoring student of the semester</div>
+            <div class="row-sub">FPT University, 2nd semester (Fall 2021)</div>
+          </div>
+          <div class="row-date">2021</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING & PROJECTS -->
     <section id="writing" class="section reveal">
-      <div class="section-title">Writing</div>
-
+      <div class="section-title">Writing &amp; projects</div>
+      <a class="item" href="blog/spec-driven-development-with-coding-agents.html">
+        <div class="thumb tint-green">
+          <svg viewBox="0 0 72 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <rect x="8"  y="10" width="22" height="14" rx="2" fill="#1D9E75" fill-opacity="0.18" stroke="#1D9E75" stroke-width="0.9"/>
+            <line x1="12" y1="15" x2="26" y2="15" stroke="#1D9E75" stroke-width="0.8" opacity="0.7"/>
+            <line x1="12" y1="19" x2="22" y2="19" stroke="#1D9E75" stroke-width="0.8" opacity="0.5"/>
+            <rect x="42" y="10" width="22" height="14" rx="2" fill="#1D9E75" fill-opacity="0.18" stroke="#1D9E75" stroke-width="0.9"/>
+            <line x1="46" y1="15" x2="60" y2="15" stroke="#1D9E75" stroke-width="0.8" opacity="0.7"/>
+            <line x1="46" y1="19" x2="56" y2="19" stroke="#1D9E75" stroke-width="0.8" opacity="0.5"/>
+            <rect x="25" y="34" width="22" height="14" rx="2" fill="#1D9E75" fill-opacity="0.28" stroke="#1D9E75" stroke-width="1"/>
+            <line x1="29" y1="39" x2="43" y2="39" stroke="#1D9E75" stroke-width="0.8" opacity="0.8"/>
+            <line x1="29" y1="43" x2="39" y2="43" stroke="#1D9E75" stroke-width="0.8" opacity="0.6"/>
+            <line x1="19" y1="24" x2="32" y2="34" stroke="#1D9E75" stroke-width="0.7" opacity="0.45" stroke-dasharray="2,2"/>
+            <line x1="53" y1="24" x2="40" y2="34" stroke="#1D9E75" stroke-width="0.7" opacity="0.45" stroke-dasharray="2,2"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-tag">AI Engineering · Series · 5 parts</div>
+          <div class="item-title">Spec-driven development with coding agents</div>
+        </div>
+        <span class="item-arrow">→</span>
+      </a>
       <a class="item" href="blog/building-credit-score-models-in-digital-bank.html">
         <div class="thumb tint-green">
           <svg viewBox="0 0 72 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -610,7 +1014,6 @@
         </div>
         <span class="item-arrow">→</span>
       </a>
-
       <a class="item" href="blog/eda-banking/p1-why-explore.html">
         <div class="thumb tint-green">
           <svg viewBox="0 0 72 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -629,7 +1032,6 @@
         </div>
         <span class="item-arrow">→</span>
       </a>
-
       <a class="item" href="blog/text-embedding-at-scale.html">
         <div class="thumb tint-blue">
           <svg viewBox="0 0 72 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -651,12 +1053,6 @@
         </div>
         <span class="item-arrow">→</span>
       </a>
-    </section>
-
-    <!-- BUILDING -->
-    <section id="building" class="section reveal">
-      <div class="section-title">Building</div>
-
       <a class="item" href="auto-eda.html">
         <div class="thumb tint-purple">
           <svg viewBox="0 0 72 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -682,64 +1078,70 @@
       </a>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section reveal">
-      <div class="section-title">Experience</div>
-
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-logo logo-img"><img src="resources/logo/cake_by_vp.png" alt="Cake by VPBank"></div>
-          <div>
-            <div class="exp-title">Data Scientist</div>
-            <div class="exp-company">Cake by VPBank · Ho Chi Minh City</div>
+    <!-- SKILLS -->
+    <section id="skills" class="section reveal">
+      <div class="section-title">Technical skills</div>
+      <div class="skill-groups">
+        <div>
+          <div class="skill-group-label">Domain</div>
+          <div class="skills">
+            <span class="skill">Credit scoring</span><span class="skill">Alternative data</span><span class="skill">Search &amp; recommendation</span><span class="skill">LLM / RAG</span>
           </div>
-          <div class="exp-date">2025 — Now</div>
         </div>
-        <ul class="exp-bullets">
-          <li>Leading digital bank in Vietnam with 6M+ users — loans, payments, and personal financial management.</li>
-          <li>Building credit scoring and behavioral models to assess financial risk for consumer lending.</li>
-        </ul>
-      </div>
-
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-logo logo-img"><img src="resources/logo/coccoc.png" alt="Coc Coc"></div>
-          <div>
-            <div class="exp-title">Data Scientist</div>
-            <div class="exp-company">Coc Coc · Ha Noi</div>
+        <div>
+          <div class="skill-group-label">Data engineering</div>
+          <div class="skills">
+            <span class="skill">BigQuery</span><span class="skill">dbt</span><span class="skill">Airflow</span><span class="skill">Kafka</span><span class="skill">ClickHouse</span><span class="skill">PostgreSQL</span><span class="skill">Redis</span><span class="skill">Milvus</span>
           </div>
-          <div class="exp-date">2024 — 2025</div>
         </div>
-        <ul class="exp-bullets">
-          <li>Vietnam's second-largest search engine and browser, serving 25M+ monthly active users.</li>
-          <li>Designed and deployed ML models for search relevance, ad ranking, and recommendations.</li>
-        </ul>
-      </div>
-
-      <div class="exp">
-        <div class="exp-head">
-          <div class="exp-logo">U</div>
-          <div>
-            <div class="exp-title">Data Scientist</div>
-            <div class="exp-company">UPP Global Technology JSC · Ha Noi</div>
+        <div>
+          <div class="skill-group-label">ML &amp; AI</div>
+          <div class="skills">
+            <span class="skill">Python</span><span class="skill">PyTorch</span><span class="skill">TensorFlow</span><span class="skill">Transformers</span><span class="skill">AutoGluon</span><span class="skill">LangChain</span><span class="skill">Pandas</span>
           </div>
-          <div class="exp-date">2022 — 2023</div>
         </div>
-        <ul class="exp-bullets">
-          <li>Early-stage startup delivering enterprise AI — chatbots, data governance, and agentic systems.</li>
-        </ul>
+        <div>
+          <div class="skill-group-label">MLOps</div>
+          <div class="skills">
+            <span class="skill">MLflow</span><span class="skill">Docker</span><span class="skill">Kubernetes</span><span class="skill">FastAPI</span><span class="skill">Azure</span><span class="skill">Grafana</span><span class="skill">Prometheus</span>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- LANGUAGES + REFEREES -->
+    <div class="two-col">
+      <section class="section reveal">
+        <div class="section-title">Languages</div>
+        <div class="rows">
+          <div class="row"><div class="row-title">Vietnamese</div><div class="row-date">Native</div></div>
+          <!-- TODO: replace with "IELTS Academic x.x" once results are out (test on 21 Dec 2026) -->
+          <div class="row"><div class="row-title">English</div><div class="row-date">IELTS Academic, Dec 2026 · score pending</div></div>
+        </div>
+      </section>
+      <section class="section reveal">
+        <div class="section-title">References</div>
+        <div class="prose">
+          <p>One academic and one professional reference are available on request.</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="personal" class="section reveal">
+      <div class="section-title">Outside work</div>
+      <div class="prose"><p>I play chess ♟️</p></div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="contact reveal">
       <div class="contact-title">Let's connect.</div>
-      <div class="contact-sub">Open to collaborations, research chats, and interesting problems.</div>
+      <div class="contact-sub">Happy to talk about credit risk, data engineering or research ideas.</div>
       <div class="contact-links">
-        <a class="contact-link" href="https://www.linkedin.com/in/hinetabi/" target="_blank">LinkedIn <span class="icon">↗</span></a>
-        <a class="contact-link" href="https://github.com/hinetabi" target="_blank">GitHub <span class="icon">↗</span></a>
+        <a class="contact-link" href="https://www.linkedin.com/in/hinetabi/" target="_blank" rel="noopener">LinkedIn <span class="icon">↗</span></a>
+        <a class="contact-link" href="https://github.com/hinetabi" target="_blank" rel="noopener">GitHub <span class="icon">↗</span></a>
+        <a class="contact-link" href="resources/cv/LeThanhBinh_CV.pdf" target="_blank" rel="noopener">CV (PDF) <span class="icon">↓</span></a>
         <button class="contact-link" id="emailBtn" type="button">
-          <span id="emailText">binhlt.work@gmail.com</span>
+          <span id="emailText">binhlethanhfptu@gmail.com</span>
           <span class="icon" id="emailIcon">⎘</span>
         </button>
       </div>
@@ -747,7 +1149,7 @@
 
     <footer>
       <span>© 2026 · Le Thanh Binh</span>
-      <span>Built in HCMC</span>
+      <span>Last updated Dec 2026 · Hanoi</span>
     </footer>
 
   </div>
@@ -803,7 +1205,7 @@
     document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
 
     // ---------- ACTIVE NAV LINK ----------
-    const sections = ['about', 'writing', 'experience', 'contact']
+    const sections = ['about', 'research', 'experience', 'education', 'writing', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     const navLinks = document.querySelectorAll('#navLinks a');
@@ -822,7 +1224,7 @@
     const emailBtn = document.getElementById('emailBtn');
     const emailText = document.getElementById('emailText');
     const emailIcon = document.getElementById('emailIcon');
-    const EMAIL = 'binhlt.work@gmail.com';
+    const EMAIL = 'binhlethanhfptu@gmail.com';
     emailBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(EMAIL);

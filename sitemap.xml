@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://hinetabi.github.io/</loc>
-    <lastmod>2026-04-10</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -67,6 +67,48 @@
   <url>
     <loc>https://hinetabi.github.io/blog/text-embedding-at-scale.html</loc>
     <lastmod>2026-04-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hinetabi.github.io/blog/spec-driven-development-with-coding-agents.html</loc>
+    <lastmod>2026-04-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://hinetabi.github.io/blog/spec-driven-development/p1-why-sdd.html</loc>
+    <lastmod>2026-04-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hinetabi.github.io/blog/spec-driven-development/p2-constitution.html</loc>
+    <lastmod>2026-04-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hinetabi.github.io/blog/spec-driven-development/p3-plan-implement-verify.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hinetabi.github.io/blog/spec-driven-development/p4-mvp-and-legacy.html</loc>
+    <lastmod>2026-04-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://hinetabi.github.io/blog/spec-driven-development/p5-portable-workflows.html</loc>
+    <lastmod>2026-04-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>

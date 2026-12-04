@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Packaging your spec-driven workflow as reusable agent skills, and why the whole point is to make the agent itself replaceable. The final part of the SDD series." />
+  <meta name="author" content="Le Thanh Binh" />
+  <link rel="canonical" href="https://hinetabi.github.io/blog/spec-driven-development/p5-portable-workflows.html" />
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://hinetabi.github.io/blog/spec-driven-development/p5-portable-workflows.html" />
+  <meta property="og:site_name"   content="Le Thanh Binh" />
+  <meta property="og:title"       content="Part 5: Portable Workflows and Agent Replaceability" />
+  <meta property="og:description" content="Packaging your spec-driven workflow as reusable agent skills, and why the whole point is to make the agent itself replaceable." />
+  <meta property="article:author"        content="Le Thanh Binh" />
+  <meta property="article:published_time" content="2026-04-22" />
+  <meta property="article:tag"           content="Coding Agents, Spec-Driven Development, Agent Skills, MLOps" />
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Part 5: Portable Workflows and Agent Replaceability" />
+  <meta name="twitter:description" content="Package your SDD workflow as reusable agent skills and make the agent itself replaceable." />
+  <title>Part 5: Portable Workflows and Agent Replaceability — Le Thanh Binh</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8; --bg-secondary: #f1efea; --bg-card: #ffffff;
+      --text-primary: #1a1a18; --text-secondary: #6b6b67;
+      --border: rgba(0,0,0,0.09); --border-hover: rgba(0,0,0,0.18);
+      --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+      --amber: #F59E0B; --amber-bg: #FEF3C7; --amber-text: #92400E;
+      --red: #EF4444; --red-bg: #FEE2E2; --red-text: #991B1B;
+      --radius-sm: 5px; --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px;
+      --transition: 0.22s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    body.dark {
+      --bg: #111110; --bg-secondary: #1c1c1a; --bg-card: #1e1e1c;
+      --text-primary: #f0ede6; --text-secondary: #888780;
+      --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.16);
+      --green-bg: rgba(29,158,117,0.12); --green-text: #6ee9c0;
+      --amber-bg: rgba(245,158,11,0.12); --amber-text: #fcd34d;
+      --red-bg: rgba(239,68,68,0.12); --red-text: #fca5a5;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); transition: background var(--transition), color var(--transition); min-height: 100vh; }
+    .site { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .nav-left { display: flex; align-items: center; gap: 1rem; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--text-primary); font-family: 'DM Mono', monospace; text-decoration: none; }
+    .toggle-btn { font-size: 13px; padding: 5px 13px; border: 0.5px solid var(--border-hover); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: border-color var(--transition); }
+    .toggle-btn:hover { border-color: var(--green); }
+    .back-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .back-link:hover { color: var(--text-primary); }
+
+    .post-header { margin-bottom: 3rem; }
+    .post-tag { font-size: 12px; font-weight: 500; color: var(--green-text); background: var(--green-bg); padding: 4px 11px; border-radius: var(--radius-pill); display: inline-block; margin-bottom: 1rem; }
+    .series-nav-label { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; margin-bottom: 0.5rem; }
+    .post-title { font-size: 30px; font-weight: 500; color: var(--text-primary); line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 0.85rem; }
+    .post-meta { font-size: 13px; color: var(--text-secondary); }
+
+    .post-content { line-height: 1.8; }
+    .post-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.1rem; }
+    .post-content h2 { font-size: 19px; font-weight: 500; color: var(--text-primary); margin-top: 3rem; margin-bottom: 0.85rem; letter-spacing: -0.3px; }
+    .post-content h3 { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-top: 1.75rem; margin-bottom: 0.55rem; }
+    .post-content ul, .post-content ol { padding-left: 1.25rem; margin-bottom: 1.1rem; }
+    .post-content li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0.35rem; line-height: 1.7; }
+    .post-content code { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px; color: var(--text-primary); }
+    .post-content strong { color: var(--text-primary); font-weight: 500; }
+    .post-content em { color: var(--text-primary); }
+    .step-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'DM Mono', monospace; margin-bottom: 0.4rem; }
+    hr { border: none; border-top: 0.5px solid var(--border); margin: 2.5rem 0; }
+
+    .callout { background: var(--green-bg); border-left: 3px solid var(--green); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .callout p { margin-bottom: 0; font-size: 14px; color: var(--green-text); }
+    .callout.warn { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout.warn p { color: var(--amber-text); }
+
+    pre.codeblock { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6; color: var(--text-primary); overflow-x: auto; margin: 1rem 0; white-space: pre; }
+    pre.codeblock .c { color: var(--text-secondary); }
+
+    .file-block { border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); margin: 1rem 0; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .file-head { background: var(--bg-secondary); border-bottom: 0.5px solid var(--border); padding: 0.5rem 0.85rem; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
+    .file-head strong { color: var(--text-primary); font-weight: 500; }
+    .file-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-text); background: var(--green-bg); padding: 2px 7px; border-radius: var(--radius-pill); }
+    .file-body { padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-wrap; overflow-x: auto; }
+
+    .skill-card { border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); padding: 1rem 1.15rem; margin: 1rem 0; box-shadow: var(--shadow-sm); }
+    .skill-card .skill-name { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text-primary); font-weight: 500; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .skill-card .skill-name .file-tag { font-size: 9.5px; }
+    .skill-card .skill-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.5rem; }
+    .skill-card .skill-trigger { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; background: var(--bg-secondary); padding: 6px 10px; border-radius: 5px; }
+    .skill-card .skill-trigger strong { color: var(--green-text); }
+
+    .output-list { display: flex; flex-direction: column; gap: 6px; margin: 1rem 0; }
+    .output-item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 0.5px solid var(--border); }
+    .output-num { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--green-text); font-weight: 500; flex-shrink: 0; padding-top: 1px; min-width: 22px; }
+    .output-item p { font-size: 13.5px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+    .output-item strong { color: var(--text-primary); }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1.25rem 0; }
+    .compare-col { padding: 1rem 1.1rem; border-radius: var(--radius-md); border: 0.5px solid var(--border); background: var(--bg-secondary); }
+    .compare-col h4 { font-size: 13px; font-weight: 500; margin-bottom: 0.55rem; font-family: 'DM Mono', monospace; letter-spacing: 0.03em; }
+    .compare-col.bad h4 { color: var(--red-text); }
+    .compare-col.good h4 { color: var(--green-text); }
+    .compare-col p, .compare-col li { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+    .compare-col ul { padding-left: 1rem; margin-bottom: 0; }
+    .compare-col li { margin-bottom: 0.25rem; }
+    @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    .post-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); gap: 1rem; }
+    .post-nav a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .post-nav a:hover { color: var(--green); }
+
+    .src-note { font-size: 12.5px; color: var(--text-secondary); margin-top: 2rem; padding-top: 1.25rem; font-family: 'DM Mono', monospace; letter-spacing: 0.01em; }
+    .src-note a { color: var(--green-text); text-decoration: none; }
+    .src-note a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .post-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <nav>
+      <div class="nav-left">
+        <a class="nav-logo" href="../../index.html">hinetabi.github.io</a>
+        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+          <span id="toggleIcon">🌙</span>
+          <span id="toggleLabel">Dark</span>
+        </button>
+      </div>
+      <a class="back-link" href="../spec-driven-development-with-coding-agents.html">← Series overview</a>
+    </nav>
+
+    <div class="post-header">
+      <span class="post-tag">AI Engineering · Part 5 of 5</span>
+      <div class="series-nav-label">Spec-Driven Development with Coding Agents</div>
+      <h1 class="post-title">Portable Workflows and Agent Replaceability</h1>
+      <div class="post-meta">Le Thanh Binh &nbsp;·&nbsp; April 2026</div>
+    </div>
+
+    <!-- Hero: skill pack portability -->
+    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+      <svg width="100%" viewBox="0 0 700 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <!-- Central skill pack -->
+        <rect x="280" y="65" width="140" height="50" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
+        <text x="350" y="88" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="var(--green-text)" font-weight="500">skills/</text>
+        <text x="350" y="104" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">plan · implement · verify</text>
+
+        <!-- Left agents -->
+        <rect x="40" y="25" width="140" height="34" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="110" y="46" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-primary)">Claude Code</text>
+        <rect x="40" y="75" width="140" height="34" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="110" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-primary)">Junie (JetBrains)</text>
+        <rect x="40" y="125" width="140" height="34" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="110" y="146" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-primary)">Cursor / Copilot</text>
+
+        <!-- Right use-cases -->
+        <rect x="520" y="25" width="140" height="34" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="590" y="46" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-primary)">credit-scoring-svc</text>
+        <rect x="520" y="75" width="140" height="34" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="590" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-primary)">scam-score-svc</text>
+        <rect x="520" y="125" width="140" height="34" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="590" y="146" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-primary)">search-ranking-svc</text>
+
+        <!-- connectors from agents to skill pack -->
+        <line x1="180" y1="42"  x2="280" y2="80"  stroke="var(--border-hover)" stroke-width="0.8"/>
+        <line x1="180" y1="92"  x2="280" y2="90"  stroke="var(--border-hover)" stroke-width="0.8"/>
+        <line x1="180" y1="142" x2="280" y2="100" stroke="var(--border-hover)" stroke-width="0.8"/>
+
+        <!-- connectors from skill pack to use-cases -->
+        <line x1="420" y1="80"  x2="520" y2="42"  stroke="var(--border-hover)" stroke-width="0.8"/>
+        <line x1="420" y1="90"  x2="520" y2="92"  stroke="var(--border-hover)" stroke-width="0.8"/>
+        <line x1="420" y1="100" x2="520" y2="142" stroke="var(--border-hover)" stroke-width="0.8"/>
+
+        <text x="350" y="168" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">one workflow · many agents · many services</text>
+      </svg>
+    </div>
+
+    <div class="post-content">
+
+      <p>If you have followed the series this far, you have a constitution, a feature spec triad, and a plan–implement–verify loop. Everything so far has been stored as Markdown files in the repo — deliberately. That choice is what makes the last lessons of the course possible.</p>
+
+      <p>Lessons 14–16 ask a question that sounds academic and turns out to matter a lot in practice: <em>if every part of your workflow lives in the repo as plain files, is the agent itself replaceable?</em> The answer — and its consequences — is the point of this final post.</p>
+
+      <hr>
+
+      <div class="step-label">Lesson 14</div>
+      <h2>Packaging the workflow as a skill</h2>
+
+      <p>So far our workflow has been a set of habits: prompts we type into an agent, conventions about where specs live, the rule that every plan ends with a validation section. The course's last act is to pull those habits out of our heads and write them down as <strong>agent skills</strong> — self-contained packages the agent loads on demand.</p>
+
+      <p>A skill, in the course's framing, is a folder with two kinds of content: a <code>SKILL.md</code> that explains when and how to invoke the skill, and whatever supporting files the workflow needs — templates, scripts, examples. The agent reads <code>SKILL.md</code> and follows the instructions. You do not retype the workflow into every session; you reference the skill by name.</p>
+
+      <p>The course builds two skills end-to-end. They are both tiny, and both instructive:</p>
+
+      <div class="skill-card">
+        <div class="skill-name"><code>changelog</code> <span class="file-tag">lesson 14</span></div>
+        <div class="skill-desc">Given a merged PR or a range of commits, produce a one-paragraph user-facing changelog entry in the repo's established style. Reads <code>CHANGELOG.md</code> for tone, inspects <code>git log</code>, writes the entry in the right file.</div>
+        <div class="skill-trigger"><strong>triggers:</strong> "write a changelog entry", "update the changelog"</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-name"><code>feature-spec</code> <span class="file-tag">lesson 14</span></div>
+        <div class="skill-desc">Given a brief feature description, scaffold the <code>specs/&lt;date&gt;-&lt;slug&gt;/</code> directory with the plan / requirements / validation triad, pre-filled with the section headings and constitution references appropriate to this repo.</div>
+        <div class="skill-trigger"><strong>triggers:</strong> "start a new feature spec", "scaffold a spec for &lt;feature&gt;"</div>
+      </div>
+
+      <p>The trigger line matters. Skills are loaded when the agent recognises an intent match, not when you ask for them by name. A good trigger description lets the agent route to the skill for you. A bad one makes the skill invisible — nobody will ever remember to invoke it manually.</p>
+
+      <h3>Anatomy of a SKILL.md</h3>
+
+      <p>A <code>SKILL.md</code> is not a tutorial or a README. It is a compact runbook written for the agent. The structure is boring and the boring-ness is the point.</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>skills/feature-spec/SKILL.md</strong> <span class="file-tag">skill</span></div>
+<div class="file-body">---
+name: feature-spec
+description: Scaffold a spec/ directory for a new feature following
+  the plan-implement-verify triad. Triggers on "start a new feature
+  spec", "scaffold a spec", or any phrase implying a new feature
+  requires spec files before implementation.
+---
+
+# Feature Spec Scaffold
+
+## When to use
+Invoke at the very beginning of any new feature, before writing code.
+Do NOT invoke for small bugfixes — use the bugfix skill instead.
+
+## Steps
+1. Read `specs/constitution/mission.md` and `specs/constitution/tech-stack.md`.
+2. Ask the user for a feature slug (kebab-case, ≤ 4 words).
+3. Create `specs/&lt;YYYY-MM-DD&gt;-&lt;slug&gt;/` with three files:
+   - `plan.md`   (use template in `templates/plan.md`)
+   - `requirements.md` (use template in `templates/requirements.md`)
+   - `validation.md`   (use template in `templates/validation.md`)
+4. Pre-fill the "Constitution references" section in each file by
+   quoting any mission/tech-stack lines relevant to the feature.
+5. Stop. Do NOT implement. Ask the user to review the spec.
+
+## Output
+A populated `specs/&lt;date&gt;-&lt;slug&gt;/` directory. Print the paths. Exit.</div>
+      </div>
+
+      <p>Three things worth noticing. First, the front-matter — a <code>description</code> field that doubles as the trigger. Second, the explicit "Do NOT implement" instruction, because without it the agent will helpfully keep going. Third, the reference to <code>templates/</code> files that live alongside <code>SKILL.md</code>. Skills bundle their own scaffolding; they are not abstract prompts.</p>
+
+      <p>Once you have a few skills, the workflow stops being something you remember and becomes something the repo contains. Any agent that speaks the skill format can execute the workflow without prior context from you.</p>
+
+      <hr>
+
+      <div class="step-label">Lesson 15</div>
+      <h2>Why agent replaceability is the whole point</h2>
+
+      <p>This is the lesson that closes the loop on everything the course has been building toward. If your constitution is a set of Markdown files in <code>specs/constitution/</code>, your feature specs are triads of Markdown files in <code>specs/&lt;date&gt;-&lt;slug&gt;/</code>, and your workflow is a bundle of skills under <code>skills/</code> — what's left that is agent-specific?</p>
+
+      <p>Very little. The agent becomes a <em>runtime</em> that loads your repo-local workflow. Swap it for another agent that reads the same files and the workflow keeps running. That is what the course calls <strong>agent replaceability</strong>, and it is not a nice-to-have; it is the insurance policy that makes the whole approach worth adopting.</p>
+
+      <div class="compare-grid">
+        <div class="compare-col bad">
+          <h4>Agent-locked</h4>
+          <p>Your workflow lives in prompts saved in one particular tool, memory files only that tool reads, proprietary skill formats. When the tool changes pricing, capability, or availability, your workflow breaks.</p>
+        </div>
+        <div class="compare-col good">
+          <h4>Agent-replaceable</h4>
+          <p>Your workflow lives in Markdown files in the repo. Any agent that can read files and execute shell commands can run it. Switching agents is at most a config-file change, never a rewrite.</p>
+        </div>
+      </div>
+
+      <p>For us at Cake this is not hypothetical. At any given time the team is running a mix of Claude Code, JetBrains Junie, Cursor, and internal CLI agents. If every engineer's workflow lives in their own tool, we have four incompatible workflows. If every engineer's workflow lives in each repo's <code>skills/</code> and <code>specs/</code> directories, we have <em>one</em> workflow that every tool can execute.</p>
+
+      <h3>What "replaceable" actually requires</h3>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">R1</span>
+          <p><strong>All stateful context lives in files.</strong> No "tell the agent to remember X." If it matters, write it to <code>constitution/</code> or to the active <code>specs/&lt;date&gt;-&lt;slug&gt;/</code>.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">R2</span>
+          <p><strong>Skills are text, not bindings.</strong> A skill is a <code>SKILL.md</code> plus templates and plain scripts. Avoid agent-specific syntax unless there's a good reason.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">R3</span>
+          <p><strong>Triggers are natural language.</strong> "start a new feature spec" works across agents. A custom keyword bound to one tool's command palette does not.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">R4</span>
+          <p><strong>Validation runs without the agent.</strong> Tests, linters, type-checkers, contract checks — these execute as shell commands, not as agent capabilities. Anything important enough to validate is important enough to automate.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p>A useful test: hand the repo to a new engineer with a different agent than the one you use. They should be able to open it, invoke the feature-spec skill, and produce a valid spec without asking anyone on the team how the workflow works. If they can't, the workflow is not yet portable — it still lives partly in your head.</p>
+      </div>
+
+      <hr>
+
+      <div class="step-label">A Cake take</div>
+      <h2>Multi-agent reality at a digital bank</h2>
+
+      <p>The course's examples live in a TypeScript web app. Ours live in Python services behind a bank's production risk surface. The translation is straightforward, but a few of our constraints are worth naming because they shift where the skills are valuable.</p>
+
+      <p><strong>We already have many agents in the loop.</strong> Engineers use IDE assistants for routine edits, CLI agents for larger refactors, and scheduled agents for repetitive jobs like dependency updates. Each agent sees only part of the codebase at a time. A portable <code>skills/</code> and <code>specs/</code> layout means these agents converge on the same workflow without coordination.</p>
+
+      <p><strong>Compliance reviews read files, not sessions.</strong> Audit, model risk, and data governance reviews inspect artifacts that have been committed to the repo. A workflow that exists only as an engineer's interactive session with an agent is invisible to them. A workflow that writes <code>specs/&lt;date&gt;-&lt;slug&gt;/</code> into the repo is a first-class audit artifact from day one.</p>
+
+      <p><strong>Model changes need explicit provenance.</strong> For credit-scoring or scam-score services, every model iteration needs to trace back to a decision, a dataset, and a validation step. A <code>model-update</code> skill — templating a plan for dataset prep, a requirements doc for champion/challenger criteria, and a validation checklist for PSI, KS, and shadow-traffic comparison — removes the "which Confluence page?" moment from every model release.</p>
+
+      <h3>A team-specific skill to start with</h3>
+
+      <p>If you only write one skill for your team this quarter, make it the one that captures your most error-prone recurring workflow. For a data science team at a bank, a strong candidate is <code>model-update</code>:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>skills/model-update/SKILL.md</strong> <span class="file-tag">team skill</span></div>
+<div class="file-body">---
+name: model-update
+description: Scaffold a spec for promoting a new model version (or
+  recalibration) of a scoring service. Triggers on "new model
+  version", "refresh the model", "champion challenger setup".
+---
+
+# Model Update Spec Scaffold
+
+## When to use
+Any time you intend to swap a production model artifact, retrain
+an existing model, or promote a challenger.
+
+## Inputs (ask the user)
+- Service name (e.g. credit-scoring-svc, scam-score-svc).
+- New model version / training dataset.
+- Target promotion date.
+
+## Steps
+1. Read `specs/constitution/mission.md` for the target service.
+2. Create `specs/&lt;YYYY-MM-DD&gt;-model-&lt;version&gt;/` with:
+   - `plan.md`            (dataset prep, training, champion-challenger)
+   - `requirements.md`    (acceptance thresholds: AUC, PSI, KS, latency)
+   - `validation.md`      (shadow traffic plan, rollback plan, audit log)
+3. Pre-fill `requirements.md` with the service's standing SLAs
+   from `constitution/tech-stack.md`.
+4. Stop. Ask the user to confirm thresholds before implementation.
+
+## Non-goals
+- Do NOT auto-run training.
+- Do NOT modify the production artifact registry.
+- Do NOT skip the shadow-traffic validation phase.</div>
+      </div>
+
+      <p>Notice the "Non-goals" section. For a skill that touches production risk, it is the most important part of the file. It gives the agent explicit permission to refuse. When a hurried engineer types "just promote the model already," the skill holds the line — not because the engineer is wrong, but because the workflow is designed to keep the check visible.</p>
+
+      <hr>
+
+      <div class="step-label">Lesson 16</div>
+      <h2>Where to go from here</h2>
+
+      <p>The conclusion of the course is short, which is appropriate: the working knowledge is in the earlier lessons, and the closing section is really a checklist for getting started in your own repo. The honest version, rewritten for a production environment:</p>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">01</span>
+          <p><strong>Pick one service.</strong> Not the most complex and not the least important. The one you'll most regret not having a constitution for when the next incident happens.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">02</span>
+          <p><strong>Write the constitution first, standalone PR.</strong> Do this before any feature work. Get it reviewed. Merge it with no code changes.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">03</span>
+          <p><strong>Run the next feature through plan–implement–verify.</strong> Don't try to retrofit every old feature. Just use the workflow on the next piece of real work.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">04</span>
+          <p><strong>After 2–3 features, extract a skill.</strong> Whatever you did three times in a row — scaffolding a spec, writing a changelog, promoting a model — turn it into a <code>SKILL.md</code>. Commit it.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">05</span>
+          <p><strong>Try a second agent.</strong> Have one engineer on the team run the same workflow in a different tool. If the workflow works, the repo is portable. If it doesn't, fix the gaps.</p>
+        </div>
+      </div>
+
+      <p>None of these steps require buy-in from an executive or a platform team. They happen inside a single repo on a single service, and the payoff compounds quickly. Two months in, the service has a written constitution, a portfolio of completed feature specs, and a few reusable skills. Six months in, another team notices your repo is easier to onboard into than theirs.</p>
+
+      <h3>The one-line summary</h3>
+
+      <div class="callout">
+        <p>Spec-driven development is the practice of making your workflow legible to the next person who opens the repo — human or agent, same tool or different tool, same quarter or three years later. Everything else in these five posts is mechanism.</p>
+      </div>
+
+      <h3>What I would change for Cake</h3>
+
+      <p>The course is good but it assumes a single engineer working on a small webapp. Two adjustments are worth making for a team shipping production risk services at a bank:</p>
+
+      <p><strong>Treat the constitution as a reviewed artifact, not a living document.</strong> In the course Paul Everitt edits <code>mission.md</code> freely during sessions. In a bank, changing the mission file of a scoring service should require a PR and a reviewer — not because we distrust engineers, but because "what this service is for" is information that audit, compliance, and on-call all depend on.</p>
+
+      <p><strong>Add a rollback clause to every validation.md.</strong> The course's validation sections focus on "does the feature work?" We need an additional section: "how do we back it out if it doesn't?" For anything that affects live decisioning, the rollback plan is non-negotiable and the skill should enforce its presence.</p>
+
+      <p><strong>Version the skills themselves.</strong> Our <code>model-update</code> skill today assumes a specific feature store schema and a specific Kafka topic contract. Both will change. The skill needs a version marker and an owner, same as a piece of infrastructure, so that when the thresholds drift we know who to ask.</p>
+
+      <p>With those three adjustments, the workflow the course teaches transfers cleanly to what we actually ship. The course provides the scaffolding; the adjustments turn it into something a regulator would be comfortable with.</p>
+
+      <hr>
+
+      <h2>Closing the series</h2>
+
+      <p>Five posts, one idea: write the specs, let the agent do the mechanical work, validate everything the spec promised. Every other concern — which agent, which IDE, which model, which language — falls out of that as a detail.</p>
+
+      <p>The course is worth taking if you have an afternoon. The real value, though, is in doing the work in your own repo. Pick a service this week, write its constitution, and ship the next feature with the plan–implement–verify loop. The posts are only useful to the extent you try the thing.</p>
+
+      <p class="src-note">Adapted from Lessons 14–16 of <a href="https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/">Spec-Driven Development with Coding Agents</a>, taught by Paul Everitt (JetBrains). Skill file format follows the convention used in the course's companion repo at <a href="https://github.com/https-deeplearning-ai/sc-spec-driven-development-files">https-deeplearning-ai/sc-spec-driven-development-files</a>.</p>
+
+    </div>
+
+    <div class="post-nav">
+      <a href="p4-mvp-and-legacy.html">← Part 4: MVP and Rescuing Legacy Code</a>
+      <a href="../spec-driven-development-with-coding-agents.html">Series overview →</a>
+    </div>
+  </div>
+
+  <script>
+    let dark = false;
+    function toggleDark() {
+      dark = !dark;
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('toggleIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('toggleLabel').textContent = dark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark') toggleDark();
+  </script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Driving a multi-phase spec to MVP and then retrofitting spec-driven development onto an existing codebase. The most directly applicable lesson for services already in production." />
+  <meta name="author" content="Le Thanh Binh" />
+  <link rel="canonical" href="https://hinetabi.github.io/blog/spec-driven-development/p4-mvp-and-legacy.html" />
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://hinetabi.github.io/blog/spec-driven-development/p4-mvp-and-legacy.html" />
+  <meta property="og:site_name"   content="Le Thanh Binh" />
+  <meta property="og:title"       content="Part 4: MVP and Rescuing Legacy Code" />
+  <meta property="og:description" content="Driving a multi-phase spec to MVP and then retrofitting SDD onto an existing codebase." />
+  <meta property="article:author"        content="Le Thanh Binh" />
+  <meta property="article:published_time" content="2026-04-21" />
+  <meta property="article:tag"           content="Coding Agents, Spec-Driven Development, Legacy Code, MLOps" />
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Part 4: MVP and Rescuing Legacy Code" />
+  <meta name="twitter:description" content="Driving to MVP and retrofitting SDD onto services already in production." />
+  <title>Part 4: MVP and Rescuing Legacy Code — Le Thanh Binh</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8; --bg-secondary: #f1efea; --bg-card: #ffffff;
+      --text-primary: #1a1a18; --text-secondary: #6b6b67;
+      --border: rgba(0,0,0,0.09); --border-hover: rgba(0,0,0,0.18);
+      --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+      --amber: #F59E0B; --amber-bg: #FEF3C7; --amber-text: #92400E;
+      --red: #EF4444; --red-bg: #FEE2E2; --red-text: #991B1B;
+      --radius-sm: 5px; --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px;
+      --transition: 0.22s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    body.dark {
+      --bg: #111110; --bg-secondary: #1c1c1a; --bg-card: #1e1e1c;
+      --text-primary: #f0ede6; --text-secondary: #888780;
+      --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.16);
+      --green-bg: rgba(29,158,117,0.12); --green-text: #6ee9c0;
+      --amber-bg: rgba(245,158,11,0.12); --amber-text: #fcd34d;
+      --red-bg: rgba(239,68,68,0.12); --red-text: #fca5a5;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); transition: background var(--transition), color var(--transition); min-height: 100vh; }
+    .site { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .nav-left { display: flex; align-items: center; gap: 1rem; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--text-primary); font-family: 'DM Mono', monospace; text-decoration: none; }
+    .toggle-btn { font-size: 13px; padding: 5px 13px; border: 0.5px solid var(--border-hover); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: border-color var(--transition); }
+    .toggle-btn:hover { border-color: var(--green); }
+    .back-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .back-link:hover { color: var(--text-primary); }
+
+    .post-header { margin-bottom: 3rem; }
+    .post-tag { font-size: 12px; font-weight: 500; color: var(--green-text); background: var(--green-bg); padding: 4px 11px; border-radius: var(--radius-pill); display: inline-block; margin-bottom: 1rem; }
+    .series-nav-label { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; margin-bottom: 0.5rem; }
+    .post-title { font-size: 30px; font-weight: 500; color: var(--text-primary); line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 0.85rem; }
+    .post-meta { font-size: 13px; color: var(--text-secondary); }
+
+    .post-content { line-height: 1.8; }
+    .post-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.1rem; }
+    .post-content h2 { font-size: 19px; font-weight: 500; color: var(--text-primary); margin-top: 3rem; margin-bottom: 0.85rem; letter-spacing: -0.3px; }
+    .post-content h3 { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-top: 1.75rem; margin-bottom: 0.55rem; }
+    .post-content ul, .post-content ol { padding-left: 1.25rem; margin-bottom: 1.1rem; }
+    .post-content li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0.35rem; line-height: 1.7; }
+    .post-content code { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px; color: var(--text-primary); }
+    .post-content strong { color: var(--text-primary); font-weight: 500; }
+    .post-content em { color: var(--text-primary); }
+    .step-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'DM Mono', monospace; margin-bottom: 0.4rem; }
+    hr { border: none; border-top: 0.5px solid var(--border); margin: 2.5rem 0; }
+
+    .callout { background: var(--green-bg); border-left: 3px solid var(--green); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .callout p { margin-bottom: 0; font-size: 14px; color: var(--green-text); }
+    .callout.warn { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout.warn p { color: var(--amber-text); }
+
+    pre.codeblock { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6; color: var(--text-primary); overflow-x: auto; margin: 1rem 0; white-space: pre; }
+    pre.codeblock .c { color: var(--text-secondary); }
+
+    .file-block { border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); margin: 1rem 0; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .file-head { background: var(--bg-secondary); border-bottom: 0.5px solid var(--border); padding: 0.5rem 0.85rem; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
+    .file-head strong { color: var(--text-primary); font-weight: 500; }
+    .file-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-text); background: var(--green-bg); padding: 2px 7px; border-radius: var(--radius-pill); }
+    .file-body { padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-wrap; overflow-x: auto; }
+
+    .phase-grid { display: flex; flex-direction: column; gap: 8px; margin: 1.25rem 0; }
+    .phase-row { display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.7rem 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 0.5px solid var(--border); }
+    .phase-num { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; color: var(--green-text); background: var(--bg-card); padding: 2px 8px; border-radius: var(--radius-pill); flex-shrink: 0; margin-top: 2px; border: 0.5px solid var(--border); white-space: nowrap; }
+    .phase-body { flex: 1; }
+    .phase-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.2rem; }
+    .phase-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+    .output-list { display: flex; flex-direction: column; gap: 6px; margin: 1rem 0; }
+    .output-item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 0.5px solid var(--border); }
+    .output-num { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--green-text); font-weight: 500; flex-shrink: 0; padding-top: 1px; min-width: 22px; }
+    .output-item p { font-size: 13.5px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+    .output-item strong { color: var(--text-primary); }
+
+    .post-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); gap: 1rem; }
+    .post-nav a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .post-nav a:hover { color: var(--green); }
+
+    .src-note { font-size: 12.5px; color: var(--text-secondary); margin-top: 2rem; padding-top: 1.25rem; font-family: 'DM Mono', monospace; letter-spacing: 0.01em; }
+    .src-note a { color: var(--green-text); text-decoration: none; }
+    .src-note a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .post-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <nav>
+      <div class="nav-left">
+        <a class="nav-logo" href="../../index.html">hinetabi.github.io</a>
+        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+          <span id="toggleIcon">🌙</span>
+          <span id="toggleLabel">Dark</span>
+        </button>
+      </div>
+      <a class="back-link" href="../spec-driven-development-with-coding-agents.html">← Series overview</a>
+    </nav>
+
+    <div class="post-header">
+      <span class="post-tag">AI Engineering · Part 4 of 5</span>
+      <div class="series-nav-label">Spec-Driven Development with Coding Agents</div>
+      <h1 class="post-title">MVP and Rescuing Legacy Code</h1>
+      <div class="post-meta">Le Thanh Binh &nbsp;·&nbsp; April 2026</div>
+    </div>
+
+    <!-- Hero: greenfield vs brownfield -->
+    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+      <svg width="100%" viewBox="0 0 700 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <!-- Greenfield side -->
+        <text x="120" y="25" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="var(--green-text)" letter-spacing="0.08em">GREENFIELD · MVP</text>
+        <rect x="20" y="40" width="200" height="36" rx="6" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1"/>
+        <text x="120" y="62" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="var(--text-primary)">constitution first · phases ship incrementally</text>
+        <rect x="20" y="84" width="200" height="36" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="120" y="106" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="var(--text-secondary)">specs lead · code follows</text>
+
+        <!-- divider -->
+        <line x1="350" y1="20" x2="350" y2="135" stroke="var(--border-hover)" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+        <!-- Brownfield side -->
+        <text x="540" y="25" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="var(--amber-text)" letter-spacing="0.08em">BROWNFIELD · LEGACY</text>
+        <rect x="440" y="40" width="200" height="36" rx="6" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+        <text x="540" y="62" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="var(--text-primary)">code exists · specs must catch up</text>
+        <rect x="440" y="84" width="200" height="36" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+        <text x="540" y="106" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="var(--text-secondary)">reverse-engineer the constitution</text>
+
+        <text x="350" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">same workflow, different starting conditions</text>
+      </svg>
+    </div>
+
+    <div class="post-content">
+
+      <p>Parts 2 and 3 walked through spec-driven development as if every service were a greenfield project. Most of ours are not. The services we actually maintain at a digital bank have existed for years, carry the accumulated judgment of a dozen engineers, and come with no written constitution — just folklore, a half-written README, and whatever is in the CODEOWNERS file.</p>
+
+      <p>The course's last act (Lessons 11–13) covers both ends: driving a greenfield spec to MVP, and then retrofitting SDD onto a codebase that already exists. The second half is the one most directly useful for us. This post covers both, in that order.</p>
+
+      <hr>
+
+      <div class="step-label">Greenfield</div>
+      <h2>Driving a spec to MVP</h2>
+
+      <p>Lesson 11 of the course takes AgentClinic from its second shipped feature to a minimum viable product: catalog, booking, dashboard, hardening. The roadmap spans five phases. The <code>requirements.md</code> for that MVP is a compact artifact that is worth reading verbatim because it shows exactly how much detail an MVP spec needs — and exactly how much ambiguity it kills.</p>
+
+      <p>Adapted from the course's actual <code>Lesson_11/specs/2026-04-06-mvp/requirements.md</code>:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/2026-04-06-mvp/requirements.md</strong> <span class="file-tag">AgentClinic MVP</span></div>
+<div class="file-body"># Requirements — MVP (Phases 3–7)
+
+## Scope
+Delivers a fully functional AgentClinic: therapies catalog,
+appointment booking, staff dashboard, and a polished, hardened
+application ready for demo use. Phases 1 and 2 are already merged.
+
+## Phases
+
+### Phase 3 — Therapies Catalog
+- `therapies` table and seed data.
+- `/therapies` list page.
+- Many-to-many mapping: ailments → recommended therapies.
+
+### Phase 4 — Appointment Booking
+- `appointments` table: agent_id, therapist, datetime, status.
+- Booking form on agent detail page.
+- Server-side validation, confirmation page.
+
+### Phase 5 — Staff Dashboard
+- `/dashboard` with summary counts.
+- Table views for staff.
+- Satisfies Mary's requirement.
+
+### Phase 6 — Polish & Accessibility
+- Responsive layout audit.
+- Semantic HTML, landmarks, visible focus.
+
+### Phase 7 — Hardening
+- 404 and 500 pages.
+- Input sanitisation.
+- Logging middleware.
+
+## Decisions
+- Follow the patterns established in Phase 2.
+- No new dependencies unless strictly necessary.
+- PicoCSS + supplemental styles only.
+- Therapist is a plain text field for MVP — no separate table.
+- All phases merged to a single `mvp` branch in discrete,
+  reviewable commits.
+
+## Out of scope
+- Auth, email, therapist profiles, reporting.
+- Docker, deployment.</div>
+      </div>
+
+      <p>The MVP spec is not more work than a single feature spec — it is <em>the same shape</em>, scoped wider. That is the trick. You don't escalate the artifact for bigger features; you just add phases and be explicit about ordering.</p>
+
+      <h3>The MVP discipline</h3>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">01</span>
+          <p><strong>One spec for all phases, one branch, many commits.</strong> Each phase is a discrete commit group. Reviewers can read per-phase; the branch merges as one MVP.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">02</span>
+          <p><strong>Re-use patterns aggressively.</strong> "Follow the patterns established in Phase 2" — this single line saves hours of spec writing because it delegates style to prior work.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">03</span>
+          <p><strong>Call out the out-of-scope section loudly.</strong> The later you are in a project, the more tempted you'll be to sneak in "just one more thing." Make it an explicit "not now."</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">04</span>
+          <p><strong>Replan between phases even inside an MVP.</strong> Ten-minute replans at phase boundaries keep the rest of the MVP honest.</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="step-label">Brownfield</div>
+      <h2>Rescuing a legacy codebase</h2>
+
+      <p>Lesson 12 is the lesson most engineers at a bank will find most useful. You inherit a service. It has working code, maybe some tests, a few scattered Confluence pages, and no written constitution. The question is: can SDD still help?</p>
+
+      <p>Yes, but you have to do the constitution work in reverse. The course's flow, rewritten for a service you might recognise:</p>
+
+      <div class="phase-grid">
+        <div class="phase-row">
+          <span class="phase-num">Step 1</span>
+          <div class="phase-body">
+            <div class="phase-title">Let the agent read the whole repo</div>
+            <div class="phase-desc">Point the agent at the codebase and any existing docs (README, ADRs, runbooks, Confluence exports). Ask it to produce a draft <code>mission.md</code>, <code>tech-stack.md</code>, and <code>roadmap.md</code> based only on what it can see.</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <span class="phase-num">Step 2</span>
+          <div class="phase-body">
+            <div class="phase-title">Correct the agent's fictions</div>
+            <div class="phase-desc">The draft will contain wrong guesses — invented users, misunderstood dependencies, plausible but false invariants. Edit ruthlessly. Ask senior engineers or the original author what is actually true.</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <span class="phase-num">Step 3</span>
+          <div class="phase-body">
+            <div class="phase-title">Add the tribal knowledge the code does not show</div>
+            <div class="phase-desc">Latency SLAs. Who calls this service synchronously. Regulatory constraints. The time a bug in Feature X caused a P1 incident. These do not live in the code; they live in the heads of the team. Write them down.</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <span class="phase-num">Step 4</span>
+          <div class="phase-body">
+            <div class="phase-title">Identify the "banned patterns"</div>
+            <div class="phase-desc">What patterns have bitten you in this codebase? Blanket exception handlers? Synchronous calls on the request path? Circular imports between modules? Put them in <code>tech-stack.md</code> under "Banned" — now any agent session will avoid them.</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <span class="phase-num">Step 5</span>
+          <div class="phase-body">
+            <div class="phase-title">Commit the constitution as its own PR</div>
+            <div class="phase-desc">Get a real review. The review is where the remaining fictions die. Merge the PR, and you have a constitution — no code changes yet.</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <span class="phase-num">Step 6</span>
+          <div class="phase-body">
+            <div class="phase-title">Treat the first new feature as the proof</div>
+            <div class="phase-desc">Write a full feature spec for the next piece of work. Ship it through plan–implement–verify. If the flow feels smooth, the constitution is good enough. If the agent keeps asking questions the constitution doesn't answer, those are constitution gaps — fix them as you go.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p>The first legacy-retrofit constitution is never complete. It's a seed. Every subsequent feature spec surfaces something that belongs in the constitution, and you add it. After three or four features, the constitution stabilises.</p>
+      </div>
+
+      <h3>A worked retrofit</h3>
+
+      <p>Imagine you inherit an existing scam-detection service: a FastAPI app, 40k lines of Python, no declared SLAs, a README that says "run with <code>uvicorn</code>." The first constitution you'd write (with the agent's help, then heavily edited) looks something like this:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/mission.md</strong> <span class="file-tag">retrofit</span></div>
+<div class="file-body"># Mission — Scam Score Service (inherited, stabilising)
+
+Real-time scam detection for transactions and account-opening flows.
+Called by the payments gateway before a transaction posts, returns a
+scam probability in ≤ 30ms.
+
+## Users (confirmed with team, April 2026)
+- **Payments gateway**. Synchronous caller, P99 budget 50ms.
+- **Account-opening flow**. Tolerates 100ms at P95.
+- **Fraud ops dashboard**. Consumes scored events from Kafka.
+
+## Known constraints (discovered the hard way)
+- Model artifacts are loaded at startup only. No hot-reload.
+- Redis outage = we return a neutral score with a specific header
+  so callers can fall back to rule engine.
+- Decision log must be written to Kafka before response returns
+  (fraud audit requirement).
+
+## Open questions (to resolve before next phase)
+- Is the neutral-score behaviour still desired policy?
+- Should Redis be a hard dependency or a soft one?
+- Are we still on the 2023 feature schema or was it migrated?</div>
+      </div>
+
+      <p>Look at the "Open questions" section. That is not a weakness of the spec — it is one of its strongest features. Rather than pretending the constitution is complete, you capture what you do not yet know and promise to resolve it. The next agent session reads those open questions and either asks a human, searches the code, or — honestly — refuses to implement something that depends on an unresolved question. All of these are better outcomes than silent guessing.</p>
+
+      <h3>What breaks during a retrofit</h3>
+
+      <div class="callout warn">
+        <p>The common failure mode is the agent writing a confident, wrong constitution and everyone signing off because it <em>looks</em> plausible. Invent a disagreement process: when the agent writes something you're uncertain about, the default is to mark it with <code>[TBD: confirm with &lt;person&gt;]</code> and come back. Do not let the agent give a false sense of certainty to parts of the system that haven't been audited by a human.</p>
+      </div>
+
+      <hr>
+
+      <div class="step-label">Which to reach for</div>
+      <h2>Greenfield vs brownfield, at a glance</h2>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">G1</span>
+          <p><strong>Greenfield:</strong> constitution before code. Feature specs before implementation. Each phase replans before the next.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">G2</span>
+          <p><strong>Greenfield:</strong> MVP is just a wider feature spec with phases, one branch, many commits.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">B1</span>
+          <p><strong>Brownfield:</strong> agent reads the whole repo, drafts a constitution, you correct its fictions, add tribal knowledge.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">B2</span>
+          <p><strong>Brownfield:</strong> first new feature is the proof the constitution is workable. Constitution stabilises after 3–4 features.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">B3</span>
+          <p><strong>Brownfield:</strong> open questions are part of the constitution. Leave them visible. They force resolution instead of guessing.</p>
+        </div>
+      </div>
+
+      <p>The retrofit is the case that most often gets skipped — "we don't have time to write a constitution for a running service." In practice, the constitution pays for itself in the very next feature. If your last ten tickets in JIRA are 30% clarifying questions and 70% rework, a week on the constitution will save a month of those tickets over the next quarter.</p>
+
+      <p class="src-note">Adapted from Lessons 11–13 of <a href="https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/">Spec-Driven Development with Coding Agents</a>, taught by Paul Everitt (JetBrains). MVP requirements snippet adapted from the course's <a href="https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/main/Lesson_11/specs/2026-04-06-mvp/requirements.md">Lesson 11 companion repo</a>.</p>
+
+    </div>
+
+    <div class="post-nav">
+      <a href="p3-plan-implement-verify.html">← Part 3: The Plan–Implement–Verify Loop</a>
+      <a href="p5-portable-workflows.html">Part 5: Portable Workflows →</a>
+    </div>
+  </div>
+
+  <script>
+    let dark = false;
+    function toggleDark() {
+      dark = !dark;
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('toggleIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('toggleLabel').textContent = dark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark') toggleDark();
+  </script>
+</body>
+</html>

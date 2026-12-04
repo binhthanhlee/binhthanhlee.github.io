@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The plan-implement-verify loop with coding agents. Writing feature specs (plan.md, requirements.md, validation.md), handing off to the agent, and replanning between phases." />
+  <meta name="author" content="Le Thanh Binh" />
+  <link rel="canonical" href="https://hinetabi.github.io/blog/spec-driven-development/p3-plan-implement-verify.html" />
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://hinetabi.github.io/blog/spec-driven-development/p3-plan-implement-verify.html" />
+  <meta property="og:site_name"   content="Le Thanh Binh" />
+  <meta property="og:title"       content="Part 3: The Plan–Implement–Verify Loop" />
+  <meta property="og:description" content="The plan-implement-verify loop with coding agents. Writing feature specs and replanning between phases." />
+  <meta property="article:author"        content="Le Thanh Binh" />
+  <meta property="article:published_time" content="2026-04-21" />
+  <meta property="article:tag"           content="Coding Agents, Spec-Driven Development, AI Engineering" />
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="Part 3: The Plan–Implement–Verify Loop" />
+  <meta name="twitter:description" content="The feature-spec triad and the discipline of updating specs before touching code." />
+  <title>Part 3: The Plan–Implement–Verify Loop — Le Thanh Binh</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8; --bg-secondary: #f1efea; --bg-card: #ffffff;
+      --text-primary: #1a1a18; --text-secondary: #6b6b67;
+      --border: rgba(0,0,0,0.09); --border-hover: rgba(0,0,0,0.18);
+      --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+      --amber: #F59E0B; --amber-bg: #FEF3C7; --amber-text: #92400E;
+      --red: #EF4444; --red-bg: #FEE2E2; --red-text: #991B1B;
+      --radius-sm: 5px; --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px;
+      --transition: 0.22s ease;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    body.dark {
+      --bg: #111110; --bg-secondary: #1c1c1a; --bg-card: #1e1e1c;
+      --text-primary: #f0ede6; --text-secondary: #888780;
+      --border: rgba(255,255,255,0.08); --border-hover: rgba(255,255,255,0.16);
+      --green-bg: rgba(29,158,117,0.12); --green-text: #6ee9c0;
+      --amber-bg: rgba(245,158,11,0.12); --amber-text: #fcd34d;
+      --red-bg: rgba(239,68,68,0.12); --red-text: #fca5a5;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); transition: background var(--transition), color var(--transition); min-height: 100vh; }
+    .site { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .nav-left { display: flex; align-items: center; gap: 1rem; }
+    .nav-logo { font-size: 15px; font-weight: 500; color: var(--text-primary); font-family: 'DM Mono', monospace; text-decoration: none; }
+    .toggle-btn { font-size: 13px; padding: 5px 13px; border: 0.5px solid var(--border-hover); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: border-color var(--transition); }
+    .toggle-btn:hover { border-color: var(--green); }
+    .back-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .back-link:hover { color: var(--text-primary); }
+
+    .post-header { margin-bottom: 3rem; }
+    .post-tag { font-size: 12px; font-weight: 500; color: var(--green-text); background: var(--green-bg); padding: 4px 11px; border-radius: var(--radius-pill); display: inline-block; margin-bottom: 1rem; }
+    .series-nav-label { font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; margin-bottom: 0.5rem; }
+    .post-title { font-size: 30px; font-weight: 500; color: var(--text-primary); line-height: 1.25; letter-spacing: -0.5px; margin-bottom: 0.85rem; }
+    .post-meta { font-size: 13px; color: var(--text-secondary); }
+
+    .post-content { line-height: 1.8; }
+    .post-content p { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.1rem; }
+    .post-content h2 { font-size: 19px; font-weight: 500; color: var(--text-primary); margin-top: 3rem; margin-bottom: 0.85rem; letter-spacing: -0.3px; }
+    .post-content h3 { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-top: 1.75rem; margin-bottom: 0.55rem; }
+    .post-content ul, .post-content ol { padding-left: 1.25rem; margin-bottom: 1.1rem; }
+    .post-content li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0.35rem; line-height: 1.7; }
+    .post-content code { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px; color: var(--text-primary); }
+    .post-content strong { color: var(--text-primary); font-weight: 500; }
+    .post-content em { color: var(--text-primary); }
+    .step-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'DM Mono', monospace; margin-bottom: 0.4rem; }
+    hr { border: none; border-top: 0.5px solid var(--border); margin: 2.5rem 0; }
+
+    .callout { background: var(--green-bg); border-left: 3px solid var(--green); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .callout p { margin-bottom: 0; font-size: 14px; color: var(--green-text); }
+    .callout.warn { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout.warn p { color: var(--amber-text); }
+
+    pre.codeblock { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6; color: var(--text-primary); overflow-x: auto; margin: 1rem 0; white-space: pre; }
+    pre.codeblock .c { color: var(--text-secondary); }
+
+    .file-block { border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); margin: 1rem 0; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .file-head { background: var(--bg-secondary); border-bottom: 0.5px solid var(--border); padding: 0.5rem 0.85rem; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
+    .file-head strong { color: var(--text-primary); font-weight: 500; }
+    .file-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-text); background: var(--green-bg); padding: 2px 7px; border-radius: var(--radius-pill); }
+    .file-body { padding: 0.95rem 1.1rem; font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-wrap; overflow-x: auto; }
+
+    .triad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 1.25rem 0; }
+    .triad-card { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.9rem 1rem; }
+    .triad-head { font-size: 11px; font-weight: 500; font-family: 'DM Mono', monospace; color: var(--green-text); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+    .triad-card h4 { font-size: 13.5px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.3rem; }
+    .triad-card p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+
+    .output-list { display: flex; flex-direction: column; gap: 6px; margin: 1rem 0; }
+    .output-item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 0.5px solid var(--border); }
+    .output-num { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--green-text); font-weight: 500; flex-shrink: 0; padding-top: 1px; min-width: 26px; }
+    .output-item p { font-size: 13.5px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+    .output-item strong { color: var(--text-primary); }
+
+    .post-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); gap: 1rem; }
+    .post-nav a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .post-nav a:hover { color: var(--green); }
+
+    .src-note { font-size: 12.5px; color: var(--text-secondary); margin-top: 2rem; padding-top: 1.25rem; font-family: 'DM Mono', monospace; letter-spacing: 0.01em; }
+    .src-note a { color: var(--green-text); text-decoration: none; }
+    .src-note a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .post-title { font-size: 24px; }
+      .triad-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <nav>
+      <div class="nav-left">
+        <a class="nav-logo" href="../../index.html">hinetabi.github.io</a>
+        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+          <span id="toggleIcon">🌙</span>
+          <span id="toggleLabel">Dark</span>
+        </button>
+      </div>
+      <a class="back-link" href="../spec-driven-development-with-coding-agents.html">← Series overview</a>
+    </nav>
+
+    <div class="post-header">
+      <span class="post-tag">AI Engineering · Part 3 of 5</span>
+      <div class="series-nav-label">Spec-Driven Development with Coding Agents</div>
+      <h1 class="post-title">The Plan–Implement–Verify Loop</h1>
+      <div class="post-meta">Le Thanh Binh &nbsp;·&nbsp; April 2026</div>
+    </div>
+
+    <!-- Hero: feature-spec triad -->
+    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+      <svg width="100%" viewBox="0 0 700 132" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <text x="40" y="28" font-family="DM Mono,monospace" font-size="11" fill="var(--text-secondary)" letter-spacing="0.08em">specs/YYYY-MM-DD-feature-name/</text>
+        <!-- plan -->
+        <rect x="40" y="42" width="190" height="62" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.3"/>
+        <text x="135" y="62" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="var(--green-text)" letter-spacing="0.08em">PLAN.MD</text>
+        <text x="135" y="81" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="var(--text-primary)">how we'll approach it</text>
+        <text x="135" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">steps · risks · decisions</text>
+        <!-- requirements -->
+        <rect x="252" y="42" width="190" height="62" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.3"/>
+        <text x="347" y="62" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="var(--green-text)" letter-spacing="0.08em">REQUIREMENTS.MD</text>
+        <text x="347" y="81" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="var(--text-primary)">what it must do</text>
+        <text x="347" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">scope · contracts · out-of-scope</text>
+        <!-- validation -->
+        <rect x="464" y="42" width="190" height="62" rx="10" fill="var(--bg-card)" stroke="var(--green)" stroke-width="1.3"/>
+        <text x="559" y="62" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="var(--green-text)" letter-spacing="0.08em">VALIDATION.MD</text>
+        <text x="559" y="81" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="var(--text-primary)">how we know it's done</text>
+        <text x="559" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">checks · tests · acceptance</text>
+        <text x="347" y="122" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">one folder per feature · merges with the feature · lives next to the code</text>
+      </svg>
+    </div>
+
+    <div class="post-content">
+
+      <p>The constitution tells the agent what the project <em>is</em>. Feature specs tell it what this specific change does. Together they make the plan–implement–verify loop work: you plan against the constitution, implement against the spec, verify against the validation.</p>
+
+      <p>Lessons 7–10 of the course are one continuous demo: write the spec for "Hello Hono" (Phase 1 of AgentClinic), hand it to the agent, verify, replan, move to Phase 2. This post distils the pattern and rewrites the artifacts for a scoring-service feature instead of a web-app one.</p>
+
+      <hr>
+
+      <div class="step-label">The triad</div>
+      <h2>Three files, one feature</h2>
+
+      <p>Every feature gets its own folder under <code>specs/</code>, named with an ISO date and a slug:</p>
+
+<pre class="codeblock"><span class="c"># Example layout</span>
+specs/
+├── mission.md
+├── tech-stack.md
+├── roadmap.md
+└── 2026-04-15-feature-store-integration/
+    ├── plan.md
+    ├── requirements.md
+    └── validation.md</pre>
+
+      <p>The dated folder is important. Specs are durable — you don't delete them after shipping. Six months later, the <code>2026-04-15-feature-store-integration</code> folder is a historical record of how and why that piece came in.</p>
+
+      <div class="triad-grid">
+        <div class="triad-card">
+          <div class="triad-head">plan.md</div>
+          <h4>The approach</h4>
+          <p>Steps in order. Key decisions and their rationale. Risks you spotted up front. The agent's side of the conversation, ratified by you.</p>
+        </div>
+        <div class="triad-card">
+          <div class="triad-head">requirements.md</div>
+          <h4>The contract</h4>
+          <p>What the feature must do, expressed in terms that can be unambiguously checked. Scope, invariants, and explicit non-goals.</p>
+        </div>
+        <div class="triad-card">
+          <div class="triad-head">validation.md</div>
+          <h4>The gate</h4>
+          <p>Concrete checks. Tests that must pass. Commands to run. Manual spot-checks when they are cheaper than automation.</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="step-label">Plan</div>
+      <h2>1. Write the spec (with the agent, but not from the agent)</h2>
+
+      <p>This is the step that pays the most. Paul Everitt's flow in Lesson 7 is short: prompt the agent with a brief description of the feature, let it draft all three files in the dated folder, then edit them carefully before handing them back.</p>
+
+      <p>Here is a feature spec for Phase 3 of a credit scoring service: integrating the feature store. The <code>plan.md</code>:</p>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/2026-04-15-feature-store-integration/plan.md</strong> <span class="file-tag">Phase 3</span></div>
+<div class="file-body"># Plan — Feature Store Integration
+
+## Goal
+Wire the scoring service to the online feature store. On a request,
+fetch the feature vector for `user_id` and assemble it in the exact
+order declared in `feature_views.yaml`. If any feature is missing,
+return a controlled 422 — not a 500.
+
+## Steps
+1. Add `feast>=0.36` to `pyproject.toml`. Pin exact version.
+2. Wire a `FeatureStore` singleton at app startup, using
+   `feature_views.yaml` as the source of truth for view names and
+   feature order.
+3. Implement `build_feature_vector(user_id: str) -> np.ndarray`. Handle
+   missing features by raising `MissingFeatureError` with the
+   offending view + feature name.
+4. In the `/score` handler, call `build_feature_vector` before any
+   model code. Translate `MissingFeatureError` → 422 with a structured
+   JSON body.
+5. Instrument `credit_feature_missing_total{view, feature}` counter.
+6. Golden-file test: given a pinned `user_id`, the assembled vector
+   must be byte-identical across runs.
+
+## Key decisions
+- **feature_views.yaml is the source of truth.** The agent must not
+  hard-code view names in Python. Anything added to the YAML flows
+  through automatically.
+- **Missing features are 422, not 500.** This is a business decision:
+  downstream LOS needs a distinguishable error for "feature not
+  available yet" versus "scoring system broken."
+- **No retry loop.** Feast has its own retries. Retries in this
+  service will just amplify load on Redis.
+
+## Risks
+- Feast Python client is synchronous. We must wrap it in
+  `asyncio.to_thread` to stay off the event loop.
+- Feature order drift between training and serving is the silent
+  killer. Golden-file test is the only reliable defence.</div>
+      </div>
+
+      <p>Look at the plan's <em>shape</em>: numbered steps, explicit key decisions with rationale, explicit risks. The agent can now execute without making silent trade-offs. If the agent disagrees with a decision, it raises that before implementing — not after.</p>
+
+      <h3>requirements.md — the unambiguous contract</h3>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/2026-04-15-feature-store-integration/requirements.md</strong> <span class="file-tag">Phase 3</span></div>
+<div class="file-body"># Requirements — Feature Store Integration
+
+## In scope
+- Online fetch of feature vector via Feast, keyed by `user_id` (string).
+- Feature order and view names read from `feature_views.yaml` at
+  startup. No hardcoded view names anywhere in code.
+- Missing-feature handling: raise `MissingFeatureError` → return 422
+  `{"error": "missing_feature", "view": "...", "feature": "..."}`.
+- Metric: `credit_feature_missing_total{view, feature}` incremented
+  on every missing feature.
+- All feature-store I/O is off the event loop (`asyncio.to_thread`
+  or equivalent).
+
+## Out of scope
+- Offline materialisation (lives in `credit-training-pipeline`).
+- Feature backfills.
+- Caching layer in front of Feast (Feast's online store is the cache).
+
+## Invariants
+- Feature vector order MUST match training. The golden-file test
+  asserts this via byte-identical vector dump.
+- No fallback values. If a feature is missing, the request fails fast.
+- No logging of raw feature values at INFO or above (potential PII).
+
+## Contracts touched
+- `openapi.yaml`: add 422 response schema for `/score`.
+- `feature_views.yaml`: read-only; this service never writes it.
+
+## Does NOT touch
+- Model loading path (Phase 2, already shipped).
+- Kafka decision events (Phase 6, not yet).</div>
+      </div>
+
+      <p>Every ambiguity collapsed. The agent knows exactly which edge cases are in scope, which are not, and what the invariants are. The word "MUST" appears intentionally — in spec prose, it signals a hard constraint.</p>
+
+      <h3>validation.md — the gate</h3>
+
+      <div class="file-block">
+        <div class="file-head"><strong>specs/2026-04-15-feature-store-integration/validation.md</strong> <span class="file-tag">Phase 3</span></div>
+<div class="file-body"># Validation — Feature Store Integration
+
+## Automated checks
+- `pytest tests/feature_store/` — all pass, including:
+  - `test_vector_order_matches_yaml` — feature order exactly matches
+    declared order in `feature_views.yaml`.
+  - `test_missing_feature_returns_422` — stubbed Feast returns None
+    for one feature; response is 422 with correct JSON body.
+  - `test_metric_incremented_on_missing` — counter increments.
+  - `test_vector_byte_identical_to_golden`
+    (`tests/golden/user_42_vector.npy`).
+- `pytest tests/contract/test_openapi.py` — OpenAPI 422 response
+  schema matches actual response body.
+- `mypy --strict src/feature_store_client.py` — no errors.
+- Load test: `locust -f tests/load/feature_store.py` at 200 RPS for
+  60 seconds; P95 feature-fetch latency < 15ms.
+
+## Manual checks
+- Inspect `credit_feature_missing_total` on local Prometheus after
+  running the stubbed-missing test. Labels include `view` and
+  `feature` names.
+- `/score` logs include `feast_latency_ms` on every request.
+
+## Acceptance
+- All automated checks green on CI.
+- Golden-file test reproducible on a second machine (no implicit
+  dependence on local state).
+- No `Exception: pass` in the new code (grep check in CI).</div>
+      </div>
+
+      <p>The validation file is the reason you can hand off to the agent without watching it code. Every assertion is something the agent can run, see the result of, and iterate against.</p>
+
+      <div class="callout">
+        <p>If you cannot write <code>validation.md</code>, the feature is not ready to implement. That is a feature of the workflow, not a bug.</p>
+      </div>
+
+      <hr>
+
+      <div class="step-label">Implement</div>
+      <h2>2. Hand it over. Step back.</h2>
+
+      <p>Implementation is the least interesting step on paper and the hardest in practice because the human temptation is to keep poking. The course's Lesson 8 is deliberately short: you give the agent the feature folder, you ask it to implement, and you let it cook.</p>
+
+      <p>A couple of rules help:</p>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">01</span>
+          <p><strong>Don't type into the code while the agent is working.</strong> If you must make a change, stop the agent, make the change, then restart — so the agent's log of work stays coherent.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">02</span>
+          <p><strong>If the agent asks a clarifying question, answer it by updating the spec,</strong> not by replying in chat. Then re-point the agent at the spec. The answer lives in the artifact.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">03</span>
+          <p><strong>Stop the agent if it starts editing the constitution.</strong> Constitutional changes are a separate PR. If the feature genuinely requires a constitutional change, that is a signal — pause, write a one-line amendment to the constitution, get a human to sign off, then resume.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">04</span>
+          <p><strong>Let it commit in small batches.</strong> One commit per step in <code>plan.md</code> is a good default. Commit messages that reference the plan step keep history readable.</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="step-label">Verify</div>
+      <h2>3. Run validation.md. Respect what it tells you.</h2>
+
+      <p>Verification is the simplest step in theory and the one that exposes bad spec writing in practice. Run the commands in <code>validation.md</code>. One of three things will happen:</p>
+
+      <ol>
+        <li><strong>Everything passes.</strong> Merge. Move on. Log a note in a changelog if your team keeps one (the course builds a <code>changelog</code> skill in Lesson 10 for exactly this).</li>
+        <li><strong>Something fails because the code is wrong.</strong> Hand the failure back to the agent with a link to <code>validation.md</code>. The agent fixes. Re-verify.</li>
+        <li><strong>Something fails because the spec was wrong.</strong> This is the load-bearing case. Do <em>not</em> patch the code to satisfy a wrong spec. Update the spec first — the plan, requirements, or validation, whichever is at fault — then re-implement. The spec always leads.</li>
+      </ol>
+
+      <div class="callout warn">
+        <p>Case 3 is where most teams fall back into vibe coding. The temptation is "the test is wrong, just tweak the code." Resist. The spec is how you stop drifting. Patching the code to match reality instead of matching intent is the exact thing SDD is built to prevent.</p>
+      </div>
+
+      <hr>
+
+      <div class="step-label">Between phases</div>
+      <h2>Replanning — Lesson 9's best idea</h2>
+
+      <p>After a feature merges, SDD has one more discipline most teams skip: <em>replan</em> before starting the next feature. That means revisiting the constitution (especially the roadmap) and the feature you just shipped, and asking what changed.</p>
+
+      <p>Concretely, a replan is a short agent session where you:</p>
+
+      <div class="output-list">
+        <div class="output-item">
+          <span class="output-num">01</span>
+          <p><strong>Update the roadmap.</strong> Mark the phase done. Add anything you learned as adjustments to future phases.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">02</span>
+          <p><strong>Update the tech stack if needed.</strong> Did you add a new library? A new metric? Codify it now.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">03</span>
+          <p><strong>Write a one-line changelog entry.</strong> Course Lesson 10 packages this as a reusable skill: the agent reads the merged feature spec and appends an entry to <code>CHANGELOG.md</code>.</p>
+        </div>
+        <div class="output-item">
+          <span class="output-num">04</span>
+          <p><strong>Look ahead one phase.</strong> Does the next feature's draft still make sense given what you now know? Better to adjust the roadmap than to start the next feature with a stale plan.</p>
+        </div>
+      </div>
+
+      <p>Replanning costs ten minutes and compounds. By Phase 5 of a project, the constitution is tighter, the roadmap is more realistic, and the agent needs less hand-holding on each feature because the surrounding context keeps getting better.</p>
+
+      <hr>
+
+      <h2>The meta-pattern: specs always precede code</h2>
+
+      <p>If you take nothing else from the loop, take this: <strong>every line of code should be traceable to a line of spec.</strong> Not literally one-to-one, but in the sense that any reader — human or agent — could hold up the code and ask "what intent does this serve?" and find the answer in <code>mission.md</code>, a <code>requirements.md</code>, or a decision in a <code>plan.md</code>.</p>
+
+      <p>When you start finding code that has no corresponding spec, that is where drift lives. That is where the next production incident will come from. Write the spec retroactively if you have to — but write it before the code solidifies.</p>
+
+      <p class="src-note">Adapted from Lessons 7–10 of <a href="https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/">Spec-Driven Development with Coding Agents</a>, taught by Paul Everitt (JetBrains).</p>
+
+    </div>
+
+    <div class="post-nav">
+      <a href="p2-constitution.html">← Part 2: The Project Constitution</a>
+      <a href="p4-mvp-and-legacy.html">Part 4: MVP and Legacy Code →</a>
+    </div>
+  </div>
+
+  <script>
+    let dark = false;
+    function toggleDark() {
+      dark = !dark;
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('toggleIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('toggleLabel').textContent = dark ? 'Light' : 'Dark';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark') toggleDark();
+  </script>
+</body>
+</html>

@@ -64,6 +64,7 @@ section { margin-top: 60px; }
 .profile img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; }
 .profile .en { font-size: 15px; color: var(--ink-2); margin: 0 0 10px; }
 .profile .role { margin: 0; font-size: 16.5px; }
+.profile .muted { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
 .profile .links { margin: 10px 0 0; font-size: 15.5px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .status {
   margin: 28px 0 0; padding: 11px 14px;
@@ -74,7 +75,7 @@ section { margin-top: 60px; }
 /* ---------- Story ---------- */
 .story { margin-top: 40px; }
 .story p { font-size: 18.5px; line-height: 1.68; }
-.story p:first-child { font-size: 21px; line-height: 1.5; }
+.story p:first-child { font-size: 20px; line-height: 1.5; }
 
 /* ---------- Time axis ---------- */
 .axis { margin: 36px 0 0; }
@@ -131,7 +132,8 @@ footer .wrap { padding-top: 20px; padding-bottom: 48px; font-size: 14px; color: 
   main.wrap { padding-top: 32px; }
   .profile { grid-template-columns: 88px 1fr; gap: 18px; }
   .profile img { width: 88px; height: 88px; }
-  .profile .links { grid-column: 1 / -1; }
+  .profile .muted { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+.profile .links { grid-column: 1 / -1; }
   h1 { font-size: 27px; }
   .story p { font-size: 17.5px; }
   .story p:first-child { font-size: 19px; }

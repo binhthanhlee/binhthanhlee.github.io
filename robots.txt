@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hinetabi.github.io/sitemap.xml
+Sitemap: https://thanhbinhlee.github.io/sitemap.xml

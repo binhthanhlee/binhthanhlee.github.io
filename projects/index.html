@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3LNV66EG8G');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects – Binh Thanh Le</title>
+  <meta name="description" content="Hackathon, research and engineering projects by Binh Thanh Le: LLM agents for banking and hospital data, Vietnamese spelling correction, embedding search and credit scoring." />
+  <meta name="author" content="Binh Thanh Le" />
+  <link rel="canonical" href="https://binhthanhlee.github.io/projects/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://binhthanhlee.github.io/projects/" />
+  <meta property="og:site_name" content="Binh Thanh Le" />
+  <meta property="og:title" content="Projects" />
+  <meta property="og:description" content="Hackathon, research and engineering projects by Binh Thanh Le: LLM agents for banking and hospital data, Vietnamese spelling correction, embedding search and credit scoring." />
+  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/projects/tcb-10.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../resources/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="home" href="../">Binh Thanh Le</a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="./" aria-current="page">Projects</a>
+        <a href="../writing/">Writing</a>
+        <a href="../cv/">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Projects</h1>
+    <p class="lede">Hackathon, research and engineering projects, newest first. Each card says what was built, what I did, and where to find the code.</p>
+
+    <section class="pgrid" aria-label="Featured projects">
+      <article class="pcard">
+        <a class="pimg" href="bank-product-likelihood.html"><img src="../resources/img/projects/tcb-10.jpg" alt="Product recommendation details: a customer's likelihood score for a credit card product, with an LLM-written explanation" width="1288" height="1416" loading="lazy"></a>
+        <div class="pbody">
+          <p class="pmeta">Jun 2025 · Hackathon · Team of 5</p>
+          <h2><a href="bank-product-likelihood.html">Real-time likelihood engine for bank products</a></h2>
+          <p class="award">Second Prize (2nd of 106 teams), Hack &lt;CX&gt; Together 2025</p>
+          <p>LLM agents clean and profile bank data, select features, train a likelihood model and explain why each product suits each customer.</p>
+          <p class="mine"><strong>My part:</strong> the ETL pipeline and the data-cleaning, schema-analysis and explanation agents.</p>
+          <p class="tags">Python · LangGraph · FastAPI · scikit-learn · SHAP</p>
+          <p class="plinks"><a href="bank-product-likelihood.html">Write-up</a><a href="https://github.com/bhdl-ai/tcb-ai">Code</a></p>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <a class="pimg" href="hospital-insight-pipeline.html"><img src="../resources/img/projects/nrc-1.jpg" alt="Analysis canvas: sentiment analysis, summary, reasoning and suggested actions for hospital survey data, next to a chat panel" width="1600" height="797" loading="lazy"></a>
+        <div class="pbody">
+          <p class="pmeta">Oct 2024 · Hackathon · Team of 7</p>
+          <h2><a href="hospital-insight-pipeline.html">Autonomous insight pipeline for hospital data</a></h2>
+          <p class="award">Runner-up, NRC × FPT Hackathon 2024</p>
+          <p>A virtual data analyst for a hospital: it finds trends in patient and staff data, summarises open-text feedback and answers questions with charts.</p>
+          <p class="mine"><strong>My part:</strong> the pipeline for open-text feedback (sentiment, summaries, suggested actions) and question generation.</p>
+          <p class="tags">Python · LangChain · FastAPI · E2B · PostgreSQL</p>
+          <p class="plinks"><a href="hospital-insight-pipeline.html">Write-up</a><a href="https://github.com/bhdl-ai/nrc-ai">Code</a></p>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <a class="pimg pad" href="https://doi.org/10.1007/978-3-031-84353-2_3"><img src="../resources/img/pointer-generator.png" alt="Pointer-generator network: a Transformer encoder-decoder whose output mixes the vocabulary and attention distributions" width="645" height="424" loading="lazy"></a>
+        <div class="pbody">
+          <p class="pmeta">2023–24 · Bachelor's thesis · Research</p>
+          <h2><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Vietnamese spelling correction with a pointer-generator network</a></h2>
+          <p class="award">Thesis graded 9.9/10; published at ICAISC 2024 (Springer)</p>
+          <p>A Transformer with a copy mechanism, so that words the model has never seen, such as names, are copied from the input instead of being "corrected". Trained on artificially corrupted Vietnamese text.</p>
+          <p class="mine"><strong>My part:</strong> my bachelor's thesis; second author of the paper.</p>
+          <p class="tags">Python · PyTorch</p>
+          <p class="plinks"><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a><a href="https://github.com/binhthanhlee/Pointer-Network">Code</a></p>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <a class="pimg" href="../auto-eda.html"><img src="../resources/img/projects/auto-eda.jpg" alt="Auto EDA overview of a sample loan dataset: row and column counts, missing rate, and a table of every column with its type, missing values and range" width="1200" height="750" loading="lazy"></a>
+        <div class="pbody">
+          <p class="pmeta">2026 · Personal tool</p>
+          <h2><a href="../auto-eda.html">Auto EDA</a></h2>
+          <p>A CSV explorer for the first look at a dataset: overview, automatic insights, histograms, bar charts and a correlation heatmap. It runs entirely in the browser, so no data is uploaded.</p>
+          <p class="tags">JavaScript · HTML · CSS</p>
+          <p class="plinks"><a href="../auto-eda.html">Open the tool</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="work">
+      <h2 id="work">Work, written up</h2>
+      <p class="small">Projects from my jobs cannot be open-sourced, so I describe the methods in long-form articles instead, without company data.</p>
+      <ul class="list">
+        <li><span><a href="../blog/building-credit-score-models-in-digital-bank.html">Building credit score models in a digital bank</a><span class="sub">Problem framing, data sources, EDA, training, business impact, deployment and monitoring. From my work at Cake by VPBank.</span></span><span class="when">7 parts</span></li>
+        <li><span><a href="../blog/text-embedding-at-scale.html">Developing and deploying text embedding models at scale</a><span class="sub">Embedding search for ads at Coc Coc: 30 million ads, 7 million requests a day.</span></span><span class="when">Article</span></li>
+        <li><span><a href="../blog/eda-banking/p1-why-explore.html">EDA for banking loans</a><span class="sub">Missing values, distributions, relationships, outliers and the target, on loan data.</span></span><span class="when">8 parts</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="other">
+      <h2 id="other">Earlier projects</h2>
+      <ul class="list dated">
+        <li><span class="when">Apr 2024</span><span><a href="https://github.com/binhthanhlee/onnx">Model serving with ONNX, TorchServe and DVC</a><span class="sub">Exporting PyTorch models to ONNX, serving them with TorchServe, and versioning models and data with DVC.</span></span></li>
+        <li><span class="when">Nov 2023</span><span><a href="https://github.com/binhthanhlee/SC-CopyNet">SC-CopyNet</a><span class="sub">First experiments on Vietnamese spelling correction with a copy mechanism, before the thesis model.</span></span></li>
+        <li><span class="when">Jun 2023</span><span><a href="https://github.com/binhthanhlee/ML-system">MLOps Marathon 2023</a><span class="sub">Competition solution: data processing, model tracking and registry in MLflow, and a model server in Docker.</span></span></li>
+        <li><span class="when">Mar 2023</span><span><a href="https://github.com/binhthanhlee/Visual-Question-Answering">Visual question answering</a><span class="sub">An end-to-end model that answers questions about images.</span></span></li>
+        <li><span class="when">Feb 2023</span><span><a href="https://github.com/binhthanhlee/Knowledge-graph-using-Transformers">Knowledge graphs from text</a><span class="sub">Relation extraction with REBEL, a sequence-to-sequence model, plus a <a href="https://github.com/binhthanhlee/Knowledge-graph-tools-visualization">mind-map viewer</a> for the extracted graph.</span></span></li>
+      </ul>
+      <p class="more"><a href="https://github.com/binhthanhlee?tab=repositories">All repositories on GitHub</a></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Last updated December 2026.</div></footer>
+</body>
+</html>

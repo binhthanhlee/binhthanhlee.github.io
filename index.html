@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
   <script>
@@ -38,8 +38,9 @@
       <a class="home" href="./">Binh Thanh Le</a>
       <nav aria-label="Main">
         <a href="./" aria-current="page">Home</a>
-        <a href="cv/">CV</a>
+        <a href="projects/">Projects</a>
         <a href="writing/">Writing</a>
+        <a href="cv/">CV</a>
       </nav>
     </div>
   </header>
@@ -70,20 +71,79 @@
       </div>
     </div>
 
-    <section id="news">
-      <h2>News</h2>
-      <ul class="news">
-        <li><span class="when">Jul 2026</span><span>Promoted to Senior Data Scientist at Cake by VPBank.</span></li>
-        <li><span class="when">Jun 2025</span><span>Won <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">Second Prize at Hack &lt;CX&gt; Together 2025</a>, a banking hackathon by BK Fintech (Hanoi University of Science and Technology) with Techcombank, out of 106 teams.</span></li>
-        <li><span class="when">Jun 2025</span><span>Joined Cake by VPBank, moving from search to credit scoring.</span></li>
-      </ul>
-      <details class="earlier">
-        <summary>Earlier news (2)</summary>
-        <ul class="news">
-          <li><span class="when">Jun 2024</span><span>Completed my Bachelor in Information Technology at FPT University, GPA 9.00/10 (Excellent).</span></li>
-          <li><span class="when">Apr 2024</span><span>Joined Coc Coc as a Data Scientist in search and advertising.</span></li>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div>
+          <h3>Bachelor in Information Technology (Artificial Intelligence)</h3>
+          <p class="where"><a href="https://daihoc.fpt.edu.vn">FPT University</a>, Hanoi, Vietnam</p>
+        </div>
+        <span class="when">Oct 2020 – Apr 2024</span>
+        <ul>
+          <li>GPA 9.00/10, Excellent (the highest degree classification); full-tuition scholarship.</li>
+          <li>Thesis: <em>Handling OOV Problem in Vietnamese Spelling Error Correction</em> (9.9/10), published at ICAISC 2024.</li>
         </ul>
-      </details>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="entry">
+        <div>
+          <h3>Senior Data Scientist</h3>
+          <p class="where"><a href="https://cake.vn">Cake by VPBank</a> (digital bank), Hanoi</p>
+        </div>
+        <span class="when">Jul 2026 – Present</span>
+        <ul>
+          <li>Built 6 credit scoring models for new-to-bank and existing customers, using credit bureau and alternative data.</li>
+          <li>Cut the credit card roll rate by 30% at a stable approval rate; raised Paylater monthly spending by 10% at a stable bad rate.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Data Scientist</h3>
+          <p class="where">Cake by VPBank, Hanoi</p>
+        </div>
+        <span class="when">Jun 2025 – Jun 2026</span>
+        <ul>
+          <li>Developed the bank's feature store and AutoML system for credit scoring.</li>
+          <li>Built data pipelines and data marts (BigQuery, dbt, Airflow) and model-monitoring dashboards (approval rate, bad rate, PSI).</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Data Scientist, search and advertising</h3>
+          <p class="where"><a href="https://www.coccoc.com">Coc Coc</a> (Vietnamese search engine and browser), Hanoi</p>
+        </div>
+        <span class="when">Apr 2024 – May 2025</span>
+        <ul>
+          <li>Raised shopping-ad search accuracy from 65% to 85% with text-embedding retrieval and ranking.</li>
+          <li>Built an <a href="blog/text-embedding-at-scale.html">embedding search service</a> over 30 million ads: 7 million requests a day (~150 requests/s) at ~30 ms P95 latency.</li>
+          <li>Doubled the click-through rate of new-tab ads with a content-based recommender.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>Data Scientist, LLM applications</h3>
+          <p class="where">UPP Global Technology JSC, Hanoi (during my degree)</p>
+        </div>
+        <span class="when">Dec 2022 – Mar 2024</span>
+        <ul>
+          <li>Built hybrid (semantic and taxonomy-based) document retrieval for a RAG system, reaching an MRR of 0.95.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected projects</h2>
+      <ul class="sel">
+        <li><a href="projects/bank-product-likelihood.html"><strong>Real-time likelihood engine for bank products</strong></a> – Second Prize of 106 teams, Hack &lt;CX&gt; Together 2025. LLM agents clean and profile bank data, train a likelihood model and explain each recommendation. <span class="when">2025</span></li>
+        <li><a href="projects/hospital-insight-pipeline.html"><strong>Autonomous insight pipeline for hospital data</strong></a> – Runner-up, NRC × FPT Hackathon 2024. LLM agents analyse patient data and staff feedback and answer questions with charts. <span class="when">2024</span></li>
+        <li><a href="blog/building-credit-score-models-in-digital-bank.html"><strong>Credit scoring in a digital bank</strong></a> – a seven-part write-up of building a credit score model at a bank: problem framing, data sources, training, business impact, deployment and monitoring. <span class="when">2025–26</span></li>
+        <li><a href="blog/text-embedding-at-scale.html"><strong>Text embedding search at scale</strong></a> – training, serving and monitoring embedding models for ad search at Coc Coc. <span class="when">2024–25</span></li>
+        <li><a href="https://github.com/binhthanhlee/Pointer-Network"><strong>Vietnamese spelling correction with a pointer-generator network</strong></a> – a Transformer that copies unknown words from the input; my thesis, published at ICAISC 2024. <span class="when">2024</span></li>
+      </ul>
+      <p class="more"><a href="projects/">All projects</a></p>
     </section>
 
     <section id="publications">
@@ -100,6 +160,36 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <section id="honours">
+      <h2>Honours and awards</h2>
+      <ul class="list awards">
+        <li><span>Second Prize (2nd of 106 teams), <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025">Hack &lt;CX&gt; Together 2025</a>, BK Fintech (Hanoi University of Science and Technology) with Techcombank</span><span class="when">2025</span></li>
+        <li><span>Runner-up, NRC × FPT Hackathon 2024</span><span class="when">2024</span></li>
+        <li><span>Excellent degree classification (GPA 9.00/10), FPT University</span><span class="when">2024</span></li>
+        <li><span>Second Prize (Division B), F Talent Code 2022, FPT University programming contest</span><span class="when">2022</span></li>
+        <li><span>Highest-scoring student of the semester, FPT University (Fall 2021)</span><span class="when">2021</span></li>
+        <li><span>Full-tuition scholarship, FPT University</span><span class="when">2021–2024</span></li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Technical skills</h2>
+      <dl class="skills">
+        <dt>Domain</dt><dd>Credit scoring (application and behavioural), search and recommendation, LLM applications (RAG, agents)</dd>
+        <dt>Machine learning</dt><dd>Python, scikit-learn, PyTorch, TensorFlow, Transformers, AutoGluon, LangChain, LangGraph, pandas</dd>
+        <dt>Data engineering</dt><dd>SQL, BigQuery, dbt, Airflow, ClickHouse, PostgreSQL, MySQL, Redis, Kafka, Milvus</dd>
+        <dt>MLOps</dt><dd>MLflow, Docker, Kubernetes, FastAPI, Azure, Grafana, Prometheus, Git</dd>
+      </dl>
+    </section>
+
+    <section id="languages">
+      <h2>Languages</h2>
+      <dl class="skills">
+        <dt>Vietnamese</dt><dd>Native</dd>
+        <dt>English</dt><dd>Full professional proficiency; IELTS Academic scheduled for December 2026</dd>
+      </dl>
     </section>
 
   </main>

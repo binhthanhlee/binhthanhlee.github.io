@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3LNV66EG8G');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous insight pipeline for hospital data – Binh Thanh Le</title>
+  <meta name="description" content="Runner-up at NRC × FPT Hackathon 2024: a virtual data analyst that analyses hospital data and feedback and answers questions with charts." />
+  <meta name="author" content="Binh Thanh Le" />
+  <link rel="canonical" href="https://binhthanhlee.github.io/projects/hospital-insight-pipeline.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://binhthanhlee.github.io/projects/hospital-insight-pipeline.html" />
+  <meta property="og:site_name" content="Binh Thanh Le" />
+  <meta property="og:title" content="Autonomous insight pipeline for hospital data" />
+  <meta property="og:description" content="Runner-up at NRC × FPT Hackathon 2024: a virtual data analyst that analyses hospital data and feedback and answers questions with charts." />
+  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/projects/nrc-1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../resources/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="home" href="../">Binh Thanh Le</a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="./">Projects</a>
+        <a href="../writing/">Writing</a>
+        <a href="../cv/">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow">
+    <p class="crumb"><a href="./">Projects</a></p>
+    <h1>Autonomous insight pipeline for hospital data</h1>
+    <p class="lede">A virtual data analyst for hospital staff. It reads patient data and staff feedback, finds unusual trends, summarises open-text comments, suggests actions, and answers questions in natural language with charts.</p>
+
+    <dl class="facts">
+      <dt>Event</dt><dd>NRC × FPT Hackathon 2024</dd>
+      <dt>Result</dt><dd>Runner-up</dd>
+      <dt>Dates</dt><dd>October 2024</dd>
+      <dt>Team</dt><dd>BHDL, 7 members: Đình Anh Nguyễn, Thai Minh Pham Vu, Quy Dao Xuan, Ho Vu, Khuất Mạnh Hoàng, Nguyen Gia Binh and me</dd>
+      <dt>My role</dt><dd>The pipeline for open-text feedback and the question-generation step (37 of the 110 commits in the AI repository)</dd>
+      <dt>Stack</dt><dd>Python, LangChain, FastAPI, OpenAI models, E2B code interpreter (a sandbox that runs the generated analysis code), PostgreSQL, pandas. The web app was built by teammates.</dd>
+      <dt>Code</dt><dd><a href="https://github.com/bhdl-ai/nrc-ai">github.com/bhdl-ai/nrc-ai</a></dd>
+    </dl>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Hospitals collect surveys and feedback from patients and staff, but much of it goes unanalysed: the numbers need a data analyst, and the free-text comments need someone to read them all. Our goal was a tool that a manager without data skills could use to see what the data says and what to do about it.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p>After a dataset is uploaded, two pipelines run side by side, and their results appear as connected cards on a canvas:</p>
+      <ul>
+        <li><strong>Structured data.</strong> The system brainstorms questions worth asking about the data, writes and runs analysis code in a sandbox for each one, draws a chart, and reasons about what the chart shows.</li>
+        <li><strong>Open-text feedback.</strong> Comments go through sentiment analysis and summarisation, and the system suggests actions based on the main themes.</li>
+      </ul>
+      <p>Staff can then ask follow-up questions in the chat panel, for example "draw a bar chart that shows the distribution of age", and get a chart and an answer.</p>
+
+      <figure class="shot">
+        <img src="../resources/img/projects/nrc-1.jpg" alt="Analysis canvas with cards for sentiment analysis, summary, reasoning and suggested actions, and rows of brainstormed questions with charts, next to a chat panel" width="1600" height="797" loading="lazy">
+        <figcaption>The analysis canvas for an uploaded survey (30 records): the open-text pipeline on the top row, brainstormed questions with charts below, and the chat on the right.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <ul>
+        <li>The open-text pipeline: sentiment analysis, summarisation and suggested actions, linked to each respondent, with batch processing.</li>
+        <li>The question-generation step that proposes what to analyse in the structured data.</li>
+        <li>Wiring both pipelines into the API, so that they run as background tasks for each user session.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <p>A hackathon prototype tested on small sample datasets. Generated analysis code runs in a sandbox, but its answers were not checked against a human analyst's, and patient data would need strict access control before real use.</p>
+    </section>
+
+    <p class="more"><a href="./">← All projects</a></p>
+  </main>
+
+  <footer><div class="wrap">Last updated December 2026.</div></footer>
+</body>
+</html>

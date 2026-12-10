@@ -2,119 +2,119 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://thanhbinhlee.github.io/</loc>
+    <loc>https://binhthanhlee.github.io/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/building-credit-score-models-in-digital-bank.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/building-credit-score-models-in-digital-bank.html</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p1-problem-formulation.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p1-problem-formulation.html</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p2-data-source.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p2-data-source.html</loc>
     <lastmod>2026-01-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p3-eda.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p3-eda.html</loc>
     <lastmod>2026-02-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p4-model-training.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p4-model-training.html</loc>
     <lastmod>2026-02-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p5-business-impact.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p5-business-impact.html</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p6-deploy.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p6-deploy.html</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/credit-score-p7-monitoring.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/credit-score-p7-monitoring.html</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/text-embedding-at-scale.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/text-embedding-at-scale.html</loc>
     <lastmod>2026-04-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/spec-driven-development-with-coding-agents.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/spec-driven-development-with-coding-agents.html</loc>
     <lastmod>2026-04-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/spec-driven-development/p1-why-sdd.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/spec-driven-development/p1-why-sdd.html</loc>
     <lastmod>2026-04-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/spec-driven-development/p2-constitution.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/spec-driven-development/p2-constitution.html</loc>
     <lastmod>2026-04-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/spec-driven-development/p3-plan-implement-verify.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/spec-driven-development/p3-plan-implement-verify.html</loc>
     <lastmod>2026-04-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/spec-driven-development/p4-mvp-and-legacy.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/spec-driven-development/p4-mvp-and-legacy.html</loc>
     <lastmod>2026-04-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/blog/spec-driven-development/p5-portable-workflows.html</loc>
+    <loc>https://binhthanhlee.github.io/blog/spec-driven-development/p5-portable-workflows.html</loc>
     <lastmod>2026-04-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://thanhbinhlee.github.io/writing/</loc>
+    <loc>https://binhthanhlee.github.io/writing/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
   </url>

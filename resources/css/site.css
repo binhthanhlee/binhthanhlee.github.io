@@ -443,3 +443,112 @@ footer a:hover { color: #FFD8C9; text-decoration-color: #FFD8C9; }
 
 @media (prefers-reduced-motion: reduce) { .pgrid .pitem { transition: none; } .pgrid .pitem:hover { transform: none; } }
 .actions a, .actions a:hover { border: 0 !important; }
+
+/* =====================================================================
+   Signature (v6): navy (CV) + Vietnamese jade and lotus, gold highlight.
+   Motif: a risk-scale stripe, lotus (high risk) -> gold -> jade (low risk).
+   ===================================================================== */
+:root {
+  --teal: #0B7A5E;  --teal-t: #E1F2EC;   /* jade */
+  --coral: #C23B6B; --coral-t: #FBE6EE;  /* lotus */
+  --violet: #2F5DA8; --violet-t: #E6EDF8; /* river blue */
+  --amber: #A97A06; --amber-t: #FBF1D6;  /* gold */
+  --navy-t: #E8EDF5;
+  --scale: linear-gradient(90deg, #C23B6B 0%, #E0A526 50%, #0B7A5E 100%);
+}
+:root[data-theme="dark"] {
+  --teal: #4FC79F;  --teal-t: #11302A;
+  --coral: #F17BA5; --coral-t: #3A1A27;
+  --violet: #86A9E8; --violet-t: #18233A;
+  --amber: #EBC155; --amber-t: #352B10;
+  --navy-t: #17222F;
+  --scale: linear-gradient(90deg, #F17BA5 0%, #EBC155 50%, #4FC79F 100%);
+}
+/* no generic glow */
+.hero::before, .phead::before, .site > .post-header::before { content: none; }
+
+/* the risk-scale stripe on top of every page */
+.bar { border-top: 4px solid transparent; border-image: var(--scale) 1; border-image-slice: 1 0 0 0; }
+.bar { border-bottom: 1px solid var(--rule); }
+
+/* monogram */
+.bar .brand { display: inline-flex; align-items: center; gap: 10px; }
+.bar .brand::before { content: "BL"; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
+  background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .02em;
+  box-shadow: inset 0 -3px 0 #0B7A5E; }
+:root[data-theme="dark"] .bar .brand::before { background: #1C3D6E; color: #fff; box-shadow: inset 0 -3px 0 #4FC79F; }
+
+/* hero: the scale under the name, a jade-marked key phrase, navy photo frame */
+.hero { border-bottom: 1px solid var(--rule); }
+.hero h1::after { content: ""; display: block; width: 132px; height: 6px; margin-top: 18px; border-radius: 3px; background: var(--scale); }
+.hero .lead em { background: none; color: var(--teal); font-weight: 600; }
+.hero .photo img { border-radius: 12px; box-shadow: 12px 12px 0 var(--navy-t), 12px 12px 0 1px var(--rule); }
+.actions a.primary:hover { background: var(--teal); }
+:root[data-theme="dark"] .actions a.primary:hover { background: var(--teal); color: #0F1318; }
+.actions a:not(.primary):hover { background: var(--teal-t); color: var(--teal); }
+
+/* section marks: small scale bars instead of squares */
+.sec > .label::before { width: 18px; height: 5px; border-radius: 3px; transform: translateY(-3px); }
+
+/* footer: navy band with the stripe */
+footer { background: #10233F; border-top: 4px solid transparent !important; border-image: var(--scale) 1; border-image-slice: 1 0 0 0; }
+:root[data-theme="dark"] footer { background: #0A0D11; }
+footer a:hover { color: #9FE3C8; text-decoration-color: #9FE3C8; }
+
+/* =====================================================================
+   Quiet professional (v7): navy and greys; signature carried by details.
+   ===================================================================== */
+:root {
+  --teal: #1C3D6E;  --teal-t: #EEF1F6;
+  --coral: #1C3D6E; --coral-t: #EEF1F6;
+  --violet: #1C3D6E; --violet-t: #EEF1F6;
+  --amber: #3F4650; --amber-t: #F1F2F4;
+  --navy-t: #EEF1F6;
+  --scale: linear-gradient(90deg, #1C3D6E, #1C3D6E);
+}
+:root[data-theme="dark"] {
+  --teal: #8FB1E3;  --teal-t: #18212D;
+  --coral: #8FB1E3; --coral-t: #18212D;
+  --violet: #8FB1E3; --violet-t: #18212D;
+  --amber: #C9D1DB; --amber-t: #1C222A;
+  --navy-t: #18212D;
+  --scale: linear-gradient(90deg, #8FB1E3, #8FB1E3);
+}
+/* top line and footer: solid navy, no gradient */
+.bar { border-top: 3px solid var(--navy); border-image: none; }
+footer { border-top: 0 !important; border-image: none; background: #13243F; }
+footer a:hover { color: #C9D8EE; text-decoration-color: #C9D8EE; }
+
+/* hero: faint dot grid, no scale bar, plain navy key phrase */
+.hero h1::after { content: none; }
+.hero::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background-image: radial-gradient(#D5DAE1 1px, transparent 1.3px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 60%, transparent 100%); }
+:root[data-theme="dark"] .hero::before { background-image: radial-gradient(#26303C 1px, transparent 1.3px); }
+.hero .lead em { color: var(--navy); font-weight: 600; }
+.hero .photo img { border-radius: 8px; box-shadow: none; outline: 1px solid var(--rule) !important; outline-offset: 8px; }
+
+/* buttons: quieter */
+.actions a { border-radius: 8px; }
+.actions a:not(.primary) { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.actions a:not(.primary):hover { background: var(--navy-t); color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.actions a.primary:hover { background: #2B5291; color: #fff; }
+:root[data-theme="dark"] .actions a.primary:hover { background: #B5CBEE; color: #0F1318; }
+
+/* section marks: short navy rule */
+.sec > .label::before { width: 16px; height: 2px; border-radius: 0; background: var(--navy); transform: translateY(-4px); }
+
+/* tiles and pills: neutral */
+.facts-inline > div { background: var(--navy-t) !important; border-radius: 8px; }
+.facts-inline > div b { color: var(--navy) !important; }
+.news .when { background: transparent; color: var(--ink-2); font-weight: 500; padding: 0; border-radius: 0; font-size: 14px; }
+.pgrid .pitem .k { background: transparent !important; color: var(--navy) !important; padding: 0; font-weight: 600; }
+.pgrid .pitem { border-radius: 10px; }
+.pgrid .pitem:hover { box-shadow: 0 10px 24px rgba(19,36,63,.08); }
+.pgrid .pitem .im { border-radius: 6px; }
+.pubentry .claim { border-left-color: var(--navy); background: var(--navy-t); }
+.callout { border-left-color: var(--navy); background: var(--navy-t); }
+.factrow dt { color: var(--ink-2) !important; font-weight: 500; }
+main > section.sec:nth-of-type(8) .dlist .when { color: var(--ink-2); font-weight: 400; }
+.bar .brand::before, :root[data-theme="dark"] .bar .brand::before { box-shadow: none; border-radius: 6px; }
+:root[data-theme="dark"] .bar .brand::before { background: #2B5291; }

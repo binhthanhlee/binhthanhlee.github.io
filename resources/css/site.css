@@ -552,3 +552,84 @@ footer a:hover { color: #C9D8EE; text-decoration-color: #C9D8EE; }
 main > section.sec:nth-of-type(8) .dlist .when { color: var(--ink-2); font-weight: 400; }
 .bar .brand::before, :root[data-theme="dark"] .bar .brand::before { box-shadow: none; border-radius: 6px; }
 :root[data-theme="dark"] .bar .brand::before { background: #2B5291; }
+
+/* =====================================================================
+   v8 — low-key colour with a signature: navy (work), slate teal (research),
+   ochre (hackathons, awards), dusty plum (writing). Tri-band top stripe.
+   ===================================================================== */
+:root {
+  --c-work: #1C3D6E;   --c-work-t: #EAF0F7;
+  --c-res: #2A7470;    --c-res-t: #E4F1EF;
+  --c-hack: #A06A1E;   --c-hack-t: #F7EEDF;
+  --c-write: #6B4A7A;  --c-write-t: #F1EBF3;
+  --band: #F4F7FA;
+  --tri: linear-gradient(90deg, #1C3D6E 0 50%, #2A7470 50% 80%, #C08A2B 80% 100%);
+}
+:root[data-theme="dark"] {
+  --c-work: #8FB1E3;   --c-work-t: #17212E;
+  --c-res: #6CC2B9;    --c-res-t: #13292A;
+  --c-hack: #E1B061;   --c-hack-t: #2E2414;
+  --c-write: #C3A2D2;  --c-write-t: #261D2C;
+  --band: #121820;
+  --tri: linear-gradient(90deg, #8FB1E3 0 50%, #6CC2B9 50% 80%, #E1B061 80% 100%);
+}
+/* tri-band stripe on top of every page */
+.bar { border-top: 0 !important; box-shadow: none; }
+.bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tri); }
+.bar { position: sticky; }
+footer { position: relative; }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tri); }
+
+/* monogram with a teal underline */
+.bar .brand::before, :root[data-theme="dark"] .bar .brand::before { box-shadow: inset 0 -3px 0 var(--c-res) !important; }
+
+/* hero sits on a pale band with the dot grid */
+.hero::before { background-color: var(--band); }
+.hero { border-bottom: 0; }
+.hero .lead em { color: var(--c-res); }
+
+/* section dashes by topic (Home order: about, news, education, publications, experience, projects, honours, skills) */
+main > section.sec:nth-of-type(2) { --sc: var(--c-work); }
+main > section.sec:nth-of-type(3) { --sc: var(--c-res); }
+main > section.sec:nth-of-type(4) { --sc: var(--c-res); }
+main > section.sec:nth-of-type(5) { --sc: var(--c-res); }
+main > section.sec:nth-of-type(6) { --sc: var(--c-work); }
+main > section.sec:nth-of-type(7) { --sc: var(--c-hack); }
+main > section.sec:nth-of-type(8) { --sc: var(--c-hack); }
+main > section.sec:nth-of-type(9) { --sc: var(--c-write); }
+.sec > .label::before { width: 18px; height: 3px; background: var(--sc, var(--c-work)); border-radius: 2px; }
+
+/* key figures: muted tints, coloured numbers */
+.facts-inline > div:nth-child(1) { background: var(--c-res-t) !important; }   .facts-inline > div:nth-child(1) b { color: var(--c-res) !important; }
+.facts-inline > div:nth-child(2) { background: var(--c-work-t) !important; }  .facts-inline > div:nth-child(2) b { color: var(--c-work) !important; }
+.facts-inline > div:nth-child(3) { background: var(--c-write-t) !important; } .facts-inline > div:nth-child(3) b { color: var(--c-write) !important; }
+.facts-inline > div:nth-child(4) { background: var(--c-hack-t) !important; }  .facts-inline > div:nth-child(4) b { color: var(--c-hack) !important; }
+
+/* news dates in teal */
+.news .when { color: var(--c-res); font-weight: 600; }
+
+/* project tags as soft pills by topic */
+.pgrid .pitem .k { padding: 2px 9px !important; border-radius: 5px; font-size: 12.5px; }
+.pgrid .pitem:nth-child(1) .k, .pgrid .pitem:nth-child(2) .k { background: var(--c-hack-t) !important; color: var(--c-hack) !important; }
+.pgrid .pitem:nth-child(3) .k { background: var(--c-res-t) !important; color: var(--c-res) !important; }
+.pgrid .pitem:nth-child(4) .k, .pgrid .pitem:nth-child(5) .k { background: var(--c-write-t) !important; color: var(--c-write) !important; }
+.pgrid .pitem:nth-child(6) .k { background: var(--c-work-t) !important; color: var(--c-work) !important; }
+
+/* honours years in ochre */
+main > section.sec:nth-of-type(8) .dlist .when { color: var(--c-hack) !important; font-weight: 600 !important; }
+
+/* publication and side notes */
+.pubentry .claim { border-left-color: var(--c-res); background: var(--c-res-t); }
+.callout { border-left-color: var(--c-hack); background: var(--c-hack-t); }
+
+/* project and research pages: coloured fact labels */
+.factrow > div:nth-child(1) dt { color: var(--c-hack) !important; }
+.factrow > div:nth-child(2) dt { color: var(--c-res) !important; }
+.factrow > div:nth-child(3) dt { color: var(--c-write) !important; }
+.factrow > div:nth-child(4) dt { color: var(--c-work) !important; }
+.factrow dt { font-weight: 600 !important; }
+.phead { position: relative; }
+.phead::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background-color: var(--band); background-image: radial-gradient(#D5DAE1 1px, transparent 1.3px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 70%, transparent 100%); }
+:root[data-theme="dark"] .phead::before { background-image: radial-gradient(#26303C 1px, transparent 1.3px); }

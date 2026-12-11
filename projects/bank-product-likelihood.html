@@ -32,7 +32,7 @@
       <a class="home" href="../">Binh Thanh Le</a>
       <nav aria-label="Main">
         <a href="../">Home</a>
-        <a href="./">Projects</a>
+        <a href="./" aria-current="true">Projects</a>
         <a href="../writing/">Writing</a>
         <a href="../cv/">CV</a>
       </nav>
@@ -46,11 +46,11 @@
 
     <dl class="facts">
       <dt>Event</dt><dd>Hack &lt;CX&gt; Together 2025, organised by BK Fintech (Hanoi University of Science and Technology) with Techcombank</dd>
-      <dt>Result</dt><dd>Second Prize, 2nd of 106 registered teams (<a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">official results</a>, 21 June 2025)</dd>
-      <dt>Dates</dt><dd>May – June 2025</dd>
+      <dt>Result</dt><dd>Second Prize, out of 106 registered teams (<a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">official results</a>, 21 Jun 2025)</dd>
+      <dt>Dates</dt><dd>May–Jun 2025</dd>
       <dt>Team</dt><dd>BHDL (FPT University), 5 members: Đình Anh Nguyễn, Quy Dao Xuan, Khuất Mạnh Hoàng, Ho Vu and me</dd>
-      <dt>My role</dt><dd>AI back end: the ETL pipeline and the data-cleaning, schema-analysis and explanation agents (65 of the 90 commits in the AI repository)</dd>
-      <dt>Stack</dt><dd>Python, LangGraph, LangChain, FastAPI, scikit-learn, SHAP, MLflow, PostgreSQL, OpenAI GPT-4o mini. The web app was built by teammates.</dd>
+      <dt>My role</dt><dd>AI back end: the ETL pipeline, the data-cleaning and schema-analysis agents, and the prompts of the explanation agent (65 of the 90 commits in the AI repository)</dd>
+      <dt>Stack</dt><dd>Python, LangGraph, LangChain, FastAPI, scikit-learn, SHAP, MLflow, PostgreSQL, OpenAI models. The web app was built by teammates.</dd>
       <dt>Code</dt><dd><a href="https://github.com/bhdl-ai/tcb-ai">github.com/bhdl-ai/tcb-ai</a></dd>
     </dl>
 
@@ -65,36 +65,36 @@
       <ol class="steps">
         <li><strong>Clean the data.</strong> An ETL pipeline queries a table, an agent analyses its schema and data-quality problems, generates Python code to fix each problem column, and profiles the result.</li>
         <li><strong>Select features.</strong> For a chosen product, an agent reads the available customer features (71 in the demo) and proposes the relevant ones. Staff can refine the list in chat.</li>
-        <li><strong>Train and evaluate.</strong> A scikit-learn model (decision tree or random forest) is trained, saved with a timestamp, and evaluated on accuracy, F1, precision and recall.</li>
+        <li><strong>Train and evaluate.</strong> A scikit-learn model is trained and evaluated on accuracy, F1, precision and recall.</li>
         <li><strong>Rank and explain.</strong> For each customer, products are ranked by likelihood, and an agent writes a short and a detailed explanation of why the top product fits.</li>
       </ol>
 
       <figure class="shot">
-        <img src="../resources/img/projects/tcb-2.jpg" alt="ETL pipeline screen: four steps (query data, schema analysis, AI code cleaner, data profiling) and a preview of an ATM transactions table with deliberate errors" width="1600" height="880" loading="lazy">
+        <a href="../resources/img/projects/tcb-2.jpg"><img src="../resources/img/projects/tcb-2.jpg" alt="ETL pipeline screen: four steps (query data, schema analysis, AI code cleaner, data profiling) and a preview of an ATM transactions table with deliberate errors" width="1600" height="880" loading="lazy"></a>
         <figcaption>1. The ETL pipeline on a test table of ATM transactions with deliberate errors (broken IDs, impossible dates, mixed formats).</figcaption>
       </figure>
       <div class="shots2">
         <figure class="shot">
-          <img src="../resources/img/projects/tcb-3.jpg" alt="Schema analysis written by the agent: overview of the database, key columns and data volume" width="1600" height="880" loading="lazy">
+          <a href="../resources/img/projects/tcb-3.jpg"><img src="../resources/img/projects/tcb-3.jpg" alt="Schema analysis written by the agent: overview of the database, key columns and data volume" width="1600" height="880" loading="lazy"></a>
           <figcaption>Schema analysis written by the agent.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="../resources/img/projects/tcb-5.jpg" alt="Agent-generated Python code that converts an inconsistent column to booleans and flags invalid values" width="1600" height="880" loading="lazy">
+          <a href="../resources/img/projects/tcb-5.jpg"><img src="../resources/img/projects/tcb-5.jpg" alt="Agent-generated Python code that converts an inconsistent column to booleans and flags invalid values" width="1600" height="880" loading="lazy"></a>
           <figcaption>Generated cleaning code for one problem column.</figcaption>
         </figure>
       </div>
       <div class="shots2">
         <figure class="shot">
-          <img src="../resources/img/projects/tcb-8.jpg" alt="Debit card products table with a chat panel where the agent lists the customer features it selected" width="1600" height="880" loading="lazy">
+          <a href="../resources/img/projects/tcb-8.jpg"><img src="../resources/img/projects/tcb-8.jpg" alt="Debit card products table with a chat panel where the agent lists the customer features it selected" width="1600" height="880" loading="lazy"></a>
           <figcaption>2. Feature selection for debit cards, refined in chat.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="../resources/img/projects/tcb-9.jpg" alt="Model training completed, with a bar chart of accuracy, F1, precision and recall" width="1600" height="880" loading="lazy">
+          <a href="../resources/img/projects/tcb-9.jpg"><img src="../resources/img/projects/tcb-9.jpg" alt="Model training completed, with a bar chart of accuracy, F1, precision and recall" width="1600" height="880" loading="lazy"></a>
           <figcaption>3. Training and evaluation.</figcaption>
         </figure>
       </div>
       <figure class="shot narrowshot">
-        <img src="../resources/img/projects/tcb-10.jpg" alt="Recommendation details for one customer: likelihood score, ranking score and an explanation of why a credit card product fits" width="1288" height="1416" loading="lazy">
+        <a href="../resources/img/projects/tcb-10.jpg"><img src="../resources/img/projects/tcb-10.jpg" alt="Recommendation details for one customer: likelihood score, ranking score and an explanation of why a credit card product fits" width="1288" height="1416" loading="lazy"></a>
         <figcaption>4. One customer's top recommendation, with the agent's explanation.</figcaption>
       </figure>
     </section>
@@ -105,7 +105,7 @@
         <li>The ETL pipeline service: querying the source table, schema analysis, AI-generated cleaning code and data profiling.</li>
         <li>The data-cleaning and schema-analysis agents, including their prompts.</li>
         <li>The prompts of the ranking-and-explanation agent, with a short and a detailed version of each explanation.</li>
-        <li>The likelihood-prediction API used by the web app.</li>
+        <li>The likelihood-prediction API.</li>
         <li>Exploratory analysis and model-explanation notebooks, and the project README.</li>
       </ul>
     </section>

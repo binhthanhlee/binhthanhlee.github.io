@@ -64,7 +64,7 @@
       <div class="about">
         <h2>About me</h2>
         <p>I'm Binh, a Senior Data Scientist at <a href="https://cake.vn">Cake by VPBank</a>. I build <a href="blog/building-credit-score-models-in-digital-bank.html">credit scoring models</a> and the data systems behind them.</p>
-        <p>Mathematics brought me here, from <a href="https://cvp.phutho.edu.vn/">Vinh Phuc High School for the Gifted</a> to AI at <a href="https://daihoc.fpt.edu.vn">FPT University</a>, where I graduated with a GPA of 9.00/10 (Excellent, the highest classification). At <a href="https://www.coccoc.com">Coc Coc</a>, Vietnam's local search engine, I built an <a href="blog/text-embedding-at-scale.html">embedding search service</a> handling 7 million requests a day, and learned that a model in production is a system.</p>
+        <p>Mathematics brought me here, from <a href="https://cvp.phutho.edu.vn/">Vinh Phuc High School for the Gifted</a> to AI at <a href="https://daihoc.fpt.edu.vn">FPT University</a>, where I graduated with a GPA of 9.00/10 (Excellent). At <a href="https://www.coccoc.com">Coc Coc</a>, Vietnam's local search engine, I built an <a href="blog/text-embedding-at-scale.html">embedding search service</a> handling 7 million requests a day, and learned that a model in production is a system.</p>
         <p>At Cake, my models help decide whether a person can borrow. My application scoring models cut the credit card roll rate by 30% at a stable approval rate. The hardest problems are not inside the models: protecting personal data, keeping pipelines consistent, and keeping models fair after they go live. I learned data engineering on the job. Now I need its foundations: data warehousing, data governance and statistical learning.</p>
         <p>I think most about new graduates, like many of my friends, who need financial support but have no credit history yet. I want to study whether alternative data can score them as well as credit bureau data, and stay fair in production. Then I plan to return to Vietnam's banking sector and lead data and AI work for credit risk.</p>
         <p class="next">I'm applying for a master's in Data Engineering and AI, starting September 2027.</p>
@@ -80,8 +80,8 @@
         </div>
         <span class="when">Oct 2020 – Apr 2024</span>
         <ul>
-          <li>GPA 9.00/10, Excellent (the highest degree classification); full-tuition scholarship.</li>
-          <li>Thesis: <em>Handling OOV Problem in Vietnamese Spelling Error Correction</em> (9.9/10), published at ICAISC 2024.</li>
+          <li>GPA 9.00/10, Excellent (the highest of the Vietnamese degree classifications); full-tuition scholarship.</li>
+          <li>Thesis: <em>Handling OOV (out-of-vocabulary) Problem in Vietnamese Spelling Error Correction</em> (9.9/10), the basis of a paper at ICAISC 2024 (Springer).</li>
         </ul>
       </div>
     </section>
@@ -90,24 +90,15 @@
       <h2>Experience</h2>
       <div class="entry">
         <div>
-          <h3>Senior Data Scientist</h3>
+          <h3>Senior Data Scientist (Jul 2026 – present); Data Scientist (Jun 2025 – Jun 2026)</h3>
           <p class="where"><a href="https://cake.vn">Cake by VPBank</a> (digital bank), Hanoi</p>
         </div>
-        <span class="when">Jul 2026 – Present</span>
+        <span class="when">Jun 2025 – present</span>
         <ul>
           <li>Built 6 credit scoring models for new-to-bank and existing customers, using credit bureau and alternative data.</li>
-          <li>Cut the credit card roll rate by 30% at a stable approval rate; raised Paylater monthly spending by 10% at a stable bad rate.</li>
-        </ul>
-      </div>
-      <div class="entry">
-        <div>
-          <h3>Data Scientist</h3>
-          <p class="where">Cake by VPBank, Hanoi</p>
-        </div>
-        <span class="when">Jun 2025 – Jun 2026</span>
-        <ul>
+          <li>Cut the credit card roll rate (the share of accounts falling further behind on payments) by 30% at a stable approval rate; raised Paylater monthly spending by 10% at a stable bad rate.</li>
           <li>Developed the bank's feature store and AutoML system for credit scoring.</li>
-          <li>Built data pipelines and data marts (BigQuery, dbt, Airflow) and model-monitoring dashboards (approval rate, bad rate, PSI).</li>
+          <li>Built data pipelines and data marts (BigQuery, dbt, Airflow) and model-monitoring dashboards (approval rate, bad rate, <abbr title="population stability index">PSI</abbr>).</li>
         </ul>
       </div>
       <div class="entry">
@@ -118,7 +109,7 @@
         <span class="when">Apr 2024 – May 2025</span>
         <ul>
           <li>Raised shopping-ad search accuracy from 65% to 85% with text-embedding retrieval and ranking.</li>
-          <li>Built an <a href="blog/text-embedding-at-scale.html">embedding search service</a> over 30 million ads: 7 million requests a day (~150 requests/s) at ~30 ms P95 latency.</li>
+          <li>Built an <a href="blog/text-embedding-at-scale.html">embedding search service</a> over 30 million ads: 7 million requests a day (~150 requests/s), with 95% of requests answered within ~30 ms.</li>
           <li>Doubled the click-through rate of new-tab ads with a content-based recommender.</li>
         </ul>
       </div>
@@ -129,7 +120,7 @@
         </div>
         <span class="when">Dec 2022 – Mar 2024</span>
         <ul>
-          <li>Built hybrid (semantic and taxonomy-based) document retrieval for a RAG system, reaching an MRR of 0.95.</li>
+          <li>Built hybrid (semantic and taxonomy-based) document retrieval for a RAG system, reaching a mean reciprocal rank (MRR) of 0.95.</li>
         </ul>
       </div>
     </section>
@@ -137,11 +128,11 @@
     <section id="projects">
       <h2>Selected projects</h2>
       <ul class="sel">
-        <li><a href="projects/bank-product-likelihood.html"><strong>Real-time likelihood engine for bank products</strong></a> – Second Prize of 106 teams, Hack &lt;CX&gt; Together 2025. LLM agents clean and profile bank data, train a likelihood model and explain each recommendation. <span class="when">2025</span></li>
+        <li><a href="projects/bank-product-likelihood.html"><strong>Real-time likelihood engine for bank products</strong></a> – Second Prize (106 registered teams), Hack &lt;CX&gt; Together 2025. LLM agents clean and profile bank data, train a likelihood model and explain each recommendation. <span class="when">2025</span></li>
         <li><a href="projects/hospital-insight-pipeline.html"><strong>Autonomous insight pipeline for hospital data</strong></a> – Runner-up, NRC × FPT Hackathon 2024. LLM agents analyse patient data and staff feedback and answer questions with charts. <span class="when">2024</span></li>
-        <li><a href="blog/building-credit-score-models-in-digital-bank.html"><strong>Credit scoring in a digital bank</strong></a> – a seven-part write-up of building a credit score model at a bank: problem framing, data sources, training, business impact, deployment and monitoring. <span class="when">2025–26</span></li>
-        <li><a href="blog/text-embedding-at-scale.html"><strong>Text embedding search at scale</strong></a> – training, serving and monitoring embedding models for ad search at Coc Coc. <span class="when">2024–25</span></li>
-        <li><a href="https://github.com/binhthanhlee/Pointer-Network"><strong>Vietnamese spelling correction with a pointer-generator network</strong></a> – a Transformer that copies unknown words from the input; my thesis, published at ICAISC 2024. <span class="when">2024</span></li>
+        <li><a href="blog/building-credit-score-models-in-digital-bank.html"><strong>Credit scoring in a digital bank</strong></a> – a seven-part write-up of building a credit score model at a bank: problem framing, data sources, EDA, training, business impact, deployment and monitoring. <span class="when">2025–2026</span></li>
+        <li><a href="blog/text-embedding-at-scale.html"><strong>Text embedding search at scale</strong></a> – training, serving and monitoring embedding models for ad search at Coc Coc. <span class="when">2024–2025</span></li>
+        <li><a href="https://github.com/binhthanhlee/Pointer-Network"><strong>Vietnamese spelling correction with a pointer-generator network</strong></a> – a Transformer that copies unknown words from the input; from my thesis; published at ICAISC 2024. <span class="when">2023–2024</span></li>
       </ul>
       <p class="more"><a href="projects/">All projects</a></p>
     </section>
@@ -165,10 +156,9 @@
     <section id="honours">
       <h2>Honours and awards</h2>
       <ul class="list awards">
-        <li><span>Second Prize (2nd of 106 teams), <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025">Hack &lt;CX&gt; Together 2025</a>, BK Fintech (Hanoi University of Science and Technology) with Techcombank</span><span class="when">2025</span></li>
+        <li><span>Second Prize (106 registered teams), <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025">Hack &lt;CX&gt; Together 2025</a>, BK Fintech (Hanoi University of Science and Technology) with Techcombank</span><span class="when">2025</span></li>
         <li><span>Runner-up, NRC × FPT Hackathon 2024</span><span class="when">2024</span></li>
-        <li><span>Excellent degree classification (GPA 9.00/10), FPT University</span><span class="when">2024</span></li>
-        <li><span>Second Prize (Division B), F Talent Code 2022, FPT University programming contest</span><span class="when">2022</span></li>
+        <li><span>Second Prize (Division B), F Talent Code 2022</span><span class="when">2022</span></li>
         <li><span>Highest-scoring student of the semester, FPT University (Fall 2021)</span><span class="when">2021</span></li>
         <li><span>Full-tuition scholarship, FPT University</span><span class="when">2021–2024</span></li>
       </ul>
@@ -188,12 +178,12 @@
       <h2>Languages</h2>
       <dl class="skills">
         <dt>Vietnamese</dt><dd>Native</dd>
-        <dt>English</dt><dd>Full professional proficiency; IELTS Academic scheduled for December 2026</dd>
+        <dt>English</dt><dd>Full professional working proficiency (self-assessed); IELTS Academic booked for December 2026</dd>
       </dl>
     </section>
 
   </main>
 
-  <footer><div class="wrap">Last updated December 2026.</div></footer>
+  <footer><div class="wrap">Contact: <a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a> · Last updated December 2026.</div></footer>
 </body>
 </html>

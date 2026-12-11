@@ -278,3 +278,10 @@ details.earlier[open] summary { margin-bottom: 6px; }
   .sel .when { position: static; display: block; padding-top: 2px; }
   .entry { grid-template-columns: 1fr; }
 }
+
+/* mobile nav fix */
+.shot a { display: block; }
+@media (max-width: 460px) {
+  .topbar .wrap { grid-template-columns: 1fr; height: auto; padding-top: 12px; padding-bottom: 10px; row-gap: 6px; }
+  .topbar nav { justify-self: start; gap: 16px; }
+}

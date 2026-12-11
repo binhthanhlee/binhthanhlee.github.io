@@ -333,7 +333,7 @@ body, body.dark {
 </svg>
 </div>
 <div class="post-content">
-<p>EDA in credit scoring is not pure exploration — it is a systematic quality gate. After the data source register is built in Part 2, this step determines whether each source is safe to train on. Missing here is one of the most reliable paths to a model that passes dev review and quietly fails in production.</p>
+<p>EDA in credit scoring is not pure exploration — it is a systematic quality gate. After the data source register is built in Part 2, this step determines whether each source is safe to train on. Skipping this step is one of the most reliable paths to a model that passes dev review and quietly fails in production.</p>
 <div class="callout">
 <p>EDA output is also regulatory evidence. The risk team and model governance committee will review this stage before approving the model. Transparency is not optional.</p>
 </div>
@@ -451,7 +451,7 @@ body, body.dark {
 <h3>Class imbalance</h3>
 <p>Default rates in retail banking sit between 2–10%. A naive model that predicts "good" for every applicant scores 93% accuracy but zero utility. Three standard remedies:</p>
 <ul>
-<li><strong>Class weighting</strong> — <code>class_weight='balanced'</code> in scikit-learn. Preferred for scorecards because it preserves the true score distribution.</li>
+<li><strong>Class weighting</strong> — <code>class_weight='balanced'</code> in scikit-learn. Simple, but it shifts predicted probabilities away from the true default rate, so recalibrate the scores (or adjust the intercept) before using them as PDs.</li>
 <li><strong>SMOTE oversampling</strong> — generates synthetic minority samples. Useful for tree models but can distort score calibration.</li>
 <li><strong>Threshold calibration</strong> — keep training as-is, adjust the decision cutoff post-training to match business risk appetite.</li>
 </ul>
@@ -472,7 +472,7 @@ body, body.dark {
 <line stroke="var(--border)" stroke-width="0.5" x1="10" x2="510" y1="126" y2="126"></line>
 <!-- Callout -->
 <rect fill="var(--red-bg)" height="22" opacity="0.7" rx="4" width="500" x="10" y="134"></rect>
-<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="10" x="18" y="148">⚠ Naive accuracy: 93% (useless). Use class_weight='balanced' or threshold calibration.</text>
+<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="10" x="18" y="148">⚠ Naive accuracy: 93% (useless). Weight classes or tune thresholds.</text>
 </svg>
 <div class="figure-caption">Fig 2 — Class imbalance in a typical retail credit portfolio. 93% accuracy means nothing when the model predicts "good" for everyone.</div>
 </div>

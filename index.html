@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+  <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}r.setAttribute("data-theme",t);document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".theme-toggle");function sw(){var d=r.getAttribute("data-theme")==="dark";document.querySelectorAll("img[data-dark]").forEach(function(i){if(!i.dataset.light)i.dataset.light=i.getAttribute("src");var n=d?i.dataset.dark:i.dataset.light;if(i.getAttribute("src")!==n)i.setAttribute("src",n)});if(b){b.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");b.setAttribute("aria-pressed",d?"true":"false")}}sw();if(b)b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sw()});try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var s;try{s=localStorage.getItem("theme")}catch(x){}if(s!=="light"&&s!=="dark"){r.setAttribute("data-theme",e.matches?"dark":"light");sw()}})}catch(e){}})})();</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
   <meta charset="UTF-8" />
@@ -19,13 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="resources/css/site.css?v=20261211b" />
+  <link rel="stylesheet" href="resources/css/site.css?v=20261211c" />
 </head>
 <body>
   <header class="bar">
     <div class="wrap">
       <a class="brand" href="./">Binh Thanh Le</a>
       <nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="projects/">Projects</a><a href="writing/">Writing</a><a href="cv/">CV</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" title="Light or dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </div>
   </header>
   <main class="wrap">
@@ -99,7 +101,7 @@
             <p class="authors">Nguyen Ba Chuan, <u>Le Thanh Binh</u> (me), Phan Duy Hung</p>
             <p class="where">ICAISC 2024 · Springer LNCS (Scopus-indexed)</p>
             <p class="claim">A copy mechanism lets the model keep words it has never seen. Over our BPE baseline on the same data, error-detection F1 rose from <b>55.7 to 71.8</b> and precision from 57.1 to 90.0.</p>
-            <figure><a href="research/"><img src="resources/img/research/detection-prf.png" alt="Precision, recall and F1 for error detection: the pointer model reaches precision 90.0 and F1 71.8" width="1536" height="576" loading="lazy"></a></figure>
+            <figure><a href="research/"><img src="resources/img/research/detection-prf.png" data-dark="resources/img/research/detection-prf-dark.png" alt="Precision, recall and F1 for error detection: the pointer model reaches precision 90.0 and F1 71.8" width="1536" height="576" loading="lazy"></a></figure>
             <p class="where">My role: error generator and data preparation, adapting and training the model, experiments, paper writing.</p>
             <div class="links"><a href="research/">Read the method and results</a><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a><a href="https://github.com/binhthanhlee/Pointer-Network">Code</a></div>
           </div>
@@ -154,11 +156,11 @@
       <h2 class="label">Selected projects</h2>
       <div class="body">
         <div class="pgrid">
-          <a class="pitem" href="projects/bank-product-likelihood.html"><div class="im"><img src="resources/img/covers/cover-tcb.png" alt="Cover: teammate prepares data; I built feature selection, training and explanation" width="1200" height="750" loading="lazy"></div><p class="k">Second Prize · 106 registered teams</p><h3>Automated recommendation system for banking products</h3><p>LLM agents prepare bank data, train one model per product and explain each recommendation; I built the modelling side.</p></a>
-          <a class="pitem" href="projects/hospital-insight-pipeline.html"><div class="im"><img src="resources/img/covers/cover-nrc.png" alt="Cover: survey, sentiment, summaries, actions" width="1200" height="750" loading="lazy"></div><p class="k">Runner-up · NRC × FPT 2024</p><h3>Insight pipeline for hospital data</h3><p>A virtual data analyst for survey ratings and open-text feedback.</p></a>
-          <a class="pitem" href="research/"><div class="im"><img src="resources/img/covers/cover-research.png" alt="Cover: detection F1 rises from 55.7 to 71.8" width="1200" height="750" loading="lazy"></div><p class="k">ICAISC 2024 · Springer</p><h3>Spelling correction with a pointer network</h3><p>My thesis: a Transformer that copies words it has never seen.</p></a>
-          <a class="pitem" href="blog/building-credit-score-models-in-digital-bank.html"><div class="im"><img src="resources/img/covers/cover-credit.png" alt="Cover: the seven stages of a credit score model" width="1200" height="750" loading="lazy"></div><p class="k">7-part series</p><h3>Credit scoring in a digital bank</h3><p>How a credit score model is built, deployed and monitored.</p></a>
-          <a class="pitem" href="blog/text-embedding-at-scale.html"><div class="im"><img src="resources/img/covers/cover-embedding.png" alt="Cover: embedding search with a shared encoder, Milvus index and FastAPI service" width="1200" height="750" loading="lazy"></div><p class="k">Article</p><h3>Embedding search at scale</h3><p>A practical guide: choosing a model, fine-tuning, indexing and serving.</p></a>
+          <a class="pitem" href="projects/bank-product-likelihood.html"><div class="im"><img src="resources/img/covers/cover-tcb.png" data-dark="resources/img/covers/cover-tcb-dark.png" alt="Cover: teammate prepares data; I built feature selection, training and explanation" width="1200" height="750" loading="lazy"></div><p class="k">Second Prize · 106 registered teams</p><h3>Automated recommendation system for banking products</h3><p>LLM agents prepare bank data, train one model per product and explain each recommendation; I built the modelling side.</p></a>
+          <a class="pitem" href="projects/hospital-insight-pipeline.html"><div class="im"><img src="resources/img/covers/cover-nrc.png" data-dark="resources/img/covers/cover-nrc-dark.png" alt="Cover: survey, sentiment, summaries, actions" width="1200" height="750" loading="lazy"></div><p class="k">Runner-up · NRC × FPT 2024</p><h3>Insight pipeline for hospital data</h3><p>A virtual data analyst for survey ratings and open-text feedback.</p></a>
+          <a class="pitem" href="research/"><div class="im"><img src="resources/img/covers/cover-research.png" data-dark="resources/img/covers/cover-research-dark.png" alt="Cover: detection F1 rises from 55.7 to 71.8" width="1200" height="750" loading="lazy"></div><p class="k">ICAISC 2024 · Springer</p><h3>Spelling correction with a pointer network</h3><p>My thesis: a Transformer that copies words it has never seen.</p></a>
+          <a class="pitem" href="blog/building-credit-score-models-in-digital-bank.html"><div class="im"><img src="resources/img/covers/cover-credit.png" data-dark="resources/img/covers/cover-credit-dark.png" alt="Cover: the seven stages of a credit score model" width="1200" height="750" loading="lazy"></div><p class="k">7-part series</p><h3>Credit scoring in a digital bank</h3><p>How a credit score model is built, deployed and monitored.</p></a>
+          <a class="pitem" href="blog/text-embedding-at-scale.html"><div class="im"><img src="resources/img/covers/cover-embedding.png" data-dark="resources/img/covers/cover-embedding-dark.png" alt="Cover: embedding search with a shared encoder, Milvus index and FastAPI service" width="1200" height="750" loading="lazy"></div><p class="k">Article</p><h3>Embedding search at scale</h3><p>A practical guide: choosing a model, fine-tuning, indexing and serving.</p></a>
           <a class="pitem" href="auto-eda.html"><div class="im"><img src="resources/img/projects/auto-eda.jpg" alt="Auto EDA overview of a sample loan dataset" width="1200" height="750" loading="lazy"></div><p class="k">Open-source tool</p><h3>Auto EDA</h3><p>A CSV explorer that runs in the browser; no data is uploaded.</p></a>
         </div>
         <p class="more"><a href="projects/">All projects</a></p>

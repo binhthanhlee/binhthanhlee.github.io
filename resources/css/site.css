@@ -250,44 +250,68 @@ table.res.ex u { text-decoration-color: #B4232A; text-decoration-thickness: 2px;
   .eq { padding: 12px; font-size: 16px; }
 }
 
-/* ---------- Dark version: follows the visitor's system setting ---------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #0D0E10;
-    --ink: #E8EAED;
-    --ink-2: #A3A9B2;
-    --ink-3: #737A84;
-    --rule: #2C3138;
-    --rule-2: #1E2226;
-    --navy: #8FB1E3;
-    --navy-tint: #161D28;
-  }
-  .bar { background: rgba(13,14,16,.92); }
-  .actions a.primary, .actions a.primary:hover { color: var(--paper); }
-  .actions a.primary:hover { background: var(--navy); }
-  .hero .photo img { filter: grayscale(12%) brightness(.94); }
-  /* charts, screenshots and diagrams are drawn for light paper: keep them on a light panel */
-  figure.fig img, figure.fig svg, .pitem .im, .prow .im, .pubentry figure img, .pub figure img { background: #F4F5F7; border-color: var(--rule); }
-  figure.fig.bare img, figure.fig.bare svg { background: #F4F5F7; padding: 10px; }
-  .pitem .im img, .prow .im img, figure.fig img { filter: brightness(.96); }
-  .logo { background: #F4F5F7; padding: 3px 6px; height: 28px; }
-  .legend i.team { background: transparent; border-color: var(--ink); }
-  table.res.ex u { text-decoration-color: #F08A8F; }
-  .katex { color: var(--ink); }
-  ::selection { background: #2B3A55; color: #fff; }
+/* ---------- Theme switch ---------- */
+.theme-toggle { flex: none; width: 34px; height: 34px; display: inline-grid; place-items: center; margin-left: 4px; padding: 0;
+  background: transparent; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 50%; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+.theme-toggle svg { width: 16px; height: 16px; display: block; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
-  /* restyled blog posts */
-  html body, html body.dark {
-    --bg: #0D0E10; --bg-secondary: #17191C; --bg-card: #121417;
-    --text-primary: #E8EAED; --text-secondary: #A3A9B2;
-    --border: #2C3138; --border-hover: #4A5059;
-    --green: #8FB1E3; --green-bg: #161D28; --green-text: #A9C3EA;
-    --blue: #8FB1E3; --blue-bg: #161D28; --blue-text: #A9C3EA;
-    --purple: #8FB1E3; --purple-bg: #161D28; --purple-text: #A9C3EA;
-    --amber-bg: rgba(217,119,6,.14); --amber-text: #FCD34D;
-    --red-bg: rgba(239,68,68,.14); --red-text: #FCA5A5;
-    background: var(--paper); color: var(--ink);
-  }
-  html body .post-content code { background: #1E2226; color: var(--ink); }
+/* ---------- Dark theme: follows the device until the visitor picks one ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0F1318;
+  --ink: #E6EAF0;
+  --ink-2: #9BA6B4;
+  --ink-3: #6E7987;
+  --rule: #262D37;
+  --rule-2: #1A2028;
+  --navy: #8FB1E3;
+  --navy-tint: #17202C;
+  --surface: #151A21;
 }
+:root[data-theme="dark"] body { background: radial-gradient(1200px 520px at 78% -120px, rgba(70,110,180,.16), transparent 70%) no-repeat, var(--paper); }
+:root[data-theme="dark"] .bar { background: rgba(15,19,24,.86); border-bottom-color: var(--rule); }
+:root[data-theme="dark"] .bar nav a[aria-current] { border-bottom-color: var(--navy); }
+:root[data-theme="dark"] .actions a.primary { background: var(--ink); color: var(--paper); }
+:root[data-theme="dark"] .actions a.primary:hover { background: var(--navy); color: var(--paper); }
+:root[data-theme="dark"] .hero .photo img { filter: grayscale(10%) brightness(.95); outline: 1px solid var(--rule); outline-offset: 6px; }
+:root[data-theme="dark"] .logo { background: #E6EAF0; padding: 3px 6px; height: 28px; }
+:root[data-theme="dark"] .pitem .im, :root[data-theme="dark"] .prow .im { background: var(--surface); border-color: var(--rule); }
+:root[data-theme="dark"] .pitem:hover .im { border-color: #3A4452; }
+:root[data-theme="dark"] figure.fig img, :root[data-theme="dark"] figure.fig svg, :root[data-theme="dark"] .pubentry figure img { background: var(--surface); border-color: var(--rule); }
+:root[data-theme="dark"] figure.fig img:not([data-dark]) { filter: brightness(.9) contrast(1.05); }
+:root[data-theme="dark"] .facts-inline > div, :root[data-theme="dark"] .facts-inline { border-color: var(--rule); }
+:root[data-theme="dark"] table.res.ex u { text-decoration-color: #F08A8F; }
+:root[data-theme="dark"] ::selection { background: #2B3A55; color: #fff; }
+:root[data-theme="dark"] .legend i.team { background: transparent; border-color: var(--ink-2); }
+
+/* inline diagrams: redraw in the dark palette */
+:root[data-theme="dark"] svg rect[fill="#fff"] { fill: var(--surface); }
+:root[data-theme="dark"] svg rect[fill="#F2F3F5"] { fill: #1D242E; }
+:root[data-theme="dark"] svg rect[fill="#1C3D6E"] { fill: #2B5291; }
+:root[data-theme="dark"] svg rect[fill="#B9BEC6"], :root[data-theme="dark"] svg rect[fill="#DDE1E6"] { fill: #4A5563; }
+:root[data-theme="dark"] svg [stroke="#16191D"] { stroke: #7C8898; }
+:root[data-theme="dark"] svg [stroke="#1C3D6E"] { stroke: #3E6AB3; }
+:root[data-theme="dark"] svg [stroke="#D9DCE1"] { stroke: #2A313B; }
+:root[data-theme="dark"] svg path[fill="#16191D"] { fill: #7C8898; }
+:root[data-theme="dark"] svg text[fill="#16191D"] { fill: #E6EAF0; }
+:root[data-theme="dark"] svg text[fill="#5C636D"] { fill: #9BA6B4; }
+:root[data-theme="dark"] svg text[fill="#1C3D6E"] { fill: #8FB1E3; }
+
+/* restyled blog posts */
+:root[data-theme="dark"] body, :root[data-theme="dark"] body.dark {
+  --bg: #0F1318; --bg-secondary: #171D25; --bg-card: #151A21;
+  --text-primary: #E6EAF0; --text-secondary: #9BA6B4;
+  --border: #262D37; --border-hover: #3A4452;
+  --green: #8FB1E3; --green-bg: #17202C; --green-text: #A9C3EA;
+  --blue: #8FB1E3; --blue-bg: #17202C; --blue-text: #A9C3EA;
+  --purple: #8FB1E3; --purple-bg: #17202C; --purple-text: #A9C3EA;
+  --amber-bg: rgba(217,119,6,.14); --amber-text: #FCD34D;
+  --red-bg: rgba(239,68,68,.14); --red-text: #FCA5A5;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .post-content code { background: #1D242E; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }

@@ -232,6 +232,10 @@ table.res tr.hl td { font-weight: 600; color: var(--navy); }
 @media print { .bar { display: none; } }
 
 table.res.txt td, table.res.txt th { text-align: left; }
+table.res tr.sep td { border-top: 1px solid var(--ink); }
+table.res.ex td:first-child { width: 5.5em; color: var(--ink-2); }
+table.res.ex td { font-family: var(--serif); font-size: 16px; }
+table.res.ex u { text-decoration-color: #B4232A; text-decoration-thickness: 2px; }
 .shots a { display: block; }
 .shots a:hover img { border-color: var(--navy); }
 .article > * { min-width: 0; }
@@ -239,7 +243,9 @@ table.res.txt td, table.res.txt th { text-align: left; }
 @media (max-width: 760px) {
   figure.fig.wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   figure.fig.wide > svg { min-width: 760px; }
+  figure.fig.wide:has(> svg)::before { content: 'Swipe sideways to see the whole diagram'; display: block; position: sticky; left: 0; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
   figure.fig.wide figcaption { position: sticky; left: 0; max-width: calc(100vw - 40px); }
   table.res { display: block; overflow-x: auto; white-space: nowrap; }
+  table.res.txt { display: table; white-space: normal; }
   .eq { padding: 12px; font-size: 16px; }
 }

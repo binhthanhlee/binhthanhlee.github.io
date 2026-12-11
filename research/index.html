@@ -6,78 +6,115 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research – Binh Thanh Le</title>
-  <meta name="description" content="Bachelor thesis and ICAISC 2024 paper by Binh Thanh Le: a Transformer with a pointer network for Vietnamese spelling correction; detection F1 rose from 55.7 to 71.8." />
+  <meta name="description" content="Bachelor thesis and ICAISC 2024 paper by Binh Thanh Le: a Transformer with a pointer network for Vietnamese spelling correction. Data generation, model, formulas and results." />
   <meta name="author" content="Binh Thanh Le" />
   <link rel="canonical" href="https://binhthanhlee.github.io/research/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://binhthanhlee.github.io/research/" />
   <meta property="og:site_name" content="Binh Thanh Le" />
   <meta property="og:title" content="Research – Binh Thanh Le" />
-  <meta property="og:description" content="Bachelor thesis and ICAISC 2024 paper by Binh Thanh Le: a Transformer with a pointer network for Vietnamese spelling correction; detection F1 rose from 55.7 to 71.8." />
-  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/research/thesis-results.png" />
+  <meta property="og:description" content="Bachelor thesis and ICAISC 2024 paper by Binh Thanh Le: a Transformer with a pointer network for Vietnamese spelling correction. Data generation, model, formulas and results." />
+  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/covers/cover-research.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
   <link rel="stylesheet" href="../resources/css/site.css" />
 </head>
 <body>
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Main">
+  <header class="bar">
+    <div class="wrap">
       <a class="brand" href="../">Binh Thanh Le</a>
-      <div class="links"><a href="../">Home</a><a href="../research/" aria-current="page">Research</a><a href="../projects/">Projects</a><a href="../writing/">Writing</a></div>
-      <a class="cvbtn" href="../cv/">CV</a>
-    </nav>
+      <nav aria-label="Main"><a href="../">Home</a><a href="../research/" aria-current="page">Research</a><a href="../projects/">Projects</a><a href="../writing/">Writing</a><a href="../cv/">CV</a></nav>
+    </div>
   </header>
-  <main class="page prose">
-    <p class="crumb"><a href="../">Home</a></p>
-    <h1>Vietnamese spelling correction with a pointer network</h1>
-    <p class="lede">My bachelor's thesis, and the basis of a paper at ICAISC 2024. Spelling correctors often "fix" words they have never seen, such as rare terms. We added a copy mechanism so that the model can keep them.</p>
+  <main>
+    <div class="wrap">
+      <section class="phead">
+        <div>
+          <p class="crumb"><a href="../">Home</a> / Research</p>
+          <h1>Vietnamese spelling correction with a pointer network</h1>
+          <p class="lede">Spelling correctors often “fix” words they have never seen, such as names. My thesis adds a copy mechanism to a Transformer so that unknown words pass through unchanged. Error-detection precision rose from 57.1% to 90.0%.</p>
+        </div>
+      </section>
+      <dl class="factrow">
+        <div><dt>Paper</dt><dd>ICAISC 2024, Springer LNCS · <a href="https://doi.org/10.1007/978-3-031-84353-2_3">DOI</a></dd></div>
+        <div><dt>Authors</dt><dd>Nguyen Ba Chuan, <b>Le Thanh Binh</b>, Phan Duy Hung</dd></div>
+        <div><dt>My role</dt><dd>Data preparation, model implementation, experiments, writing</dd></div>
+        <div><dt>Thesis and code</dt><dd>FPT University, 2024, grade 9.9/10 · <a href="https://github.com/binhthanhlee/Pointer-Network">GitHub</a> (PyTorch, fairseq)</dd></div>
+      </dl>
 
-    <dl class="facts">
-      <dt>Paper</dt><dd>Nguyen Ba Chuan, <b>Le Thanh Binh</b>, Phan Duy Hung. "Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction". ICAISC 2024, Springer LNCS. <a href="https://doi.org/10.1007/978-3-031-84353-2_3">DOI 10.1007/978-3-031-84353-2_3</a></dd>
-      <dt>Thesis</dt><dd><em>Handling OOV Problem in Vietnamese Spelling Error Correction</em>, FPT University, 2024. Grade 9.9/10.</dd>
-      <dt>My role</dt><dd>Data preparation, model implementation, experiments and paper writing</dd>
-      <dt>Code</dt><dd><a href="https://github.com/binhthanhlee/Pointer-Network">github.com/binhthanhlee/Pointer-Network</a> (PyTorch)</dd>
-    </dl>
+      <article class="article">
+        <h2>1. The problem</h2>
+        <p>Neural spelling correctors learn a fixed vocabulary. A word outside it, an <em>out-of-vocabulary</em> (OOV) word such as a rare surname, looks like an error, so the model replaces it and damages correct text. In Vietnamese this is common: names, loanwords and diacritics create many rare forms.</p>
+        <table class="res">
+          <thead><tr><th>Input (with errors)</th><th style="text-align:left">Target</th></tr></thead>
+          <tbody><tr><td>anh Khuất đi hocj</td><td style="text-align:left">anh Khuất đi học</td></tr></tbody>
+        </table>
+        <p>An illustrative example: the typo <em>hocj</em> must be corrected, but the rare name <em>Khuất</em> must be kept.</p>
 
-    <section>
-      <h2>The problem</h2>
-      <p>Deep-learning spelling correctors learn a fixed vocabulary. When a word is out of that vocabulary (an OOV word, such as a name or a rare term), the model often flags it as an error and replaces it, so correct text gets damaged.</p>
-    </section>
+        <h2>2. Data: errors made on purpose</h2>
+        <p>There was no public training set for Vietnamese spelling correction, so we built one. Clean sentences from a Vietnamese news corpus are corrupted with nine kinds of realistic errors, which gives pairs of noisy input and clean target. At most half of the words in a sentence are changed.</p>
+        <figure class="fig wide bare"><svg viewBox="0 0 1120 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thesis pipeline: clean news corpus, injected errors, sentence pairs, BPE, Transformer with pointer, beam search, corrected text" font-family="Instrument Sans, Helvetica Neue, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16191D"/></marker></defs><rect width="1120" height="150" fill="#fff"/><rect x="12" y="38" width="136" height="74" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="80.0" y="70.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Vietnamese news</text><text x="80.0" y="87.8" text-anchor="middle" font-size="12.0" fill="#5C636D">corpus (clean)</text><rect x="172" y="38" width="136" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="240.0" y="70.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Inject errors</text><text x="240.0" y="87.8" text-anchor="middle" font-size="12.0" fill="#C9D6EA">9 types</text><rect x="332" y="38" width="136" height="74" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="400.0" y="70.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Pairs</text><text x="400.0" y="87.8" text-anchor="middle" font-size="12.0" fill="#5C636D">(noisy, clean)</text><rect x="492" y="38" width="136" height="74" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="560.0" y="79.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">BPE subwords</text><rect x="652" y="38" width="136" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="720.0" y="70.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Transformer</text><text x="720.0" y="87.8" text-anchor="middle" font-size="12.0" fill="#C9D6EA">+ pointer</text><rect x="812" y="38" width="136" height="74" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="880.0" y="70.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Beam search</text><text x="880.0" y="87.8" text-anchor="middle" font-size="12.0" fill="#5C636D">width 6</text><rect x="972" y="38" width="136" height="74" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="1040.0" y="70.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Corrected</text><text x="1040.0" y="87.8" text-anchor="middle" font-size="12.0" fill="#5C636D">text</text><path d="M148.0,75.0 L172.0,75.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M308.0,75.0 L332.0,75.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M468.0,75.0 L492.0,75.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M628.0,75.0 L652.0,75.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M788.0,75.0 L812.0,75.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M948.0,75.0 L972.0,75.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/></svg><figcaption><b>Figure 1.</b> Training pipeline. Navy marks the two parts specific to this work: the error generator and the pointer network.</figcaption></figure>
+        <figure class="fig mid"><img src="../resources/img/research/error-mix.png" alt="Bar chart of error types: change a diacritic 44%, replace a character 15%, move a diacritic 14%, Telex form 10%, swap, insert and delete a character 5% each, delete a word 1%, split a word 1%" width="1376" height="736" loading="lazy"><figcaption><b>Figure 2.</b> Probability of each error type once a word is chosen for corruption, as set in <code>create_artificial_dataset/noise.py</code>. Diacritic errors make up most of the mix.</figcaption></figure>
 
-    <section>
-      <h2>Approach</h2>
-      <p>We train a Transformer on Vietnamese text with artificial errors. A pointer (copy) mechanism lets each output token either come from the vocabulary or be copied from the input, so unknown words pass through unchanged.</p>
-      <figure class="fig">
-        <img src="../resources/img/pointer-generator.png" alt="Pointer-generator Transformer: the final distribution mixes the vocabulary distribution and the attention (copy) distribution, weighted by P_gen" width="645" height="424" loading="lazy" style="max-width:520px;margin:0 auto">
-        <figcaption>The model: a Transformer whose output mixes generating a word with copying one from the input.</figcaption>
-      </figure>
-    </section>
+        <h2>3. Model</h2>
+        <p>The model is a Transformer encoder–decoder over BPE subwords. At each output step it can either generate a token from the vocabulary or copy a token from the input. A learned gate decides how much to trust each path. We follow the pointer-generator of See et al. (2017), applied to the Transformer as in Enarvi et al. (2020); the gate is shown in its general form.</p>
+        <figure class="fig wide"><svg viewBox="0 0 1120 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pointer mechanism: the gate p_gen mixes generating from the vocabulary with copying an input token, so the rare name Khuất is copied" font-family="Instrument Sans, Helvetica Neue, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16191D"/></marker></defs><rect width="1120" height="430" fill="#fff"/><rect x="40" y="352" width="86" height="40" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="83.0" y="376.3" text-anchor="middle" font-size="14" font-weight="600" fill="#16191D">anh</text><path d="M83.0,352.0 L83.0,318.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><rect x="140" y="352" width="86" height="40" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="183.0" y="376.3" text-anchor="middle" font-size="14" font-weight="600" fill="#16191D">Khuất</text><path d="M183.0,352.0 L183.0,318.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><rect x="240" y="352" width="86" height="40" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="283.0" y="376.3" text-anchor="middle" font-size="14" font-weight="600" fill="#16191D">đi</text><path d="M283.0,352.0 L283.0,318.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><rect x="340" y="352" width="86" height="40" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="383.0" y="376.3" text-anchor="middle" font-size="14" font-weight="600" fill="#16191D">hocj</text><path d="M383.0,352.0 L383.0,318.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><rect x="40" y="262" width="386" height="56" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="233.0" y="294.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Transformer encoder</text><rect x="520" y="262" width="220" height="56" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="630.0" y="285.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Transformer decoder</text><text x="630.0" y="302.8" text-anchor="middle" font-size="12.0" fill="#5C636D">output step t</text><path d="M426.0,290.0 L520.0,290.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><line x1="40" y1="226" x2="426" y2="226" stroke="#16191D" stroke-width="1"/><rect x="58" y="216.4" width="50" height="9.6" fill="#B9BEC6"/><rect x="158" y="137.2" width="50" height="88.8" fill="#1C3D6E"/><rect x="258" y="214.0" width="50" height="12.0" fill="#B9BEC6"/><rect x="358" y="216.4" width="50" height="9.6" fill="#B9BEC6"/><text x="40" y="72" font-size="13" font-weight="600" fill="#16191D" text-anchor="start">Copy distribution: attention aₜ over input</text><path d="M233.0,262.0 L233.0,232.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><line x1="520" y1="226" x2="740" y2="226" stroke="#16191D" stroke-width="1"/><rect x="524" y="213.0" width="20" height="13.0" fill="#B9BEC6"/><rect x="551" y="194.8" width="20" height="31.2" fill="#B9BEC6"/><rect x="578" y="148.0" width="20" height="78.0" fill="#B9BEC6"/><rect x="605" y="205.2" width="20" height="20.8" fill="#B9BEC6"/><rect x="632" y="179.2" width="20" height="46.8" fill="#B9BEC6"/><rect x="659" y="210.4" width="20" height="15.6" fill="#B9BEC6"/><rect x="686" y="187.0" width="20" height="39.0" fill="#B9BEC6"/><rect x="713" y="210.4" width="20" height="15.6" fill="#B9BEC6"/><text x="520" y="72" font-size="13" font-weight="600" fill="#16191D" text-anchor="start">Generate: P_vocab(w)</text><text x="520" y="92" font-size="12" font-weight="400" fill="#5C636D" text-anchor="start">the rare name is not in the vocabulary</text><path d="M630.0,262.0 L630.0,232.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><circle cx="868" cy="160" r="38" fill="#1C3D6E"/><text x="868" y="156" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">p_gen</text><text x="868" y="174" font-size="12" font-weight="400" fill="#C9D6EA" text-anchor="middle">gate</text><path d="M426.0,112.0 L790.0,112.0 L834.0,140.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M744.0,176.0 L831.0,168.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M740.0,290.0 L868.0,290.0 L868.0,198.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><text x="760" y="300" font-size="11.5" font-weight="400" fill="#5C636D" text-anchor="start">decoder state</text><rect x="950" y="126" width="150" height="68" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="1025.0" y="155.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">P(w)</text><text x="1025.0" y="172.8" text-anchor="middle" font-size="12.0" fill="#5C636D">final distribution</text><path d="M906.0,160.0 L950.0,160.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><rect x="950" y="236" width="150" height="46" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="1025.0" y="263.3" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">→ “Khuất”</text><path d="M1025.0,194.0 L1025.0,236.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><text x="950" y="312" font-size="12" font-weight="400" fill="#5C636D" text-anchor="start">copied unchanged</text></svg><figcaption><b>Figure 3.</b> Illustrative example. At step \(t\) the vocabulary has no entry for the rare name, but attention points at it in the input, so the gate favours copying.</figcaption></figure>
+        <div class="eq">$$p_{\text{gen}} = \sigma\!\left(\mathbf{w}^{\top}\,[\,\mathbf{c}_t;\ \mathbf{s}_t;\ \mathbf{y}_{t-1}\,] + b\right)$$
+          $$P(w) = p_{\text{gen}}\,P_{\text{vocab}}(w) \;+\; (1-p_{\text{gen}}) \sum_{i\,:\,x_i = w} a_{t,i}$$
+          <p class="where">\(\mathbf{c}_t\): attention context, \(\mathbf{s}_t\): decoder state, \(\mathbf{y}_{t-1}\): previous output, \(a_{t,i}\): attention on input token \(x_i\). If \(w\) is not in the vocabulary, \(P_{\text{vocab}}(w)=0\) and only the copy term remains.</p></div>
+        <p>Training minimises the negative log-likelihood of the clean target sentence \(y^{*}\):</p>
+        <div class="eq">$$\mathcal{L} = -\frac{1}{T}\sum_{t=1}^{T} \log P\!\left(y^{*}_t\right)$$</div>
+        <table class="res txt">
+          <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Architecture</td><td>Transformer with pointer-generator (fairseq)</td></tr>
+            <tr><td>Hidden size</td><td>512</td></tr>
+            <tr><td>Encoder and decoder layers</td><td>3 (and 6 in the depth study)</td></tr>
+            <tr><td>Optimiser</td><td>Adam, learning rate 0.0005, weight decay 0.01</td></tr>
+            <tr><td>Decoding</td><td>Beam search, width 6</td></tr>
+          </tbody>
+        </table>
 
-    <section>
-      <h2>Results</h2>
-      <figure class="fig">
-        <img src="../resources/img/research/thesis-results.png" alt="Bar chart of detection and correction F1 for three models" width="1440" height="900" loading="lazy">
-      </figure>
-      <table class="res">
-        <thead><tr><th>Model (thesis evaluation)</th><th>Detection P</th><th>Detection R</th><th>Detection F1</th><th>Correction F1</th></tr></thead>
-        <tbody>
-          <tr><td>Transformer, word encoder</td><td>13.3</td><td>61.0</td><td>21.8</td><td>13.3</td></tr>
-          <tr><td>Transformer, BPE encoder</td><td>57.1</td><td>54.5</td><td>55.7</td><td>40.4</td></tr>
-          <tr class="ours"><td>Transformer + pointer network (3 layers)</td><td>90.0</td><td>59.7</td><td>71.8</td><td>50.7</td></tr>
-          <tr class="ours"><td>Transformer + pointer network (6 layers)</td><td>91.2</td><td>62.5</td><td>74.2</td><td>54.6</td></tr>
-        </tbody>
-      </table>
-      <p class="note">The pointer network mainly raised <b>precision</b> (57.1 → 90.0): the model stopped flagging correct but unseen words. Without the pre- and post-processing steps, detection F1 fell to 57.3, so the data pipeline matters as much as the model. A larger published model, VSEC, still scores higher (detection F1 86.8 against our best 78.5 in that comparison); closing that gap is future work.</p>
-    </section>
+        <h2>4. How we measure it</h2>
+        <p>Detection asks whether the model flags exactly the wrong words. Correction asks whether it also writes the right word. Both use precision, recall and F1:</p>
+        <div class="eq">$$P = \frac{TP}{TP+FP}, \qquad R = \frac{TP}{TP+FN}, \qquad F_1 = \frac{2PR}{P+R}$$
+          <p class="where">For detection, a true positive is a wrong word that is flagged; a false positive is a correct word that is flagged, which is exactly what OOV words used to cause.</p></div>
 
+        <h2>5. Results</h2>
+        <figure class="fig wide"><img src="../resources/img/research/detection-prf.png" alt="Precision, recall and F1 for error detection for three models" width="1536" height="576" loading="lazy"><figcaption><b>Figure 4.</b> Error detection for three 3-layer models. The pointer mainly raises precision: correct but unseen words are no longer flagged.</figcaption></figure>
+        <table class="res">
+          <thead><tr><th>Model</th><th>Det. P</th><th>Det. R</th><th>Det. F1</th><th>Corr. P</th><th>Corr. R</th><th>Corr. F1</th></tr></thead>
+          <tbody>
+            <tr><td>Transformer, word encoder</td><td>13.3</td><td>61.0</td><td>21.8</td><td>8.1</td><td>37.2</td><td>13.3</td></tr>
+            <tr><td>Transformer, BPE encoder</td><td>57.1</td><td>54.5</td><td>55.7</td><td>41.3</td><td>39.5</td><td>40.4</td></tr>
+            <tr class="hl"><td>BPE + pointer, 3 layers</td><td>90.0</td><td>59.7</td><td>71.8</td><td>62.2</td><td>42.8</td><td>50.7</td></tr>
+            <tr class="hl"><td>BPE + pointer, 6 layers</td><td>91.2</td><td>62.5</td><td>74.2</td><td>67.1</td><td>46.1</td><td>54.6</td></tr>
+          </tbody>
+        </table>
+        <figure class="fig wide"><img src="../resources/img/research/ablations.png" alt="Ablations: 6 layers improve detection F1 from 71.8 to 74.2; removing pre- and post-processing drops it to 57.3" width="1536" height="576" loading="lazy"><figcaption><b>Figure 5.</b> Two ablations. Deeper models help a little; text normalisation before and after the model helps a lot (detection F1 57.3 → 71.8).</figcaption></figure>
+        <div class="callout"><p>Honest comparison: VSEC, a larger published model, still scores higher in our comparison (detection F1 86.8 against our best 78.5). Our contribution is the handling of unseen words, not the overall state of the art.</p></div>
+
+        <h2>6. Limitations</h2>
+        <ul>
+          <li>The errors are synthetic. Real typing errors may follow a different mix than Figure 2.</li>
+          <li>Recall stays near 60%: the model is careful, so it still misses some errors.</li>
+          <li>We evaluated on Vietnamese only; the copy mechanism itself is language-independent.</li>
+        </ul>
+      </article>
+    </div>
   </main>
   <footer>
-    <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
-    <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
-    <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
-    <span style="margin-left:auto">Updated December 2026</span>
+    <div class="wrap">
+      <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+      <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+      <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+      <span>Updated December 2026</span>
+    </div>
   </footer>
 </body>
 </html>

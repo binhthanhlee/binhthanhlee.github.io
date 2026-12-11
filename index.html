@@ -14,190 +14,172 @@
   <meta property="og:site_name" content="Binh Thanh Le" />
   <meta property="og:title" content="Binh Thanh Le – data science for credit scoring" />
   <meta property="og:description" content="Binh Thanh Le: Senior Data Scientist in credit scoring at Cake by VPBank; CGPA 9.00/10 in AI at FPT University; published at ICAISC 2024. Applying for a master&#x27;s in Data Engineering and AI." />
-  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/profile.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/covers/cover-research.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="resources/css/site.css" />
 </head>
 <body>
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Main">
+  <header class="bar">
+    <div class="wrap">
       <a class="brand" href="./">Binh Thanh Le</a>
-      <div class="links"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="projects/">Projects</a><a href="writing/">Writing</a></div>
-      <a class="cvbtn" href="cv/">CV</a>
-    </nav>
+      <nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="projects/">Projects</a><a href="writing/">Writing</a><a href="cv/">CV</a></nav>
+    </div>
   </header>
-  <div class="layout">
-    <aside class="side">
-      <div class="profile-card">
-        <img class="photo" src="resources/img/profile.jpg" alt="Portrait of Binh Thanh Le" width="480" height="480">
+  <main class="wrap">
+    <section class="hero">
+      <div class="txt">
         <h1>Binh Thanh Le</h1>
-        <p class="role">Senior Data Scientist</p>
-        <p class="org">Credit scoring · Cake by VPBank</p>
-        <ul class="side-links">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Hanoi, Vietnam<br>Willing to relocate</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:binhlethanhfptu@gmail.com">Email</a></li>
-          <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.3 22 14.7V21h-4v-5.6c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21h-4V9Z"/></svg><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></li>
-          <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><a href="https://github.com/binhthanhlee">GitHub</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h7"/></svg><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Publication (Springer)</a></li>
-        </ul>
-      </div>
-    </aside>
-    <main class="main">
-      <section class="card about" aria-label="About me">
-        <h2>About me</h2>
-        <p>I build <strong>credit scoring models</strong> and the data systems behind them at <a href="https://cake.vn">Cake by VPBank</a>, a digital bank in Vietnam. Before that, my search service at <a href="https://coccoc.com/en">Coc Coc</a> handled <strong>7 million requests a day</strong>.</p>
-        <p>I graduated in Artificial Intelligence with a <strong>CGPA of 9.00/10</strong> and published my thesis research at <strong>ICAISC 2024</strong> (Springer). I am applying for a master's in Data Engineering and AI, starting September 2027, to build credit systems that stay reliable and fair for people without a credit history.</p>
-        <div class="btns">
-          <a class="btn" href="cv/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
-          <a class="btn ghost" href="research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h7"/></svg>My research</a>
+        <p class="lead">Data scientist in <em>credit scoring</em>. I build the models that decide who can borrow, and the data systems behind them.</p>
+        <p class="meta">Senior Data Scientist, Cake by VPBank · Hanoi, Vietnam · willing to relocate</p>
+        <div class="actions">
+          <a class="primary" href="cv/">Download CV</a>
+          <a href="mailto:binhlethanhfptu@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a>
+          <a href="https://github.com/binhthanhlee">GitHub</a>
+          <a href="https://doi.org/10.1007/978-3-031-84353-2_3">Publication</a>
         </div>
-      </section>
+      </div>
+      <div class="photo"><img src="resources/img/profile.jpg" alt="Portrait of Binh Thanh Le" width="480" height="480"></div>
+    </section>
 
-      <section id="education">
-        <h2 class="sec-title">Education</h2>
-        <article class="card edge">
-          <div class="head-row">
-            <h3><a href="https://daihoc.fpt.edu.vn/en/">FPT University</a>, Hanoi, Vietnam</h3>
-            <span class="when">May 2021 – Jun 2024</span>
-          </div>
-          <p class="sub">Bachelor in Information Technology (Artificial Intelligence) · 145 credits (198 ECTS), taught in English and Vietnamese</p>
-          <div class="badges">
-            <span class="badge">CGPA 9.00/10</span>
-            <span class="badge">Excellent (highest class)</span>
-            <span class="badge gold">Full-tuition scholarship</span>
-          </div>
-          <p class="line"><b>Thesis:</b> <a href="research/"><em>Handling OOV Problem in Vietnamese Spelling Error Correction</em></a> · grade 9.9/10</p>
-          <p class="line"><b>Selected coursework:</b></p>
-          <div class="chips">
-            <span class="chip">Artificial Intelligence</span><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">Big Data</span><span class="chip">Data Mining</span><span class="chip">Introduction to Databases</span><span class="chip">Data Structures and Algorithms</span><span class="chip">Statistics and Probability</span><span class="chip">Discrete Mathematics</span><span class="chip">Ethics in IT</span>
-          </div>
-        </article>
-      </section>
+    <section class="sec about">
+      <h2 class="label">About</h2>
+      <div class="body">
+        <p>At <a href="https://cake.vn">Cake by VPBank</a>, a digital bank in Vietnam, I build <strong>credit scoring models</strong> from credit bureau and alternative data. Before that, my search service at <a href="https://coccoc.com/en">Coc Coc</a> handled <strong>7 million requests a day</strong>.</p>
+        <p>I graduated in Artificial Intelligence with a <strong>CGPA of 9.00/10</strong> and published my thesis research at <strong>ICAISC 2024</strong>. I am applying for a master's in Data Engineering and AI, starting September 2027, to build credit systems that stay reliable and fair for people without a credit history.</p>
+      </div>
+    </section>
 
-      <section id="publications">
-        <h2 class="sec-title">Publications</h2>
-        <article class="card pub">
-          <a class="fig" href="research/"><img src="resources/img/research/thesis-results.png" alt="Bar chart: adding a pointer network raises error-detection F1 from 55.7 to 71.8 and correction F1 from 40.4 to 50.7" width="1440" height="900" loading="lazy"></a>
+    <section class="sec" id="education">
+      <h2 class="label">Education</h2>
+      <div class="body">
+        <article class="entry">
+          <span class="when">May 2021 – Jun 2024</span>
           <div>
-            <h3><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction</a></h3>
-            <p class="authors">Nguyen Ba Chuan, <u>Le Thanh Binh</u>, Phan Duy Hung</p>
-            <p class="venue">ICAISC 2024 · Springer LNCS (Scopus-indexed)</p>
-            <p class="result">A copy mechanism lets the model keep unknown words instead of "correcting" them: error-detection F1 rose from <b>55.7 to 71.8</b>.</p>
-            <p class="venue">My role: data preparation, model implementation, experiments and paper writing.</p>
-            <div class="btns">
-              <a class="btn" href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a>
-              <a class="btn ghost" href="https://github.com/binhthanhlee/Pointer-Network">Code</a>
-              <a class="btn ghost" href="research/">Details</a>
+            <h3><a href="https://daihoc.fpt.edu.vn/en/">FPT University</a>, Hanoi</h3>
+            <p class="where">Bachelor in Information Technology, specialisation in Artificial Intelligence · 145 credits (198 ECTS), taught in English and Vietnamese</p>
+            <div class="facts-inline">
+              <div><b>9.00/10</b><span>CGPA</span></div>
+              <div><b>Excellent</b><span>highest degree class</span></div>
+              <div><b>9.9/10</b><span>thesis grade</span></div>
+              <div><b>Full</b><span>tuition scholarship</span></div>
             </div>
+            <p class="line"><b>Thesis:</b> <a href="research/"><em>Handling OOV Problem in Vietnamese Spelling Error Correction</em></a></p>
+            <p class="line"><b>Selected coursework:</b> Artificial Intelligence, Machine Learning, Deep Learning, Big Data, Data Mining, Introduction to Databases, Data Structures and Algorithms, Statistics and Probability, Discrete Mathematics, Ethics in IT</p>
           </div>
         </article>
-      </section>
+      </div>
+    </section>
 
-      <section id="experience">
-        <h2 class="sec-title">Work experience</h2>
-        <article class="card edge job">
-          <div class="logo"><img src="resources/logo/logo-cake.png" alt="Cake by VPBank logo" width="160" height="84"></div>
+    <section class="sec" id="publications">
+      <h2 class="label">Publications</h2>
+      <div class="body pub">
+        <div>
+          <h3><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction</a></h3>
+          <p class="authors">Nguyen Ba Chuan, <u>Le Thanh Binh</u>, Phan Duy Hung</p>
+          <p class="venue">ICAISC 2024 · Springer LNCS (Scopus-indexed)</p>
+          <p class="claim">A copy mechanism lets the model keep words it has never seen. Error-detection F1 rose from <b>55.7 to 71.8</b>; precision from 57.1 to 90.0.</p>
+          <p class="venue">My role: data preparation, model implementation, experiments and paper writing.</p>
+          <div class="links"><a href="research/">Read the method and results</a><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a><a href="https://github.com/binhthanhlee/Pointer-Network">Code</a></div>
+        </div>
+        <figure><a href="research/"><img src="resources/img/research/detection-prf.png" alt="Precision, recall and F1 for error detection: the pointer model reaches precision 90.0 and F1 71.8" width="1536" height="576" loading="lazy"></a></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="experience">
+      <h2 class="label">Experience</h2>
+      <div class="body">
+        <article class="entry">
+          <span class="when">Jun 2025 – present</span>
           <div>
-            <div class="head-row"><h3>Senior Data Scientist, Credit Scoring</h3><span class="when">Jun 2025 – present</span></div>
-            <p class="sub"><a href="https://cake.vn">Cake by VPBank</a> (digital bank), Hanoi · promoted from Data Scientist in Jul 2026</p>
+            <img class="logo" src="resources/logo/logo-cake.png" alt="Cake by VPBank" width="160" height="84">
+            <h3>Senior Data Scientist, Credit Scoring</h3>
+            <p class="where"><a href="https://cake.vn">Cake by VPBank</a>, Hanoi · promoted from Data Scientist in Jul 2026</p>
             <ul>
               <li>Built <b>6 credit scoring models</b> from credit bureau and alternative data (transactions, telco, postal).</li>
-              <li>Cut the credit card <b>roll rate by 30%</b> at a stable approval rate; raised Paylater spending <b>+10%</b> at a stable bad rate.</li>
+              <li>Cut the credit card <b>roll rate by 30%</b> at a stable approval rate; raised Paylater spending by <b>10%</b> at a stable bad rate.</li>
               <li>Built the bank's <b>feature store</b>, <b>AutoML</b> system and access-controlled data marts (BigQuery, dbt, Airflow).</li>
             </ul>
           </div>
         </article>
-        <article class="card edge job">
-          <div class="logo"><img src="resources/logo/logo-coccoc.png" alt="Coc Coc logo" width="160" height="160"></div>
+        <article class="entry">
+          <span class="when">Apr 2024 – May 2025</span>
           <div>
-            <div class="head-row"><h3>Data Scientist, Search and Advertising</h3><span class="when">Apr 2024 – May 2025</span></div>
-            <p class="sub"><a href="https://coccoc.com/en">Coc Coc</a> (Vietnamese search engine and browser), Hanoi</p>
+            <img class="logo" src="resources/logo/logo-coccoc.png" alt="Coc Coc" width="160" height="160">
+            <h3>Data Scientist, Search and Advertising</h3>
+            <p class="where"><a href="https://coccoc.com/en">Coc Coc</a> (Vietnamese search engine and browser), Hanoi</p>
             <ul>
               <li>Raised shopping-ad search accuracy <b>from 65% to 85%</b> with embedding retrieval and ranking.</li>
-              <li>Built a search service over <b>30 million ads</b>: <b>7 million requests a day</b>, ~30 ms at the 95th percentile.</li>
+              <li>Built a search service over <b>30 million ads</b>: <b>7 million requests a day</b> at about 30 ms (95th percentile).</li>
               <li><b>Doubled</b> the click-through rate of new-tab ads with browser-history recommendations.</li>
             </ul>
           </div>
         </article>
-        <article class="card edge job">
-          <div class="logo text" aria-hidden="true">UPP</div>
+        <article class="entry">
+          <span class="when">Dec 2022 – Mar 2024</span>
           <div>
-            <div class="head-row"><h3>Data Scientist, LLM Applications</h3><span class="when">Dec 2022 – Mar 2024</span></div>
-            <p class="sub"><a href="https://www.upp-technology.com/en/">UPP Global Technology JSC</a>, Hanoi · full-time, during my studies</p>
+            <h3>Data Scientist, LLM Applications</h3>
+            <p class="where"><a href="https://www.upp-technology.com/en/">UPP Global Technology JSC</a>, Hanoi · full-time, during my studies</p>
             <ul>
-              <li>Built hybrid document retrieval for a RAG system: <b>mean reciprocal rank 0.95</b>.</li>
+              <li>Built hybrid document retrieval for a RAG system, reaching a <b>mean reciprocal rank of 0.95</b>.</li>
               <li>Built a Mistral-based assistant that fixes Salesforce bugs, and a multi-agent healthcare chatbot in Korean.</li>
             </ul>
           </div>
         </article>
-      </section>
+      </div>
+    </section>
 
-      <section id="projects">
-        <h2 class="sec-title">Selected projects</h2>
-        <div class="grid3">
-          <a class="pc" href="projects/bank-product-likelihood.html">
-            <div class="im"><img src="resources/img/projects/tcb-2.jpg" alt="ETL pipeline screen with a table of ATM transactions" loading="lazy" width="1600" height="880"></div>
-            <div class="bd"><span class="tag">Second Prize · 106 teams</span><h3>Likelihood engine for bank products</h3><p>LLM agents clean bank data, train a model and explain each recommendation.</p></div>
-          </a>
-          <a class="pc" href="projects/hospital-insight-pipeline.html">
-            <div class="im"><img src="resources/img/projects/nrc-1.jpg" alt="Analysis canvas with sentiment, summary and chart cards" loading="lazy" width="1600" height="797"></div>
-            <div class="bd"><span class="tag">Runner-up · NRC × FPT 2024</span><h3>Insight pipeline for hospital data</h3><p>A virtual data analyst for patient data and staff feedback.</p></div>
-          </a>
-          <a class="pc" href="research/">
-            <div class="im contain"><img src="resources/img/research/card-thesis.png" alt="Results chart from the thesis" loading="lazy" width="1200" height="750"></div>
-            <div class="bd"><span class="tag blue">ICAISC 2024 · Springer</span><h3>Spelling correction with a pointer network</h3><p>My thesis: a Transformer that copies words it has never seen.</p></div>
-          </a>
-          <a class="pc" href="blog/building-credit-score-models-in-digital-bank.html">
-            <div class="im"><img src="resources/img/projects/card-credit.jpg" alt="Credit score model lifecycle: problem, data, EDA, training, business, deployment, monitoring" loading="lazy" width="1200" height="750"></div>
-            <div class="bd"><span class="tag blue">7-part article</span><h3>Credit scoring in a digital bank</h3><p>How a credit score model is built, deployed and monitored, end to end.</p></div>
-          </a>
-          <a class="pc" href="blog/text-embedding-at-scale.html">
-            <div class="im"><img src="resources/img/projects/card-embedding.jpg" alt="Contrastive learning diagram: pull similar items together, push dissimilar ones apart" loading="lazy" width="1200" height="750"></div>
-            <div class="bd"><span class="tag blue">Article</span><h3>Text embedding search at scale</h3><p>Training and serving embedding models for ad search at Coc Coc.</p></div>
-          </a>
-          <a class="pc" href="auto-eda.html">
-            <div class="im"><img src="resources/img/projects/auto-eda.jpg" alt="Auto EDA overview of a sample loan dataset" loading="lazy" width="1200" height="750"></div>
-            <div class="bd"><span class="tag blue">Open-source tool</span><h3>Auto EDA</h3><p>A CSV explorer that runs in the browser; no data is uploaded.</p></div>
-          </a>
+    <section class="sec" id="projects">
+      <h2 class="label">Selected projects</h2>
+      <div class="body">
+        <div class="pgrid">
+          <a class="pitem" href="projects/bank-product-likelihood.html"><div class="im"><img src="resources/img/covers/cover-tcb.png" alt="Cover: clean the data, select features, train, explain" width="1200" height="750" loading="lazy"></div><p class="k">Second Prize · 106 teams</p><h3>Likelihood engine for bank products</h3><p>LLM agents clean bank data, train one model per product and explain each recommendation.</p></a>
+          <a class="pitem" href="projects/hospital-insight-pipeline.html"><div class="im"><img src="resources/img/covers/cover-nrc.png" alt="Cover: survey, sentiment, summaries, actions" width="1200" height="750" loading="lazy"></div><p class="k">Runner-up · NRC × FPT 2024</p><h3>Insight pipeline for hospital data</h3><p>A virtual data analyst for survey ratings and open-text feedback.</p></a>
+          <a class="pitem" href="research/"><div class="im"><img src="resources/img/covers/cover-research.png" alt="Cover: detection F1 rises from 55.7 to 71.8" width="1200" height="750" loading="lazy"></div><p class="k">ICAISC 2024 · Springer</p><h3>Spelling correction with a pointer network</h3><p>My thesis: a Transformer that copies words it has never seen.</p></a>
+          <a class="pitem" href="blog/building-credit-score-models-in-digital-bank.html"><div class="im"><img src="resources/img/covers/cover-credit.png" alt="Cover: the seven stages of a credit score model" width="1200" height="750" loading="lazy"></div><p class="k">7-part series</p><h3>Credit scoring in a digital bank</h3><p>How a credit score model is built, deployed and monitored.</p></a>
+          <a class="pitem" href="blog/text-embedding-at-scale.html"><div class="im"><img src="resources/img/covers/cover-embedding.png" alt="Cover: embedding search with a shared encoder, Milvus index and FastAPI service" width="1200" height="750" loading="lazy"></div><p class="k">Article</p><h3>Embedding search at scale</h3><p>The ad-search system behind 7 million requests a day.</p></a>
+          <a class="pitem" href="auto-eda.html"><div class="im"><img src="resources/img/projects/auto-eda.jpg" alt="Auto EDA overview of a sample loan dataset" width="1200" height="750" loading="lazy"></div><p class="k">Open-source tool</p><h3>Auto EDA</h3><p>A CSV explorer that runs in the browser; no data is uploaded.</p></a>
         </div>
-        <p class="more"><a href="projects/">All projects →</a></p>
-      </section>
+        <p class="more"><a href="projects/">All projects</a></p>
+      </div>
+    </section>
 
-      <section id="honours">
-        <h2 class="sec-title">Honours and awards</h2>
-        <div class="card">
-          <ul class="awards">
-            <li><span class="yr">2025</span><span><b>Second Prize, Hack &lt;CX&gt; Together 2025</b><span class="desc">Banking hackathon by BK Fintech (Hanoi University of Science and Technology) with Techcombank · 106 registered teams · <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">official results</a></span></span></li>
-            <li><span class="yr">2024</span><span><b>Runner-up, NRC × FPT Hackathon 2024</b><span class="desc">AI pipeline for hospital data</span></span></li>
-            <li><span class="yr">2021–2024</span><span><b>Full-tuition scholarship</b><span class="desc">For the entire bachelor's degree, FPT University</span></span></li>
-            <li><span class="yr">2022</span><span><b>Second Prize (Division B), F Talent Code 2022</b><span class="desc">FPT University programming contest</span></span></li>
-            <li><span class="yr">2021</span><span><b>Highest-scoring student of the semester</b><span class="desc">Fall 2021, FPT University</span></span></li>
-          </ul>
-        </div>
-      </section>
+    <section class="sec" id="honours">
+      <h2 class="label">Honours and awards</h2>
+      <div class="body">
+        <ul class="dlist">
+          <li><span class="when">2025</span><span><b>Second Prize, Hack &lt;CX&gt; Together 2025</b><span class="d">Banking hackathon by BK Fintech (Hanoi University of Science and Technology) with Techcombank; 106 registered teams. <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">Official results</a></span></span></li>
+          <li><span class="when">2024</span><span><b>Runner-up, NRC × FPT Hackathon 2024</b><span class="d">AI pipeline for hospital data</span></span></li>
+          <li><span class="when">2021 – 2024</span><span><b>Full-tuition scholarship</b><span class="d">For the entire bachelor's degree, FPT University</span></span></li>
+          <li><span class="when">2022</span><span><b>Second Prize (Division B), F Talent Code 2022</b><span class="d">FPT University programming contest</span></span></li>
+          <li><span class="when">2021</span><span><b>Highest-scoring student of the semester</b><span class="d">Fall 2021, FPT University</span></span></li>
+        </ul>
+      </div>
+    </section>
 
-      <section id="skills">
-        <h2 class="sec-title">Skills and languages</h2>
-        <div class="card">
-          <dl class="kv">
-            <dt>Domain</dt><dd><div class="chips"><span class="chip">Credit scoring</span><span class="chip">Alternative data</span><span class="chip">Search and recommendation</span><span class="chip">LLMs and RAG</span></div></dd>
-            <dt>Machine learning</dt><dd><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Transformers</span><span class="chip">LangChain</span><span class="chip">LangGraph</span></div></dd>
-            <dt>Data engineering</dt><dd><div class="chips"><span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">dbt</span><span class="chip">Airflow</span><span class="chip">PostgreSQL</span><span class="chip">Milvus</span></div></dd>
-            <dt>MLOps</dt><dd><div class="chips"><span class="chip">MLflow</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">FastAPI</span><span class="chip">Git</span></div></dd>
-            <dt>Languages</dt><dd>Vietnamese (native) · English (professional working proficiency; degree taught partly in English)</dd>
-          </dl>
-        </div>
-      </section>
-    </main>
-  </div>
+    <section class="sec" id="skills">
+      <h2 class="label">Skills and languages</h2>
+      <div class="body">
+        <dl class="kv">
+          <dt>Domain</dt><dd>Credit scoring, alternative data, search and recommendation, LLMs and retrieval</dd>
+          <dt>Machine learning</dt><dd>Python, PyTorch, scikit-learn, Transformers, LangChain, LangGraph</dd>
+          <dt>Data engineering</dt><dd>SQL, BigQuery, dbt, Airflow, PostgreSQL, Milvus</dd>
+          <dt>MLOps</dt><dd>MLflow, Docker, Kubernetes, FastAPI, Git</dd>
+          <dt>Languages</dt><dd>Vietnamese (native); English (professional working proficiency, degree taught partly in English)</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
   <footer>
-    <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
-    <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
-    <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
-    <span style="margin-left:auto">Updated December 2026</span>
+    <div class="wrap">
+      <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+      <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+      <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+      <span>Updated December 2026</span>
+    </div>
   </footer>
 </body>
 </html>

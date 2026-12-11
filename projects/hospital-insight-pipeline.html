@@ -5,86 +5,90 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Autonomous insight pipeline for hospital data – Binh Thanh Le</title>
-  <meta name="description" content="Runner-up at NRC × FPT Hackathon 2024: a virtual data analyst that analyses hospital data and feedback and answers questions with charts." />
+  <title>Insight pipeline for hospital data – Binh Thanh Le</title>
+  <meta name="description" content="Runner-up at NRC × FPT Hackathon 2024: a virtual data analyst for hospital surveys, with department-level sentiment, charts and suggested actions." />
   <meta name="author" content="Binh Thanh Le" />
   <link rel="canonical" href="https://binhthanhlee.github.io/projects/hospital-insight-pipeline.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://binhthanhlee.github.io/projects/hospital-insight-pipeline.html" />
   <meta property="og:site_name" content="Binh Thanh Le" />
-  <meta property="og:title" content="Autonomous insight pipeline for hospital data – Binh Thanh Le" />
-  <meta property="og:description" content="Runner-up at NRC × FPT Hackathon 2024: a virtual data analyst that analyses hospital data and feedback and answers questions with charts." />
-  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/projects/nrc-1.jpg" />
+  <meta property="og:title" content="Insight pipeline for hospital data – Binh Thanh Le" />
+  <meta property="og:description" content="Runner-up at NRC × FPT Hackathon 2024: a virtual data analyst for hospital surveys, with department-level sentiment, charts and suggested actions." />
+  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/covers/cover-nrc.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../resources/css/site.css" />
 </head>
 <body>
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Main">
+  <header class="bar">
+    <div class="wrap">
       <a class="brand" href="../">Binh Thanh Le</a>
-      <div class="links"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/" aria-current="page">Projects</a><a href="../writing/">Writing</a></div>
-      <a class="cvbtn" href="../cv/">CV</a>
-    </nav>
+      <nav aria-label="Main"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/" aria-current="page">Projects</a><a href="../writing/">Writing</a><a href="../cv/">CV</a></nav>
+    </div>
   </header>
-  <main class="page prose">
-    <p class="crumb"><a href="./">Projects</a></p>
-    <h1>Autonomous insight pipeline for hospital data</h1>
-    <p class="lede">A virtual data analyst for hospital staff. It reads patient data and staff feedback, finds unusual trends, summarises open-text comments, suggests actions, and answers questions in natural language with charts.</p>
+  <main>
+    <div class="wrap">
+      <section class="phead">
+        <div>
+          <p class="crumb"><a href="../">Home</a> / <a href="./">Projects</a></p>
+          <h1>Insight pipeline for hospital data</h1>
+          <p class="lede">Hospitals collect surveys with ratings and free-text comments, but analysing them needs a data analyst. We built a virtual one: it asks its own questions of the data, draws and reads charts, sorts comments by department and sentiment, and suggests actions.</p>
+        </div>
+      </section>
+      <dl class="factrow">
+        <div><dt>Result</dt><dd>Runner-up, NRC × FPT Hackathon 2024</dd></div>
+        <div><dt>Dates and team</dt><dd>Oct 2024 · 7 people</dd></div>
+        <div><dt>My role</dt><dd>The open-text pipeline, question generation and background runs per session · 37 of 110 commits</dd></div>
+        <div><dt>Stack and code</dt><dd>Python, LangChain, FastAPI, GPT-4o mini, E2B sandbox, PostgreSQL · <a href="https://github.com/bhdl-ai/nrc-ai">GitHub</a></dd></div>
+      </dl>
 
-    <dl class="facts">
-      <dt>Event</dt><dd>NRC × FPT Hackathon 2024</dd>
-      <dt>Result</dt><dd>Runner-up</dd>
-      <dt>Dates</dt><dd>Oct 2024</dd>
-      <dt>Team</dt><dd>7 members: Anh Dinh Nguyen, Thai Minh Pham Vu, Quy Xuan Dao, Ho Vu, Hoang Manh Khuat, Binh Gia Nguyen and me</dd>
-      <dt>My role</dt><dd>The pipeline for open-text feedback and the question-generation step (37 of the 110 commits in the AI repository)</dd>
-      <dt>Stack</dt><dd>Python, LangChain, FastAPI, OpenAI models, E2B code interpreter (a sandbox that runs the generated analysis code), PostgreSQL, pandas. The web app was built by teammates.</dd>
-      <dt>Code</dt><dd><a href="https://github.com/bhdl-ai/nrc-ai">github.com/bhdl-ai/nrc-ai</a></dd>
-    </dl>
+      <article class="article">
+        <h2>1. System</h2>
+        <p>An upload creates a session. Two pipelines then run as background tasks: one for structured answers and one for open-text comments. Their results appear as connected cards on a canvas, and staff can ask follow-up questions in chat.</p>
+        <figure class="fig wide"><svg viewBox="0 0 1120 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System diagram of the hospital insight pipeline: a structured-data lane and an open-text lane feeding a canvas and chat" font-family="Instrument Sans, Helvetica Neue, Arial, sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16191D"/></marker></defs><rect width="1120" height="580" fill="#fff"/><rect x="20" y="212" width="150" height="80" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="95.0" y="247.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Survey upload</text><text x="95.0" y="264.8" text-anchor="middle" font-size="12.0" fill="#5C636D">ratings + comments</text><rect x="196" y="212" width="150" height="80" fill="#F2F3F5" stroke="#16191D" stroke-width="1.3"/><text x="271.0" y="247.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">PostgreSQL</text><text x="271.0" y="264.8" text-anchor="middle" font-size="12.0" fill="#5C636D">one session per upload</text><path d="M170.0,252.0 L196.0,252.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><text x="400" y="52" font-size="13" font-weight="600" fill="#16191D" text-anchor="start">Structured answers · one run per question, in parallel</text><rect x="400" y="68" width="120" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="460.0" y="100.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Brainstorm</text><text x="460.0" y="117.8" text-anchor="middle" font-size="12.0" fill="#C9D6EA">10 questions</text><rect x="542" y="68" width="120" height="74" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="602.0" y="109.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Define chart</text><rect x="684" y="68" width="120" height="74" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="744.0" y="100.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Write + run</text><text x="744.0" y="117.8" text-anchor="middle" font-size="12.0" fill="#5C636D">code in E2B</text><rect x="826" y="68" width="120" height="74" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="886.0" y="100.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Read chart</text><text x="886.0" y="117.8" text-anchor="middle" font-size="12.0" fill="#5C636D">vision LLM</text><rect x="968" y="68" width="120" height="74" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="1028.0" y="100.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Reasoning</text><text x="1028.0" y="117.8" text-anchor="middle" font-size="12.0" fill="#5C636D">→ action</text><path d="M520.0,105.0 L542.0,105.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M662.0,105.0 L684.0,105.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M804.0,105.0 L826.0,105.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M946.0,105.0 L968.0,105.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><text x="400" y="312" font-size="13" font-weight="600" fill="#16191D" text-anchor="start">Open-text comments · batch over all respondents</text><rect x="400" y="328" width="150" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="475.0" y="360.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Sentiment</text><text x="475.0" y="377.4" text-anchor="middle" font-size="11.5" fill="#C9D6EA">3 departments × 3 labels</text><rect x="576" y="328" width="150" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="651.0" y="360.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Summaries</text><text x="651.0" y="377.4" text-anchor="middle" font-size="11.5" fill="#C9D6EA">+ and − per department</text><rect x="752" y="328" width="150" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="827.0" y="369.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Reasons</text><rect x="928" y="328" width="150" height="74" fill="#1C3D6E" stroke="#1C3D6E" stroke-width="1.3"/><text x="1003.0" y="360.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff">Suggested</text><text x="1003.0" y="377.8" text-anchor="middle" font-size="12.0" fill="#C9D6EA">actions</text><path d="M550.0,365.0 L576.0,365.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M726.0,365.0 L752.0,365.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M902.0,365.0 L928.0,365.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M346.0,252.0 L373.0,252.0 L373.0,105.0 L400.0,105.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M373.0,252.0 L373.0,365.0 L400.0,365.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><rect x="860" y="478" width="220" height="66" fill="#fff" stroke="#16191D" stroke-width="1.3" stroke-dasharray="4 3"/><text x="970.0" y="506.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#16191D">Canvas + chat (/ask)</text><text x="970.0" y="523.8" text-anchor="middle" font-size="12.0" fill="#5C636D">web app · teammates</text><path d="M1088.0,105.0 L1104.0,105.0 L1104.0,511.0 L1080.0,511.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><path d="M1003.0,402.0 L1003.0,478.0" fill="none" stroke="#16191D" stroke-width="1.3" marker-end="url(#ah)"/><text x="20" y="360" font-size="12.5" font-weight="400" fill="#5C636D" text-anchor="start">Both pipelines run as</text><text x="20" y="378" font-size="12.5" font-weight="400" fill="#5C636D" text-anchor="start">background tasks per</text><text x="20" y="396" font-size="12.5" font-weight="400" fill="#5C636D" text-anchor="start">session (my wiring).</text><rect x="20" y="478" width="14" height="14" fill="#1C3D6E"/><text x="42" y="490" font-size="12.5" font-weight="400" fill="#16191D" text-anchor="start">Built by me</text><rect x="20" y="504" width="14" height="14" fill="#fff" stroke="#16191D" stroke-width="1.3"/><text x="42" y="516" font-size="12.5" font-weight="400" fill="#16191D" text-anchor="start">Built by the team</text></svg><figcaption><b>Figure 1.</b> System overview, drawn from the repository. Navy: built by me. White: built by teammates. Dashed: the web app.</figcaption></figure>
 
-    <section>
-      <h2>The problem</h2>
-      <p>Hospitals collect surveys and feedback from patients and staff, but much of it goes unanalysed: the numbers need a data analyst, and the free-text comments need someone to read them all. Our goal was a tool that a manager without data skills could use to see what the data says and what to do about it.</p>
-    </section>
+        <h2>2. Open-text comments (my part)</h2>
+        <p>Each comment is read once by the model, which labels the sentiment towards each of the hospital’s three departments. A comment that does not mention a department is neutral for it.</p>
+        <table class="res">
+          <thead><tr><th>Department</th><th>Positive</th><th>Negative</th><th>Neutral</th></tr></thead>
+          <tbody>
+            <tr><td>Doctors</td><td>praise</td><td>complaint</td><td>not mentioned or unclear</td></tr>
+            <tr><td>Nurses</td><td>praise</td><td>complaint</td><td>not mentioned or unclear</td></tr>
+            <tr><td>Service and infrastructure</td><td>praise</td><td>complaint</td><td>not mentioned or unclear</td></tr>
+          </tbody>
+        </table>
+        <p>The model must answer in a fixed format, one line per department, so the output can be parsed and stored against the respondent:</p>
+        <div class="eq"><code>doctor_department: positive<br>nurse_department: neutral<br>service_and_infrastructure_department: negative</code></div>
+        <p>The stored labels are then summarised per department into what patients praise and what they complain about. A reasoning step explains the likely causes, and a final step turns them into suggested actions for managers. Comments are processed in batches, so a whole survey runs in one pass.</p>
 
-    <section>
-      <h2>How it works</h2>
-      <p>After a dataset is uploaded, two pipelines run side by side, and their results appear as connected cards on a canvas:</p>
-      <ul>
-        <li><strong>Structured data.</strong> The system brainstorms questions worth asking about the data, writes and runs analysis code in a sandbox for each one, draws a chart, and reasons about what the chart shows.</li>
-        <li><strong>Open-text feedback.</strong> Comments go through sentiment analysis and summarisation, and the system suggests actions based on the main themes.</li>
-      </ul>
-      <p>Staff can then ask follow-up questions in the chat panel, for example "draw a bar chart that shows the distribution of age", and get a chart and an answer.</p>
+        <h2>3. Structured answers</h2>
+        <p>The system does not wait to be asked. From the survey’s column descriptions it writes <b>ten analysis questions</b> (my step) about relationships between columns, trends and anomalies. Each question then runs through the same chain, in parallel:</p>
+        <ol>
+          <li>Decide which chart answers the question.</li>
+          <li>Write Python code and run it in an <b>E2B sandbox</b> against the session’s data.</li>
+          <li>A vision-capable model reads the resulting chart.</li>
+          <li>Reason about what it shows and suggest an action.</li>
+        </ol>
+        <figure class="fig wide"><img src="../resources/img/projects/nrc-1.jpg" alt="Analysis canvas with sentiment, summary, reasoning and action cards, rows of charts, and a chat panel" width="1600" height="797" loading="lazy"><figcaption><b>Figure 2.</b> The canvas for one uploaded survey (30 records): the open-text pipeline on the top row, question-and-chart chains below, chat on the right.</figcaption></figure>
 
-      <figure class="shot">
-        <a href="../resources/img/projects/nrc-1.jpg"><img src="../resources/img/projects/nrc-1.jpg" alt="Analysis canvas with cards for sentiment analysis, summary, reasoning and suggested actions, and rows of brainstormed questions with charts, next to a chat panel" width="1600" height="797" loading="lazy"></a>
-        <figcaption>The analysis canvas for an uploaded survey (30 records): the open-text pipeline on the top row, brainstormed questions with charts below, and the chat on the right.</figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <h2>What I built</h2>
-      <ul>
-        <li>The open-text pipeline: sentiment analysis, summarisation and suggested actions, linked to each respondent, with batch processing.</li>
-        <li>The question-generation step that proposes what to analyse in the structured data.</li>
-        <li>Wiring both pipelines into the API, so that they run as background tasks for each user session.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Limitations</h2>
-      <p>A hackathon prototype tested on small sample datasets. Generated analysis code runs in a sandbox, but its answers were not checked against a human analyst's, and patient data would need strict access control before real use.</p>
-    </section>
-
-    <p class="more"><a href="./">← All projects</a></p>
+        <h2>4. Limitations</h2>
+        <ul>
+          <li>Tested on small sample surveys; the model’s labels were not checked against human annotators.</li>
+          <li>Generated analysis code runs in a sandbox, but its answers still need review before decisions.</li>
+          <li>Patient data would need strict access control and anonymisation before real use.</li>
+        </ul>
+      </article>
+    </div>
   </main>
   <footer>
-    <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
-    <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
-    <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
-    <span style="margin-left:auto">Updated December 2026</span>
+    <div class="wrap">
+      <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+      <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+      <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+      <span>Updated December 2026</span>
+    </div>
   </footer>
 </body>
 </html>

@@ -289,14 +289,14 @@ table.res.ex u { text-decoration-color: #B4232A; text-decoration-thickness: 2px;
 :root[data-theme="dark"] .legend i.team { background: transparent; border-color: var(--ink-2); }
 
 /* inline diagrams: redraw in the dark palette */
-:root[data-theme="dark"] svg rect[fill="#fff"] { fill: var(--surface); }
-:root[data-theme="dark"] svg rect[fill="#F2F3F5"] { fill: #1D242E; }
-:root[data-theme="dark"] svg rect[fill="#1C3D6E"] { fill: #2B5291; }
-:root[data-theme="dark"] svg rect[fill="#B9BEC6"], :root[data-theme="dark"] svg rect[fill="#DDE1E6"] { fill: #4A5563; }
+:root[data-theme="dark"] svg :is(rect,path)[fill="#fff"] { fill: var(--surface); }
+:root[data-theme="dark"] svg :is(rect,path)[fill="#F2F3F5"] { fill: #1D242E; }
+:root[data-theme="dark"] svg :is(rect,path)[fill="#1C3D6E"] { fill: #2B5291; }
+:root[data-theme="dark"] svg :is(rect,path)[fill="#B9BEC6"], :root[data-theme="dark"] svg :is(rect,path)[fill="#DDE1E6"] { fill: #4A5563; }
 :root[data-theme="dark"] svg [stroke="#16191D"] { stroke: #7C8898; }
 :root[data-theme="dark"] svg [stroke="#1C3D6E"] { stroke: #3E6AB3; }
 :root[data-theme="dark"] svg [stroke="#D9DCE1"] { stroke: #2A313B; }
-:root[data-theme="dark"] svg path[fill="#16191D"] { fill: #7C8898; }
+:root[data-theme="dark"] svg marker path[fill="#16191D"] { fill: #7C8898; }
 :root[data-theme="dark"] svg text[fill="#16191D"] { fill: #E6EAF0; }
 :root[data-theme="dark"] svg text[fill="#5C636D"] { fill: #9BA6B4; }
 :root[data-theme="dark"] svg text[fill="#1C3D6E"] { fill: #8FB1E3; }
@@ -315,3 +315,16 @@ table.res.ex u { text-decoration-color: #B4232A; text-decoration-thickness: 2px;
 }
 :root[data-theme="dark"] .post-content code { background: #1D242E; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }
+
+/* hand-drawn diagrams */
+svg[data-sketched] text { font-family: Caveat, "Comic Neue", cursive; }
+figure.fig svg[data-sketched], .post-header svg[data-sketched], .site svg[data-sketched] {
+  background-color: #FBFAF6;
+  background-image: radial-gradient(#DCDAD2 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+svg[data-sketched] > rect[fill="#fff"]:not([x]) { fill: transparent; }
+:root[data-theme="dark"] figure.fig svg[data-sketched], :root[data-theme="dark"] .site svg[data-sketched] {
+  background-color: #141920;
+  background-image: radial-gradient(#26303C 1px, transparent 1.2px);
+}

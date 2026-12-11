@@ -328,3 +328,12 @@ svg[data-sketched] > rect[fill="#fff"]:not([x]) { fill: transparent; }
   background-color: #141920;
   background-image: radial-gradient(#26303C 1px, transparent 1.2px);
 }
+
+/* ---------- Blog fixes: series tabs below the title, readable active tab, tables scroll on phones ---------- */
+.site > .post-header { order: -1; }
+.site > .series-nav { margin: 24px 0 8px; }
+:root[data-theme="dark"] .series-step.active, :root[data-theme="dark"] .series-step.active * { color: #0F1318 !important; }
+@media (max-width: 999px) {
+  .site { display: flex; flex-direction: column; }
+  .post-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

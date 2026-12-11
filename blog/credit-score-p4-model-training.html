@@ -1,33 +1,34 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Training credit scoring models end-to-end: feature engineering, XGBoost vs logistic regression, handling class imbalance, cross-validation strategy, and experiment tracking." />
-  <meta name="author" content="Binh Thanh Le" />
-  <link rel="canonical" href="https://binhthanhlee.github.io/blog/credit-score-p4-model-training.html" />
-  <!-- Open Graph -->
-  <meta property="og:type"        content="article" />
-  <meta property="og:url"         content="https://binhthanhlee.github.io/blog/credit-score-p4-model-training.html" />
-  <meta property="og:site_name"   content="Binh Thanh Le" />
-  <meta property="og:title"       content="Part 4: Model Training   <meta name="viewport" content="width=device-width, initial-scale=1.0" /> Experimentation — Credit Score Model" />
-  <meta property="og:description" content="Training credit scoring models end-to-end: feature engineering, XGBoost vs logistic regression, handling class imbalance, cross-validation strategy, and experiment tracking." />
-  <meta property="article:author"        content="Binh Thanh Le" />
-  <meta property="article:published_time" content="2026-02-15" />
-  <meta property="article:tag"           content="Model Training, Credit Scoring, XGBoost, MLOps" />
-  <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary" />
-  <meta name="twitter:title"       content="Part 4: Model Training   <meta name="viewport" content="width=device-width, initial-scale=1.0" /> Experimentation — Credit Score Model" />
-  <meta name="twitter:description" content="Training credit scoring models end-to-end: feature engineering, XGBoost vs logistic regression, handling class imbalance, cross-validation strategy, and experiment tracking." />
-  <title>Part 4: Model Training & Experimentation — Credit Score Model — Binh Thanh Le</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Training credit scoring models end-to-end: feature engineering, XGBoost vs logistic regression, handling class imbalance, cross-validation strategy, and experiment tracking." name="description"/>
+<meta content="Binh Thanh Le" name="author"/>
+<link href="https://binhthanhlee.github.io/blog/credit-score-p4-model-training.html" rel="canonical"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="https://binhthanhlee.github.io/blog/credit-score-p4-model-training.html" property="og:url"/>
+<meta content="Binh Thanh Le" property="og:site_name"/>
+<meta content="width=device-width, initial-scale=1.0" property="og:title" viewport"=""/> Experimentation — Credit Score Model" /&gt;
+  <meta content="Training credit scoring models end-to-end: feature engineering, XGBoost vs logistic regression, handling class imbalance, cross-validation strategy, and experiment tracking." property="og:description"/>
+<meta content="Binh Thanh Le" property="article:author"/>
+<meta content="2026-02-15" property="article:published_time"/>
+<meta content="Model Training, Credit Scoring, XGBoost, MLOps" property="article:tag"/>
+<!-- Twitter Card -->
+<meta content="summary" name="twitter:card"/>
+<meta content="width=device-width, initial-scale=1.0" name="twitter:title" viewport"=""/> Experimentation — Credit Score Model" /&gt;
+  <meta content="Training credit scoring models end-to-end: feature engineering, XGBoost vs logistic regression, handling class imbalance, cross-validation strategy, and experiment tracking." name="twitter:description"/>
+<title>Part 4: Model Training &amp; Experimentation — Credit Score Model — Binh Thanh Le</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="../resources/css/site.css" rel="stylesheet"/><style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #fafaf8; --bg-secondary: #f1efea; --bg-card: #ffffff;
       --text-primary: #1a1a18; --text-secondary: #6b6b67;
       --border: rgba(0,0,0,0.1); --border-hover: rgba(0,0,0,0.2);
-      --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+      --green: #1C3D6E; --green-bg: #EEF2F8; --green-text: #1C3D6E;
       --amber: #D97706; --amber-bg: #FEF3C7; --amber-text: #92400E;
       --red: #EF4444; --red-bg: #FEE2E2; --red-text: #991B1B;
       --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px; --transition: 0.25s ease;
@@ -39,7 +40,7 @@
     }
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); transition: background var(--transition), color var(--transition); min-height: 100vh; }
     .site { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 5rem; }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .site nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
     .nav-left { display: flex; align-items: center; gap: 1rem; }
     .nav-logo { font-size: 15px; font-weight: 500; color: var(--text-primary); font-family: 'DM Mono', monospace; text-decoration: none; }
     .toggle-btn { font-size: 13px; font-family: 'DM Sans', sans-serif; padding: 5px 13px; border: 0.5px solid var(--border-hover); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background var(--transition), border-color var(--transition); }
@@ -71,8 +72,7 @@
     hr { border: none; border-top: 0.5px solid var(--border); margin: 2.5rem 0; }
     .post-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); gap: 1rem; }
     .post-nav a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); display: flex; align-items: center; gap: 0.4rem; }
-    .post-nav a:hover { color: var(--green); }
-    @media (max-width: 600px) { .post-title { font-size: 24px; } }
+    .post-nav a:hover { color: var(--green); } .post-title { font-size: 24px; }
 
     /* ── FIGURES ── */
     .figure {
@@ -93,8 +93,7 @@
     }
 
     /* ── MODEL COMPARISON GRID ── */
-    .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
-    @media (max-width: 520px) { .model-grid { grid-template-columns: 1fr; } }
+    .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; } .model-grid { grid-template-columns: 1fr; }
     .model-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
     .model-card-header { padding: 0.65rem 1rem; font-size: 13px; font-weight: 500; }
     .model-card-header.green { background: var(--green); color: #fff; }
@@ -116,8 +115,7 @@
     .exp-table td.highlight { color: var(--green-text); font-weight: 500; }
 
     /* ── AUDIT GRID ── */
-    .audit-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin: 1.25rem 0; }
-    @media (max-width: 520px) { .audit-grid-3 { grid-template-columns: 1fr 1fr; } }
+    .audit-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin: 1.25rem 0; } .audit-grid-3 { grid-template-columns: 1fr 1fr; }
     .audit-check { background: var(--bg-card); border: 0.5px solid var(--green); border-radius: var(--radius-md); padding: 0.85rem 1rem; }
     .audit-check-icon { font-size: 16px; margin-bottom: 0.35rem; }
     .audit-check-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.25rem; }
@@ -132,477 +130,486 @@
     .output-text strong { color: var(--text-primary); }
 
     /* ── PSI INTERPRETATION GUIDE ── */
-    .psi-guide { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
-    @media (max-width: 520px) { .psi-guide { grid-template-columns: 1fr; } }
+    .psi-guide { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin: 1rem 0; } .psi-guide { grid-template-columns: 1fr; }
     .psi-card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 0.9rem; }
     .psi-range { font-size: 12px; font-weight: 500; font-family: 'DM Mono', monospace; color: var(--text-primary); margin-bottom: 0.3rem; }
     .psi-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
-  </style>
+  </style><style id="swiss-v1">
+/* swiss-v1: site design layer over the original post styles */
+body, body.dark {
+  --bg:#fff; --bg-secondary:#F2F3F5; --bg-card:#fff; --text-primary:#16191D; --text-secondary:#5C636D;
+  --border:#D9DCE1; --border-hover:#8D939B;
+  --green:#1C3D6E; --green-bg:#EEF2F8; --green-text:#1C3D6E;
+  --blue:#1C3D6E; --blue-bg:#EEF2F8; --blue-text:#1C3D6E;
+  --purple:#1C3D6E; --purple-bg:#EEF2F8; --purple-text:#1C3D6E;
+  --amber-bg:#FBF3E4; --red-bg:#FBEAEA;
+  --radius-sm:0; --radius-md:0; --radius-lg:0; --shadow-sm:none; --shadow-md:none;
+  font-family:var(--sans); background:#fff; color:var(--ink); transition:none;
+}
+.site { max-width:var(--max); margin:0 auto; padding:0 var(--gut) 72px; }
+.site > nav:first-of-type { display:none; }
+.post-header { padding:56px 0 30px; margin:0 0 8px; border-bottom:1px solid var(--ink); }
+.post-tag, .series-label { display:inline-block; background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important;
+  font-family:var(--sans) !important; font-size:14px !important; font-weight:500; color:var(--ink-2) !important; text-transform:none !important; letter-spacing:0 !important; }
+.series-nav-label { font-family:var(--sans); font-size:14px; color:var(--ink-2); text-transform:none; letter-spacing:0; margin-top:4px; }
+.post-title { font-family:var(--sans); font-size:clamp(32px, 4.4vw, 50px); font-weight:600; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); margin:12px 0 14px; max-width:20em; }
+.post-meta { font-family:var(--sans); font-size:14px; color:var(--ink-2); }
+.post-content { line-height:1.65; }
+.post-content > p, .post-content > ul > li, .post-content > ol > li { font-family:var(--serif); font-size:18px; line-height:1.65; color:var(--ink); }
+.post-content > p { margin:0 0 1em; }
+.post-content > ul, .post-content > ol { padding-left:22px; margin:0 0 1em; }
+.post-content > ul > li, .post-content > ol > li { margin:0 0 6px; }
+.post-content strong { color:var(--ink); font-weight:600; }
+.post-content a { color:var(--navy); text-decoration-color:var(--navy); }
+.post-content > h2 { font-family:var(--sans); font-size:26px; font-weight:600; letter-spacing:-0.02em; line-height:1.2; color:var(--ink);
+  margin:48px 0 14px; padding-top:18px; border-top:1px solid var(--ink); }
+.post-content > h3 { font-family:var(--sans); font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); margin:28px 0 8px; }
+.post-content > hr { display:none; }
+.post-content h2 .num { color:var(--ink-2); font-family:var(--sans); text-transform:none; letter-spacing:0; font-size:14px; }
+.step-label { font-family:var(--sans) !important; font-size:14px !important; font-weight:600; color:var(--ink) !important; text-transform:none !important; letter-spacing:0 !important; background:none !important; }
+.callout { border-radius:0 !important; }
+.post-nav { border-top:1px solid var(--ink) !important; font-family:var(--sans); }
+.post-nav a { color:var(--ink) !important; font-size:15px !important; }
+.post-nav a:hover { color:var(--navy) !important; }
+.site > div:not([class]) svg { max-width:100%; height:auto; }
+@media (min-width: 1000px) {
+  .site { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gut); align-content:start; }
+  .site > * { grid-column:4 / span 7; min-width:0; }
+  .site > .post-header { grid-column:1 / span 12; display:block; }
+  .site > .post-header > * { max-width:calc((100% - 11 * var(--gut)) / 12 * 9 + 8 * var(--gut)); }
+  .site > .post-content { grid-column:1 / span 10; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); column-gap:var(--gut); }
+  .post-content > * { grid-column:4 / span 7; min-width:0; }
+  .post-content > .step-label { grid-column:1 / span 3; margin:48px 0 0 !important; padding:18px 0 0 !important; border-top:1px solid var(--ink); align-self:start; }
+  .post-content > .step-label + h2 { margin-top:48px; }
+}
+@media (max-width: 999px) {
+  .site { padding:0 20px 56px; }
+  .post-content > .step-label { margin:44px 0 0 !important; padding:14px 0 0 !important; border-top:1px solid var(--ink); color:var(--ink-2) !important; font-weight:500; }
+  .post-content > .step-label + h2 { margin-top:6px; padding-top:0; border-top:0; }
+  .post-content > p, .post-content > ul > li, .post-content > ol > li { font-size:17px; }
+}
+</style>
 </head>
-<body>
-  <div class="site">
-    <nav>
-      <div class="nav-left">
-        <a class="nav-logo" href="../index.html">binhthanhlee.github.io</a>
-        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
-          <span id="toggleIcon">🌙</span>
-          <span id="toggleLabel">Dark</span>
-        </button>
-      </div>
-      <a class="back-link" href="building-credit-score-models-in-digital-bank.html">← Series overview</a>
-    </nav>
-
-    <div class="post-header">
-      <span class="post-tag">MLOps · Part 4 of 7</span>
-      <div class="series-nav-label">Building and Monitoring a Credit Score Model</div>
-      <h1 class="post-title">Model Training &amp; Experimentation</h1>
-      <div class="post-meta">Binh Thanh Le &nbsp;·&nbsp; 2026</div>
-    </div>
-
-    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
-      <svg width="100%" viewBox="0 0 700 118" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
-        <!-- Chart bounds: x=70–640, y=12–100 -->
-        <line x1="70" y1="100" x2="640" y2="100" stroke="var(--border)" stroke-width="0.8"/>
-        <line x1="70" y1="12" x2="70" y2="100" stroke="var(--border)" stroke-width="0.8"/>
-        <!-- Horizontal grid lines -->
-        <line x1="70" y1="56" x2="640" y2="56" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
-        <!-- Y-axis labels -->
-        <text x="62" y="103" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="var(--text-secondary)">0%</text>
-        <text x="62" y="59" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="var(--text-secondary)">50%</text>
-        <text x="62" y="15" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="var(--text-secondary)">100%</text>
-        <!-- X-axis label -->
-        <text x="355" y="115" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--text-secondary)">% Population (by score decile)</text>
-        <!-- Random baseline (dashed) -->
-        <line x1="70" y1="100" x2="640" y2="12" stroke="var(--border-hover)" stroke-width="1" stroke-dasharray="4,3"/>
-        <!-- LR curve (green) -->
-        <path d="M 70,100 C 150,72 210,52 300,40 C 400,29 510,16 640,12" stroke="var(--green)" stroke-width="2" fill="none"/>
-        <!-- LightGBM curve (amber, steeper) -->
-        <path d="M 70,100 C 155,62 220,40 300,28 C 400,18 510,14 640,12" stroke="var(--amber)" stroke-width="2" fill="none"/>
-        <!-- Legend -->
-        <line x1="452" y1="72" x2="472" y2="72" stroke="var(--border-hover)" stroke-width="1" stroke-dasharray="4,3"/>
-        <text x="478" y="76" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">Random</text>
-        <line x1="452" y1="86" x2="472" y2="86" stroke="var(--green)" stroke-width="2"/>
-        <text x="478" y="90" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">Logistic Reg.</text>
-        <line x1="452" y1="100" x2="472" y2="100" stroke="var(--amber)" stroke-width="2"/>
-        <text x="478" y="104" font-family="DM Sans,sans-serif" font-size="11" fill="var(--text-secondary)">LightGBM</text>
-        <!-- Title -->
-        <text x="78" y="26" font-family="DM Mono,monospace" font-size="9" fill="var(--text-secondary)" letter-spacing="0.06em">CUMULATIVE LIFT CURVE</text>
-      </svg>
-    </div>
-
-    <div class="post-content">
-
-      <p>With a clean feature shortlist from EDA and a well-defined target, training begins. This part covers three connected activities: building and iterating on the model (4.1), tracking experiments systematically so results are reproducible and comparable (4.2), and auditing the model rigorously before it is declared production-ready (4.3). In a regulated industry like banking, the audit step is not optional — it is the basis on which model governance will approve or reject deployment.</p>
-
-      <hr>
-
-      <div class="step-label">4.1</div>
-      <h2>Training</h2>
-
-      <h3>Start with a logistic regression scorecard</h3>
-      <p>The traditional credit scorecard is a logistic regression model applied to WOE-transformed features. Despite being decades old, it remains the standard in many banks — not because it is the most accurate, but because it is interpretable, auditable, and accepted by regulators. Each feature's contribution to the final score is a simple additive points system: a borrower with a monthly income between 10M–20M VND gets +25 points; a bureau score below 500 gets −40 points. The total score maps directly to an approval band.</p>
-      <p>Start here, even if the eventual model will be a gradient-boosted tree. The logistic regression gives you a meaningful baseline, validates that the WOE-transformed features carry real signal, and produces a model that the risk team can reason about without a black-box explanation tool.</p>
-
-      <h3>Time-based train/validation/test split</h3>
-      <ul>
-        <li>Dataset is split strictly by origination date, not randomly — ensures forward-time generalization</li>
-        <li>Typical structure for 3-year dataset: months 1–24 (train), months 25–30 (validation), months 31–36 (test)</li>
-        <li>Test set is held out and touched only once, at final evaluation — prevents information leakage</li>
-        <li>Time-based structure reflects production reality: model scores applications submitted today based on patterns in the past</li>
-      </ul>
-
-      <div class="figure">
-        <svg width="100%" viewBox="0 0 560 148" xmlns="http://www.w3.org/2000/svg" style="max-width:560px; display:block; margin:0 auto;">
-          <!-- Title -->
-          <text x="10" y="14" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">TIME-BASED SPLIT — 36-MONTH ORIGINATION DATASET</text>
-
-          <!-- Purpose labels above each block -->
-          <text x="203" y="30" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">learn patterns</text>
-          <text x="408" y="30" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--amber-text)">select model</text>
-          <text x="490" y="30" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--red-text)">final eval only 🔒</text>
-
-          <!-- Divider lines at split points (drawn first so bars render on top) -->
-          <line x1="368" y1="24" x2="368" y2="92" stroke="var(--border-hover)" stroke-width="0.8" stroke-dasharray="3,3"/>
-          <line x1="449" y1="24" x2="449" y2="92" stroke="var(--border-hover)" stroke-width="0.8" stroke-dasharray="3,3"/>
-
-          <!-- TRAIN block (months 1–24, 67%) -->
-          <rect x="40" y="35" width="327" height="50" rx="5" fill="var(--green)" fill-opacity="0.13" stroke="var(--green)" stroke-width="1"/>
-          <text x="203" y="57" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="500" fill="var(--green-text)">TRAIN</text>
-          <text x="203" y="74" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--green-text)" opacity="0.8">Months 1 – 24  ·  67%</text>
-
-          <!-- VAL block (months 25–30, 17%) -->
-          <rect x="368" y="35" width="80" height="50" rx="5" fill="var(--amber)" fill-opacity="0.13" stroke="var(--amber)" stroke-width="1"/>
-          <text x="408" y="57" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="var(--amber-text)">VAL</text>
-          <text x="408" y="74" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--amber-text)" opacity="0.8">25 – 30</text>
-
-          <!-- TEST block (months 31–36, 16%) — dashed border = held-out -->
-          <rect x="449" y="35" width="81" height="50" rx="5" fill="var(--red)" fill-opacity="0.08" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="5,3"/>
-          <text x="490" y="57" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="var(--red-text)">TEST</text>
-          <text x="490" y="74" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--red-text)" opacity="0.8">31 – 36</text>
-
-          <!-- Time axis with arrow -->
-          <line x1="40" y1="92" x2="533" y2="92" stroke="var(--border-hover)" stroke-width="1"/>
-          <polygon points="529,89 537,92 529,95" fill="var(--text-secondary)" opacity="0.4"/>
-          <text x="540" y="96" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)" opacity="0.5">prod</text>
-
-          <!-- Month ticks -->
-          <line x1="40"  y1="90" x2="40"  y2="97" stroke="var(--text-secondary)" stroke-width="1" opacity="0.5"/>
-          <line x1="203" y1="90" x2="203" y2="97" stroke="var(--text-secondary)" stroke-width="1" opacity="0.4"/>
-          <line x1="368" y1="90" x2="368" y2="97" stroke="var(--text-secondary)" stroke-width="1" opacity="0.5"/>
-          <line x1="449" y1="90" x2="449" y2="97" stroke="var(--text-secondary)" stroke-width="1" opacity="0.5"/>
-          <line x1="530" y1="90" x2="530" y2="97" stroke="var(--text-secondary)" stroke-width="1" opacity="0.5"/>
-
-          <!-- Month labels -->
-          <text x="40"  y="109" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">M1</text>
-          <text x="203" y="109" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">M12</text>
-          <text x="368" y="109" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">M24</text>
-          <text x="449" y="109" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">M30</text>
-          <text x="530" y="109" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">M36</text>
-
-          <!-- Rule note -->
-          <text x="10" y="133" font-family="DM Mono, monospace" font-size="9" fill="var(--red-text)" opacity="0.8">✗ wrong:</text>
-          <text x="52" y="133" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)" opacity="0.7">random shuffle leaks future loans into training — validation metrics become optimistically biased</text>
-        </svg>
-        <div class="figure-caption">Fig — Time-based split. TRAIN learns, VAL selects the model, TEST is touched exactly once. Dashed border = held-out. No random shuffle permitted.</div>
-      </div>
-
-      <h3>Feature pipeline inside a transformer</h3>
-      <ul>
-        <li>All preprocessing — WOE encoding, missing value imputation, outlier clipping, scaling — implemented in scikit-learn <code>Pipeline</code></li>
-        <li>Pipeline is the serialized artifact deployed to production, not just model weights — ensures identical train/serve transformations</li>
-        <li>Any transformation outside the pipeline becomes a potential source of training-serving skew</li>
-        <li>Validates that the feature definitions are identical between development and production environments</li>
-      </ul>
-
-      <h3>Logistic Regression vs. Gradient Boosting</h3>
-      <div class="model-grid">
-        <div class="model-card">
-          <div class="model-card-header green">Logistic Regression</div>
-          <div class="model-card-body">
-            <ul>
-              <li>Interpretable: each feature's WOE-based points are additive</li>
-              <li>Auditable: regulators accept the methodology and output</li>
-              <li>Baselined: 5–10 Gini points lower than GBDT, but predictable</li>
-              <li>Low governance cost: minimal explanation documentation required</li>
-            </ul>
-          </div>
-        </div>
-        <div class="model-card">
-          <div class="model-card-header amber">LightGBM / XGBoost</div>
-          <div class="model-card-body">
-            <ul>
-              <li>Non-linear: captures feature interactions automatically</li>
-              <li>Higher accuracy: typically 5–10 Gini points above logistic regression</li>
-              <li>Requires SHAP: explanation tools needed for governance review</li>
-              <li>Governance cost: additional audit burden, documentation complexity</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="callout">
-        <p>In banking, model complexity is a governance cost, not just a technical one. A gradient boosting model that improves Gini by 3 points over a logistic regression may not be worth the additional audit burden if the bank's risk committee requires manual review of the explanation method. Calibrate complexity to the institutional context.</p>
-      </div>
-
-      <hr>
-
-      <div class="step-label">4.2</div>
-      <h2>Experiment Tracking</h2>
-
-      <p>Credit scoring projects often run for months, with multiple data scientists running parallel experiments on different feature sets, model families, and hyperparameter configurations. Without systematic experiment tracking, the team quickly loses the ability to reproduce results or understand why a particular model version performed better than another.</p>
-
-      <h3>Interactive experiment runs</h3>
-      <p>Below are three representative training runs: a logistic regression baseline, and two iterations of LightGBM with different feature sets and regularization. Click a tab to compare their metrics.</p>
-
-      <div class="exp-tab-row">
-        <button class="exp-tab-btn active" onclick="switchExp('exp-lr')">Logistic Regression</button>
-        <button class="exp-tab-btn" onclick="switchExp('exp-lgb1')">LightGBM v1</button>
-        <button class="exp-tab-btn" onclick="switchExp('exp-lgb2')">LightGBM v2</button>
-      </div>
-
-      <div id="exp-lr" class="exp-panel active">
-        <table class="exp-table">
-          <thead>
-            <tr>
-              <th>Feature Set</th>
-              <th>Train Gini</th>
-              <th>Val Gini</th>
-              <th>Test Gini</th>
-              <th>KS</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>WOE-encoded, 18 features</td>
-              <td>0.58</td>
-              <td>0.55</td>
-              <td class="highlight">0.54</td>
-              <td>38%</td>
-              <td>Baseline — auditable, interpretable</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div id="exp-lgb1" class="exp-panel">
-        <table class="exp-table">
-          <thead>
-            <tr>
-              <th>Feature Set</th>
-              <th>Train Gini</th>
-              <th>Val Gini</th>
-              <th>Test Gini</th>
-              <th>KS</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Raw + WOE, 32 features</td>
-              <td>0.71</td>
-              <td>0.61</td>
-              <td>0.60</td>
-              <td>46%</td>
-              <td>Overfit — train/val gap too large</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div id="exp-lgb2" class="exp-panel">
-        <table class="exp-table">
-          <thead>
-            <tr>
-              <th>Feature Set</th>
-              <th>Train Gini</th>
-              <th>Val Gini</th>
-              <th>Test Gini</th>
-              <th>KS</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>WOE-encoded, 24 features, L1 reg</td>
-              <td>0.65</td>
-              <td>0.63</td>
-              <td class="highlight">0.62</td>
-              <td>48%</td>
-              <td>Selected — stable, governance approved</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>What to log for every experiment</h3>
-      <ul>
-        <li><strong>Dataset version:</strong> date range, row count, and target distribution used for training</li>
-        <li><strong>Features:</strong> complete feature list and preprocessing configuration (WOE bins, imputation strategy)</li>
-        <li><strong>Hyperparameters:</strong> all tuning parameters (learning rate, tree depth, regularization coefficients)</li>
-        <li><strong>Metrics:</strong> AUC, Gini, KS, and log loss on train / validation / test sets</li>
-        <li><strong>Model artifact:</strong> serialized model path and framework version (scikit-learn, LightGBM)</li>
-        <li><strong>Metadata:</strong> training timestamp, environment variables, and experimenter name — enables reproduction</li>
-      </ul>
-
-      <h3>Model versioning</h3>
-      <ul>
-        <li>Register each candidate model in a model registry with semantic versioning: v1.0, v2.0, v2.1</li>
-        <li>Tag models by status: <code>development</code>, <code>staging</code>, <code>production</code>, <code>retired</code></li>
-        <li>When a new version is promoted to staging, the previous staging version is automatically demoted</li>
-        <li>Prevents ambiguity: the model registry is the single source of truth for which version is active</li>
-      </ul>
-
-      <hr>
-
-      <div class="step-label">4.3</div>
-      <h2>Model Audit</h2>
-
-      <p>Standard validation metrics (AUC, Gini, KS on the test set) are necessary but not sufficient before deploying a credit model. A structured audit covers three additional dimensions: adversarial robustness, stability analysis, and subgroup performance.</p>
-
-      <div class="audit-grid-3">
-        <div class="audit-check">
-          <div class="audit-check-icon">✓</div>
-          <div class="audit-check-title">Adversarial Testing</div>
-          <div class="audit-check-desc">Edge cases: missing bureau data, zero income, extreme outliers. Define expected behavior before production.</div>
-        </div>
-        <div class="audit-check">
-          <div class="audit-check-icon">✓</div>
-          <div class="audit-check-title">PSI Analysis</div>
-          <div class="audit-check-desc">Population Stability Index measures score distribution shift. Flag if PSI &gt; 0.1 or &gt; 0.2 pre-deployment.</div>
-        </div>
-        <div class="audit-check">
-          <div class="audit-check-icon">✓</div>
-          <div class="audit-check-title">KS / Gini</div>
-          <div class="audit-check-desc">Ensures discrimination power. Target: KS &gt; 30%, Gini &gt; 0.40 across all segments.</div>
-        </div>
-        <div class="audit-check">
-          <div class="audit-check-icon">✓</div>
-          <div class="audit-check-title">Subgroup Performance</div>
-          <div class="audit-check-desc">Evaluate metrics by product, customer segment, geography. Flag segments below threshold.</div>
-        </div>
-        <div class="audit-check">
-          <div class="audit-check-icon">✓</div>
-          <div class="audit-check-title">Leakage Re-check</div>
-          <div class="audit-check-desc">Verify no future information in features. Re-audit feature definitions and temporal boundaries.</div>
-        </div>
-        <div class="audit-check">
-          <div class="audit-check-icon">✓</div>
-          <div class="audit-check-title">Governance Report</div>
-          <div class="audit-check-desc">Document all findings — favorable and unfavorable — with remediation actions or accepted risk.</div>
-        </div>
-      </div>
-
-      <h3>Adversarial testing</h3>
-      <p>Construct synthetic applicant profiles that test the model at its edges. Example test cases:</p>
-      <ul>
-        <li><strong>Missing bureau data:</strong> What score does the model assign when bureau features are completely null? Does it degrade gracefully or produce extreme predictions?</li>
-        <li><strong>Zero income:</strong> Input error scenario. Verify the model assigns a conservative score or explicitly rejects the application</li>
-        <li><strong>Extreme income:</strong> Applicants with declared income 10x the training maximum. Ensure prediction is reasonable, not extrapolated</li>
-        <li><strong>Age outliers:</strong> Applicants below 18 or above 100 years. Model should handle boundary cases without errors</li>
-        <li><strong>Zero credit age:</strong> Brand new applicants with no credit history. Verify fallback logic (default conservative score, manual review flag)</li>
-      </ul>
-
-      <div class="callout">
-        <p>Edge cases are not hypothetical — they will appear in production, and the model's behavior in these cases should be defined and tested before deployment, not discovered by a loan officer at 10 PM on a Friday.</p>
-      </div>
-
-      <h3>PSI — Population Stability Index</h3>
-      <p>PSI measures how much the distribution of a variable has shifted between two populations. In model audit, it compares the score distribution in the training set against a recent out-of-time validation window:</p>
-      <p><code>PSI = Σ (Actual% − Expected%) × ln(Actual% / Expected%)</code></p>
-
-      <div class="psi-guide">
-        <div class="psi-card">
-          <div class="psi-range">PSI &lt; 0.1</div>
-          <div class="psi-desc">No meaningful shift. Training distribution still represents current population. Model remains valid.</div>
-        </div>
-        <div class="psi-card">
-          <div class="psi-range">0.1 ≤ PSI ≤ 0.2</div>
-          <div class="psi-desc">Moderate shift. Investigate cause. May be temporary market conditions or early warning of model drift.</div>
-        </div>
-        <div class="psi-card">
-          <div class="psi-range">PSI &gt; 0.2</div>
-          <div class="psi-desc">Significant shift. Training data no longer representative. Refresh dataset and retrain before deployment.</div>
-        </div>
-      </div>
-
-      <h3>KS Statistic</h3>
-      <p>The KS statistic is the maximum difference between the cumulative distribution functions of good and bad borrowers across the score range. It measures the model's ability to separate the two classes at its most discriminating point. For retail credit scorecards, a KS above 30% is generally considered acceptable. The KS chart also reveals where in the score range the model discriminates best — which informs where to set the approval cutoff for maximum effectiveness.</p>
-
-      <div class="figure">
-        <svg width="100%" viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" style="max-width:520px; display:block; margin:0 auto;">
-          <!-- Title -->
-          <text x="10" y="14" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">KS CHART — SCORE SEPARATION BETWEEN GOOD AND BAD BORROWERS</text>
-          <!-- Axes -->
-          <line x1="40" y1="20" x2="40" y2="155" stroke="var(--border-hover)" stroke-width="1"/>
-          <line x1="40" y1="155" x2="500" y2="155" stroke="var(--border-hover)" stroke-width="1"/>
-          <!-- Y labels -->
-          <text x="35" y="24" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">100%</text>
-          <text x="35" y="88" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">50%</text>
-          <text x="35" y="155" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">0%</text>
-          <!-- X labels -->
-          <text x="40" y="168" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">Low risk</text>
-          <text x="430" y="168" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">High risk</text>
-          <!-- Good CDF curve (rises slowly) -->
-          <path d="M40,155 C120,148 200,130 280,100 C360,70 420,40 500,20" stroke="var(--green)" stroke-width="2" fill="none"/>
-          <!-- Bad CDF curve (rises steeply) -->
-          <path d="M40,155 C80,120 140,70 200,38 C260,18 340,18 500,16" stroke="#EF4444" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
-          <!-- KS annotation -->
-          <line x1="190" y1="42" x2="190" y2="108" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <text x="196" y="78" font-family="DM Mono, monospace" font-size="10" fill="#F59E0B">KS = 66%</text>
-          <!-- Legend -->
-          <line x1="300" y1="30" x2="325" y2="30" stroke="var(--green)" stroke-width="2"/>
-          <text x="330" y="34" font-family="DM Sans, sans-serif" font-size="11" fill="var(--text-secondary)">Good CDF</text>
-          <line x1="300" y1="48" x2="325" y2="48" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,2"/>
-          <text x="330" y="52" font-family="DM Sans, sans-serif" font-size="11" fill="var(--text-secondary)">Bad CDF</text>
-        </svg>
-        <div class="figure-caption">Fig 1 — KS chart showing cumulative score distributions of good vs. bad borrowers. KS = max vertical separation. Target: KS &gt; 30%.</div>
-      </div>
-
-      <h3>Subgroup performance</h3>
-      <ul>
-        <li>Evaluate model metrics across key segments: loan products (personal loan, credit card, cash advance)</li>
-        <li>Customer segments: new-to-bank vs. existing, salaried vs. self-employed</li>
-        <li>Geographic regions if applicable — some models show regional bias</li>
-        <li>A portfolio Gini of 0.50 may mask a Gini of 0.30 on self-employed segment, below acceptable threshold — resolve before deployment</li>
-      </ul>
-
-      <div class="figure">
-        <svg width="100%" viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" style="max-width:520px; display:block; margin:0 auto;">
-          <!-- Title -->
-          <text x="10" y="14" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">SUBGROUP GINI PERFORMANCE</text>
-
-          <!-- Threshold line at x=180 (0.45 Gini) -->
-          <line x1="180" y1="35" x2="180" y2="195" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,2"/>
-          <text x="185" y="30" font-family="DM Mono, monospace" font-size="9" fill="#EF4444">Min threshold = 0.45</text>
-
-          <!-- Overall: 0.62 → 248px -->
-          <text x="125" y="55" font-family="DM Mono, monospace" font-size="11" fill="var(--text-secondary)" text-anchor="end">Overall</text>
-          <rect x="135" y="48" width="248" height="14" fill="var(--green)" rx="2"/>
-          <text x="390" y="56" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">0.62</text>
-
-          <!-- Personal Loan: 0.65 → 260px -->
-          <text x="125" y="85" font-family="DM Mono, monospace" font-size="11" fill="var(--text-secondary)" text-anchor="end">Personal Loan</text>
-          <rect x="135" y="78" width="260" height="14" fill="var(--green)" rx="2"/>
-          <text x="402" y="86" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">0.65</text>
-
-          <!-- Credit Card: 0.58 → 232px -->
-          <text x="125" y="115" font-family="DM Mono, monospace" font-size="11" fill="var(--text-secondary)" text-anchor="end">Credit Card</text>
-          <rect x="135" y="108" width="232" height="14" fill="var(--green)" rx="2"/>
-          <text x="374" y="116" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">0.58</text>
-
-          <!-- Cash Advance: 0.60 → 240px -->
-          <text x="125" y="145" font-family="DM Mono, monospace" font-size="11" fill="var(--text-secondary)" text-anchor="end">Cash Advance</text>
-          <rect x="135" y="138" width="240" height="14" fill="var(--green)" rx="2"/>
-          <text x="382" y="146" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">0.60</text>
-
-          <!-- Salaried: 0.68 → 272px -->
-          <text x="125" y="175" font-family="DM Mono, monospace" font-size="11" fill="var(--text-secondary)" text-anchor="end">Salaried</text>
-          <rect x="135" y="168" width="272" height="14" fill="var(--green)" rx="2"/>
-          <text x="414" y="176" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">0.68</text>
-
-          <!-- Self-employed: 0.42 → 168px (RED - below threshold) -->
-          <text x="125" y="205" font-family="DM Mono, monospace" font-size="11" fill="var(--red-text)" text-anchor="end">Self-employed</text>
-          <rect x="135" y="198" width="168" height="14" fill="#EF4444" rx="2"/>
-          <text x="310" y="206" font-family="DM Mono, monospace" font-size="10" fill="var(--red-text)" font-weight="500">0.42</text>
-        </svg>
-        <div class="figure-caption">Fig 2 — Subgroup Gini across customer segments. Self-employed segment (red) falls below minimum threshold of 0.45 — requires remediation before deployment.</div>
-      </div>
-
-      <div class="callout">
-        <p>The model audit report is the primary deliverable for model governance review. It should document all findings — including unfavorable ones — with the remediation actions taken or the rationale for accepting the finding as a residual risk. Governance committees review the integrity of the process, not just the headline metrics.</p>
-      </div>
-
-      <h3>Outputs of 4.3</h3>
-      <ul class="output-list">
-        <li class="output-item">
-          <div class="output-num">1</div>
-          <div class="output-text"><strong>Model audit report:</strong> documented findings across adversarial testing, PSI, KS/Gini, subgroup performance, and leakage checks</div>
-        </li>
-        <li class="output-item">
-          <div class="output-num">2</div>
-          <div class="output-text"><strong>Selected model version:</strong> promoted from development to staging in the model registry, with governance sign-off</div>
-        </li>
-        <li class="output-item">
-          <div class="output-num">3</div>
-          <div class="output-text"><strong>Governance decision record:</strong> risk committee review notes, approval conditions, and escalation flags if remediation is required</div>
-        </li>
-        <li class="output-item">
-          <div class="output-num">4</div>
-          <div class="output-text"><strong>Deployment checklist:</strong> pre-launch verification that the pipeline is serialized, feature definitions match training, and monitoring infrastructure is ready</div>
-        </li>
-      </ul>
-
-    </div>
-
-    <div class="post-nav">
-      <a href="credit-score-p3-eda.html">← Part 3: EDA</a>
-      <a href="credit-score-p5-business-impact.html">Part 5: Business Impact →</a>
-    </div>
-
-  </div>
-
-  <script>
+<body><header class="bar">
+<div class="wrap">
+<a class="brand" href="../">Binh Thanh Le</a>
+<nav aria-label="Main"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/">Projects</a><a aria-current="page" href="../writing/">Writing</a><a href="../cv/">CV</a></nav>
+</div>
+</header>
+<div class="site">
+<nav>
+<div class="nav-left">
+<a class="nav-logo" href="../index.html">binhthanhlee.github.io</a>
+<button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+<span id="toggleIcon">🌙</span>
+<span id="toggleLabel">Dark</span>
+</button>
+</div>
+<a class="back-link" href="building-credit-score-models-in-digital-bank.html">← Series overview</a>
+</nav>
+<div class="post-header">
+<span class="post-tag">MLOps · Part 4 of 7</span>
+<div class="series-nav-label">Building and Monitoring a Credit Score Model</div>
+<h1 class="post-title">Model Training &amp; Experimentation</h1>
+<div class="post-meta">Binh Thanh Le  ·  2026</div>
+</div>
+<div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+<svg fill="none" style="display:block;" viewbox="0 0 700 118" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Chart bounds: x=70–640, y=12–100 -->
+<line stroke="var(--border)" stroke-width="0.8" x1="70" x2="640" y1="100" y2="100"></line>
+<line stroke="var(--border)" stroke-width="0.8" x1="70" x2="70" y1="12" y2="100"></line>
+<!-- Horizontal grid lines -->
+<line stroke="var(--border)" stroke-dasharray="4,4" stroke-width="0.5" x1="70" x2="640" y1="56" y2="56"></line>
+<!-- Y-axis labels -->
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="9" text-anchor="end" x="62" y="103">0%</text>
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="9" text-anchor="end" x="62" y="59">50%</text>
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="9" text-anchor="end" x="62" y="15">100%</text>
+<!-- X-axis label -->
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="355" y="115">% Population (by score decile)</text>
+<!-- Random baseline (dashed) -->
+<line stroke="var(--border-hover)" stroke-dasharray="4,3" stroke-width="1" x1="70" x2="640" y1="100" y2="12"></line>
+<!-- LR curve (green) -->
+<path d="M 70,100 C 150,72 210,52 300,40 C 400,29 510,16 640,12" fill="none" stroke="var(--green)" stroke-width="2"></path>
+<!-- LightGBM curve (amber, steeper) -->
+<path d="M 70,100 C 155,62 220,40 300,28 C 400,18 510,14 640,12" fill="none" stroke="var(--amber)" stroke-width="2"></path>
+<!-- Legend -->
+<line stroke="var(--border-hover)" stroke-dasharray="4,3" stroke-width="1" x1="452" x2="472" y1="72" y2="72"></line>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="11" x="478" y="76">Random</text>
+<line stroke="var(--green)" stroke-width="2" x1="452" x2="472" y1="86" y2="86"></line>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="11" x="478" y="90">Logistic Reg.</text>
+<line stroke="var(--amber)" stroke-width="2" x1="452" x2="472" y1="100" y2="100"></line>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="11" x="478" y="104">LightGBM</text>
+<!-- Title -->
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" x="78" y="26">CUMULATIVE LIFT CURVE</text>
+</svg>
+</div>
+<div class="post-content">
+<p>With a clean feature shortlist from EDA and a well-defined target, training begins. This part covers three connected activities: building and iterating on the model (4.1), tracking experiments systematically so results are reproducible and comparable (4.2), and auditing the model rigorously before it is declared production-ready (4.3). In a regulated industry like banking, the audit step is not optional — it is the basis on which model governance will approve or reject deployment.</p>
+<hr/>
+<div class="step-label">4.1</div>
+<h2>Training</h2>
+<h3>Start with a logistic regression scorecard</h3>
+<p>The traditional credit scorecard is a logistic regression model applied to WOE-transformed features. Despite being decades old, it remains the standard in many banks — not because it is the most accurate, but because it is interpretable, auditable, and accepted by regulators. Each feature's contribution to the final score is a simple additive points system: a borrower with a monthly income between 10M–20M VND gets +25 points; a bureau score below 500 gets −40 points. The total score maps directly to an approval band.</p>
+<p>Start here, even if the eventual model will be a gradient-boosted tree. The logistic regression gives you a meaningful baseline, validates that the WOE-transformed features carry real signal, and produces a model that the risk team can reason about without a black-box explanation tool.</p>
+<h3>Time-based train/validation/test split</h3>
+<ul>
+<li>Dataset is split strictly by origination date, not randomly — ensures forward-time generalization</li>
+<li>Typical structure for 3-year dataset: months 1–24 (train), months 25–30 (validation), months 31–36 (test)</li>
+<li>Test set is held out and touched only once, at final evaluation — prevents information leakage</li>
+<li>Time-based structure reflects production reality: model scores applications submitted today based on patterns in the past</li>
+</ul>
+<div class="figure">
+<svg style="max-width:560px; display:block; margin:0 auto;" viewbox="0 0 560 148" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Title -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="10" y="14">TIME-BASED SPLIT — 36-MONTH ORIGINATION DATASET</text>
+<!-- Purpose labels above each block -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="203" y="30">learn patterns</text>
+<text fill="var(--amber-text)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="408" y="30">select model</text>
+<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="490" y="30">final eval only 🔒</text>
+<!-- Divider lines at split points (drawn first so bars render on top) -->
+<line stroke="var(--border-hover)" stroke-dasharray="3,3" stroke-width="0.8" x1="368" x2="368" y1="24" y2="92"></line>
+<line stroke="var(--border-hover)" stroke-dasharray="3,3" stroke-width="0.8" x1="449" x2="449" y1="24" y2="92"></line>
+<!-- TRAIN block (months 1–24, 67%) -->
+<rect fill="var(--green)" fill-opacity="0.13" height="50" rx="5" stroke="var(--green)" stroke-width="1" width="327" x="40" y="35"></rect>
+<text fill="var(--green-text)" font-family="DM Sans, sans-serif" font-size="13" font-weight="500" text-anchor="middle" x="203" y="57">TRAIN</text>
+<text fill="var(--green-text)" font-family="DM Mono, monospace" font-size="10" opacity="0.8" text-anchor="middle" x="203" y="74">Months 1 – 24  ·  67%</text>
+<!-- VAL block (months 25–30, 17%) -->
+<rect fill="var(--amber)" fill-opacity="0.13" height="50" rx="5" stroke="var(--amber)" stroke-width="1" width="80" x="368" y="35"></rect>
+<text fill="var(--amber-text)" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="408" y="57">VAL</text>
+<text fill="var(--amber-text)" font-family="DM Mono, monospace" font-size="10" opacity="0.8" text-anchor="middle" x="408" y="74">25 – 30</text>
+<!-- TEST block (months 31–36, 16%) — dashed border = held-out -->
+<rect fill="var(--red)" fill-opacity="0.08" height="50" rx="5" stroke="var(--red)" stroke-dasharray="5,3" stroke-width="1.2" width="81" x="449" y="35"></rect>
+<text fill="var(--red-text)" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="490" y="57">TEST</text>
+<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="10" opacity="0.8" text-anchor="middle" x="490" y="74">31 – 36</text>
+<!-- Time axis with arrow -->
+<line stroke="var(--border-hover)" stroke-width="1" x1="40" x2="533" y1="92" y2="92"></line>
+<polygon fill="var(--text-secondary)" opacity="0.4" points="529,89 537,92 529,95"></polygon>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" opacity="0.5" x="540" y="96">prod</text>
+<!-- Month ticks -->
+<line opacity="0.5" stroke="var(--text-secondary)" stroke-width="1" x1="40" x2="40" y1="90" y2="97"></line>
+<line opacity="0.4" stroke="var(--text-secondary)" stroke-width="1" x1="203" x2="203" y1="90" y2="97"></line>
+<line opacity="0.5" stroke="var(--text-secondary)" stroke-width="1" x1="368" x2="368" y1="90" y2="97"></line>
+<line opacity="0.5" stroke="var(--text-secondary)" stroke-width="1" x1="449" x2="449" y1="90" y2="97"></line>
+<line opacity="0.5" stroke="var(--text-secondary)" stroke-width="1" x1="530" x2="530" y1="90" y2="97"></line>
+<!-- Month labels -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="40" y="109">M1</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="203" y="109">M12</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="368" y="109">M24</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="449" y="109">M30</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="530" y="109">M36</text>
+<!-- Rule note -->
+<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="9" opacity="0.8" x="10" y="133">✗ wrong:</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" opacity="0.7" x="52" y="133">random shuffle leaks future loans into training — validation metrics become optimistically biased</text>
+</svg>
+<div class="figure-caption">Fig — Time-based split. TRAIN learns, VAL selects the model, TEST is touched exactly once. Dashed border = held-out. No random shuffle permitted.</div>
+</div>
+<h3>Feature pipeline inside a transformer</h3>
+<ul>
+<li>All preprocessing — WOE encoding, missing value imputation, outlier clipping, scaling — implemented in scikit-learn <code>Pipeline</code></li>
+<li>Pipeline is the serialized artifact deployed to production, not just model weights — ensures identical train/serve transformations</li>
+<li>Any transformation outside the pipeline becomes a potential source of training-serving skew</li>
+<li>Validates that the feature definitions are identical between development and production environments</li>
+</ul>
+<h3>Logistic Regression vs. Gradient Boosting</h3>
+<div class="model-grid">
+<div class="model-card">
+<div class="model-card-header green">Logistic Regression</div>
+<div class="model-card-body">
+<ul>
+<li>Interpretable: each feature's WOE-based points are additive</li>
+<li>Auditable: regulators accept the methodology and output</li>
+<li>Baselined: 5–10 Gini points lower than GBDT, but predictable</li>
+<li>Low governance cost: minimal explanation documentation required</li>
+</ul>
+</div>
+</div>
+<div class="model-card">
+<div class="model-card-header amber">LightGBM / XGBoost</div>
+<div class="model-card-body">
+<ul>
+<li>Non-linear: captures feature interactions automatically</li>
+<li>Higher accuracy: typically 5–10 Gini points above logistic regression</li>
+<li>Requires SHAP: explanation tools needed for governance review</li>
+<li>Governance cost: additional audit burden, documentation complexity</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout">
+<p>In banking, model complexity is a governance cost, not just a technical one. A gradient boosting model that improves Gini by 3 points over a logistic regression may not be worth the additional audit burden if the bank's risk committee requires manual review of the explanation method. Calibrate complexity to the institutional context.</p>
+</div>
+<hr/>
+<div class="step-label">4.2</div>
+<h2>Experiment Tracking</h2>
+<p>Credit scoring projects often run for months, with multiple data scientists running parallel experiments on different feature sets, model families, and hyperparameter configurations. Without systematic experiment tracking, the team quickly loses the ability to reproduce results or understand why a particular model version performed better than another.</p>
+<h3>Interactive experiment runs</h3>
+<p>Below are three representative training runs: a logistic regression baseline, and two iterations of LightGBM with different feature sets and regularization. Click a tab to compare their metrics.</p>
+<div class="exp-tab-row">
+<button class="exp-tab-btn active" onclick="switchExp('exp-lr')">Logistic Regression</button>
+<button class="exp-tab-btn" onclick="switchExp('exp-lgb1')">LightGBM v1</button>
+<button class="exp-tab-btn" onclick="switchExp('exp-lgb2')">LightGBM v2</button>
+</div>
+<div class="exp-panel active" id="exp-lr">
+<table class="exp-table">
+<thead>
+<tr>
+<th>Feature Set</th>
+<th>Train Gini</th>
+<th>Val Gini</th>
+<th>Test Gini</th>
+<th>KS</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WOE-encoded, 18 features</td>
+<td>0.58</td>
+<td>0.55</td>
+<td class="highlight">0.54</td>
+<td>38%</td>
+<td>Baseline — auditable, interpretable</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="exp-panel" id="exp-lgb1">
+<table class="exp-table">
+<thead>
+<tr>
+<th>Feature Set</th>
+<th>Train Gini</th>
+<th>Val Gini</th>
+<th>Test Gini</th>
+<th>KS</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw + WOE, 32 features</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.60</td>
+<td>46%</td>
+<td>Overfit — train/val gap too large</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="exp-panel" id="exp-lgb2">
+<table class="exp-table">
+<thead>
+<tr>
+<th>Feature Set</th>
+<th>Train Gini</th>
+<th>Val Gini</th>
+<th>Test Gini</th>
+<th>KS</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WOE-encoded, 24 features, L1 reg</td>
+<td>0.65</td>
+<td>0.63</td>
+<td class="highlight">0.62</td>
+<td>48%</td>
+<td>Selected — stable, governance approved</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>What to log for every experiment</h3>
+<ul>
+<li><strong>Dataset version:</strong> date range, row count, and target distribution used for training</li>
+<li><strong>Features:</strong> complete feature list and preprocessing configuration (WOE bins, imputation strategy)</li>
+<li><strong>Hyperparameters:</strong> all tuning parameters (learning rate, tree depth, regularization coefficients)</li>
+<li><strong>Metrics:</strong> AUC, Gini, KS, and log loss on train / validation / test sets</li>
+<li><strong>Model artifact:</strong> serialized model path and framework version (scikit-learn, LightGBM)</li>
+<li><strong>Metadata:</strong> training timestamp, environment variables, and experimenter name — enables reproduction</li>
+</ul>
+<h3>Model versioning</h3>
+<ul>
+<li>Register each candidate model in a model registry with semantic versioning: v1.0, v2.0, v2.1</li>
+<li>Tag models by status: <code>development</code>, <code>staging</code>, <code>production</code>, <code>retired</code></li>
+<li>When a new version is promoted to staging, the previous staging version is automatically demoted</li>
+<li>Prevents ambiguity: the model registry is the single source of truth for which version is active</li>
+</ul>
+<hr/>
+<div class="step-label">4.3</div>
+<h2>Model Audit</h2>
+<p>Standard validation metrics (AUC, Gini, KS on the test set) are necessary but not sufficient before deploying a credit model. A structured audit covers three additional dimensions: adversarial robustness, stability analysis, and subgroup performance.</p>
+<div class="audit-grid-3">
+<div class="audit-check">
+<div class="audit-check-icon">✓</div>
+<div class="audit-check-title">Adversarial Testing</div>
+<div class="audit-check-desc">Edge cases: missing bureau data, zero income, extreme outliers. Define expected behavior before production.</div>
+</div>
+<div class="audit-check">
+<div class="audit-check-icon">✓</div>
+<div class="audit-check-title">PSI Analysis</div>
+<div class="audit-check-desc">Population Stability Index measures score distribution shift. Flag if PSI &gt; 0.1 or &gt; 0.2 pre-deployment.</div>
+</div>
+<div class="audit-check">
+<div class="audit-check-icon">✓</div>
+<div class="audit-check-title">KS / Gini</div>
+<div class="audit-check-desc">Ensures discrimination power. Target: KS &gt; 30%, Gini &gt; 0.40 across all segments.</div>
+</div>
+<div class="audit-check">
+<div class="audit-check-icon">✓</div>
+<div class="audit-check-title">Subgroup Performance</div>
+<div class="audit-check-desc">Evaluate metrics by product, customer segment, geography. Flag segments below threshold.</div>
+</div>
+<div class="audit-check">
+<div class="audit-check-icon">✓</div>
+<div class="audit-check-title">Leakage Re-check</div>
+<div class="audit-check-desc">Verify no future information in features. Re-audit feature definitions and temporal boundaries.</div>
+</div>
+<div class="audit-check">
+<div class="audit-check-icon">✓</div>
+<div class="audit-check-title">Governance Report</div>
+<div class="audit-check-desc">Document all findings — favorable and unfavorable — with remediation actions or accepted risk.</div>
+</div>
+</div>
+<h3>Adversarial testing</h3>
+<p>Construct synthetic applicant profiles that test the model at its edges. Example test cases:</p>
+<ul>
+<li><strong>Missing bureau data:</strong> What score does the model assign when bureau features are completely null? Does it degrade gracefully or produce extreme predictions?</li>
+<li><strong>Zero income:</strong> Input error scenario. Verify the model assigns a conservative score or explicitly rejects the application</li>
+<li><strong>Extreme income:</strong> Applicants with declared income 10x the training maximum. Ensure prediction is reasonable, not extrapolated</li>
+<li><strong>Age outliers:</strong> Applicants below 18 or above 100 years. Model should handle boundary cases without errors</li>
+<li><strong>Zero credit age:</strong> Brand new applicants with no credit history. Verify fallback logic (default conservative score, manual review flag)</li>
+</ul>
+<div class="callout">
+<p>Edge cases are not hypothetical — they will appear in production, and the model's behavior in these cases should be defined and tested before deployment, not discovered by a loan officer at 10 PM on a Friday.</p>
+</div>
+<h3>PSI — Population Stability Index</h3>
+<p>PSI measures how much the distribution of a variable has shifted between two populations. In model audit, it compares the score distribution in the training set against a recent out-of-time validation window:</p>
+<p><code>PSI = Σ (Actual% − Expected%) × ln(Actual% / Expected%)</code></p>
+<div class="psi-guide">
+<div class="psi-card">
+<div class="psi-range">PSI &lt; 0.1</div>
+<div class="psi-desc">No meaningful shift. Training distribution still represents current population. Model remains valid.</div>
+</div>
+<div class="psi-card">
+<div class="psi-range">0.1 ≤ PSI ≤ 0.2</div>
+<div class="psi-desc">Moderate shift. Investigate cause. May be temporary market conditions or early warning of model drift.</div>
+</div>
+<div class="psi-card">
+<div class="psi-range">PSI &gt; 0.2</div>
+<div class="psi-desc">Significant shift. Training data no longer representative. Refresh dataset and retrain before deployment.</div>
+</div>
+</div>
+<h3>KS Statistic</h3>
+<p>The KS statistic is the maximum difference between the cumulative distribution functions of good and bad borrowers across the score range. It measures the model's ability to separate the two classes at its most discriminating point. For retail credit scorecards, a KS above 30% is generally considered acceptable. The KS chart also reveals where in the score range the model discriminates best — which informs where to set the approval cutoff for maximum effectiveness.</p>
+<div class="figure">
+<svg style="max-width:520px; display:block; margin:0 auto;" viewbox="0 0 520 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Title -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="10" y="14">KS CHART — SCORE SEPARATION BETWEEN GOOD AND BAD BORROWERS</text>
+<!-- Axes -->
+<line stroke="var(--border-hover)" stroke-width="1" x1="40" x2="40" y1="20" y2="155"></line>
+<line stroke="var(--border-hover)" stroke-width="1" x1="40" x2="500" y1="155" y2="155"></line>
+<!-- Y labels -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="end" x="35" y="24">100%</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="end" x="35" y="88">50%</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="end" x="35" y="155">0%</text>
+<!-- X labels -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" x="40" y="168">Low risk</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" x="430" y="168">High risk</text>
+<!-- Good CDF curve (rises slowly) -->
+<path d="M40,155 C120,148 200,130 280,100 C360,70 420,40 500,20" fill="none" stroke="var(--green)" stroke-width="2"></path>
+<!-- Bad CDF curve (rises steeply) -->
+<path d="M40,155 C80,120 140,70 200,38 C260,18 340,18 500,16" fill="none" stroke="#EF4444" stroke-dasharray="5,3" stroke-width="2"></path>
+<!-- KS annotation -->
+<line stroke="#F59E0B" stroke-dasharray="3,2" stroke-width="1.5" x1="190" x2="190" y1="42" y2="108"></line>
+<text fill="#F59E0B" font-family="DM Mono, monospace" font-size="10" x="196" y="78">KS = 66%</text>
+<!-- Legend -->
+<line stroke="var(--green)" stroke-width="2" x1="300" x2="325" y1="30" y2="30"></line>
+<text fill="var(--text-secondary)" font-family="DM Sans, sans-serif" font-size="11" x="330" y="34">Good CDF</text>
+<line stroke="#EF4444" stroke-dasharray="4,2" stroke-width="2" x1="300" x2="325" y1="48" y2="48"></line>
+<text fill="var(--text-secondary)" font-family="DM Sans, sans-serif" font-size="11" x="330" y="52">Bad CDF</text>
+</svg>
+<div class="figure-caption">Fig 1 — KS chart showing cumulative score distributions of good vs. bad borrowers. KS = max vertical separation. Target: KS &gt; 30%.</div>
+</div>
+<h3>Subgroup performance</h3>
+<ul>
+<li>Evaluate model metrics across key segments: loan products (personal loan, credit card, cash advance)</li>
+<li>Customer segments: new-to-bank vs. existing, salaried vs. self-employed</li>
+<li>Geographic regions if applicable — some models show regional bias</li>
+<li>A portfolio Gini of 0.50 may mask a Gini of 0.30 on self-employed segment, below acceptable threshold — resolve before deployment</li>
+</ul>
+<div class="figure">
+<svg style="max-width:520px; display:block; margin:0 auto;" viewbox="0 0 520 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Title -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="10" y="14">SUBGROUP GINI PERFORMANCE</text>
+<!-- Threshold line at x=180 (0.45 Gini) -->
+<line stroke="#EF4444" stroke-dasharray="4,2" stroke-width="1.5" x1="180" x2="180" y1="35" y2="195"></line>
+<text fill="#EF4444" font-family="DM Mono, monospace" font-size="9" x="185" y="30">Min threshold = 0.45</text>
+<!-- Overall: 0.62 → 248px -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="11" text-anchor="end" x="125" y="55">Overall</text>
+<rect fill="var(--green)" height="14" rx="2" width="248" x="135" y="48"></rect>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" x="390" y="56">0.62</text>
+<!-- Personal Loan: 0.65 → 260px -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="11" text-anchor="end" x="125" y="85">Personal Loan</text>
+<rect fill="var(--green)" height="14" rx="2" width="260" x="135" y="78"></rect>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" x="402" y="86">0.65</text>
+<!-- Credit Card: 0.58 → 232px -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="11" text-anchor="end" x="125" y="115">Credit Card</text>
+<rect fill="var(--green)" height="14" rx="2" width="232" x="135" y="108"></rect>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" x="374" y="116">0.58</text>
+<!-- Cash Advance: 0.60 → 240px -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="11" text-anchor="end" x="125" y="145">Cash Advance</text>
+<rect fill="var(--green)" height="14" rx="2" width="240" x="135" y="138"></rect>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" x="382" y="146">0.60</text>
+<!-- Salaried: 0.68 → 272px -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="11" text-anchor="end" x="125" y="175">Salaried</text>
+<rect fill="var(--green)" height="14" rx="2" width="272" x="135" y="168"></rect>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" x="414" y="176">0.68</text>
+<!-- Self-employed: 0.42 → 168px (RED - below threshold) -->
+<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="11" text-anchor="end" x="125" y="205">Self-employed</text>
+<rect fill="#EF4444" height="14" rx="2" width="168" x="135" y="198"></rect>
+<text fill="var(--red-text)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="310" y="206">0.42</text>
+</svg>
+<div class="figure-caption">Fig 2 — Subgroup Gini across customer segments. Self-employed segment (red) falls below minimum threshold of 0.45 — requires remediation before deployment.</div>
+</div>
+<div class="callout">
+<p>The model audit report is the primary deliverable for model governance review. It should document all findings — including unfavorable ones — with the remediation actions taken or the rationale for accepting the finding as a residual risk. Governance committees review the integrity of the process, not just the headline metrics.</p>
+</div>
+<h3>Outputs of 4.3</h3>
+<ul class="output-list">
+<li class="output-item">
+<div class="output-num">1</div>
+<div class="output-text"><strong>Model audit report:</strong> documented findings across adversarial testing, PSI, KS/Gini, subgroup performance, and leakage checks</div>
+</li>
+<li class="output-item">
+<div class="output-num">2</div>
+<div class="output-text"><strong>Selected model version:</strong> promoted from development to staging in the model registry, with governance sign-off</div>
+</li>
+<li class="output-item">
+<div class="output-num">3</div>
+<div class="output-text"><strong>Governance decision record:</strong> risk committee review notes, approval conditions, and escalation flags if remediation is required</div>
+</li>
+<li class="output-item">
+<div class="output-num">4</div>
+<div class="output-text"><strong>Deployment checklist:</strong> pre-launch verification that the pipeline is serialized, feature definitions match training, and monitoring infrastructure is ready</div>
+</li>
+</ul>
+</div>
+<div class="post-nav">
+<a href="credit-score-p3-eda.html">← Part 3: EDA</a>
+<a href="credit-score-p5-business-impact.html">Part 5: Business Impact →</a>
+</div>
+</div><footer>
+<div class="wrap">
+<span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+<span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+<span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+<span>Updated December 2026</span>
+</div>
+</footer>
+<script>
     let dark = false;
 
     function toggleDark() {

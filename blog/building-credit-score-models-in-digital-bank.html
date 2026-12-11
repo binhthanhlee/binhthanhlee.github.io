@@ -1,27 +1,28 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A 7-part series on building and monitoring a credit score model end-to-end in a digital bank — from problem formulation and EDA to model training, deployment, and production monitoring." />
-  <meta name="author" content="Binh Thanh Le" />
-  <link rel="canonical" href="https://binhthanhlee.github.io/blog/building-credit-score-models-in-digital-bank.html" />
-  <!-- Open Graph -->
-  <meta property="og:type"        content="article" />
-  <meta property="og:url"         content="https://binhthanhlee.github.io/blog/building-credit-score-models-in-digital-bank.html" />
-  <meta property="og:site_name"   content="Binh Thanh Le" />
-  <meta property="og:title"       content="Building Credit Score Models in a Digital Bank" />
-  <meta property="og:description" content="A 7-part series on building and monitoring a credit score model end-to-end in a digital bank — from problem formulation and EDA to model training, deployment, and production monitoring." />
-  <meta property="article:author"        content="Binh Thanh Le" />
-  <meta property="article:published_time" content="2026-01-01" />
-  <meta property="article:tag"           content="MLOps, Credit Scoring, Machine Learning, Fintech" />
-  <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary" />
-  <meta name="twitter:title"       content="Building Credit Score Models in a Digital Bank" />
-  <meta name="twitter:description" content="A 7-part series on building and monitoring a credit score model end-to-end in a digital bank — from problem formulation and EDA to model training, deployment, and production monitoring." />
-  <title>Building Credit Score Models in a Digital Bank — Binh Thanh Le</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="A 7-part series on building and monitoring a credit score model end-to-end in a digital bank — from problem formulation and EDA to model training, deployment, and production monitoring." name="description"/>
+<meta content="Binh Thanh Le" name="author"/>
+<link href="https://binhthanhlee.github.io/blog/building-credit-score-models-in-digital-bank.html" rel="canonical"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="https://binhthanhlee.github.io/blog/building-credit-score-models-in-digital-bank.html" property="og:url"/>
+<meta content="Binh Thanh Le" property="og:site_name"/>
+<meta content="Building Credit Score Models in a Digital Bank" property="og:title"/>
+<meta content="A 7-part series on building and monitoring a credit score model end-to-end in a digital bank — from problem formulation and EDA to model training, deployment, and production monitoring." property="og:description"/>
+<meta content="Binh Thanh Le" property="article:author"/>
+<meta content="2026-01-01" property="article:published_time"/>
+<meta content="MLOps, Credit Scoring, Machine Learning, Fintech" property="article:tag"/>
+<!-- Twitter Card -->
+<meta content="summary" name="twitter:card"/>
+<meta content="Building Credit Score Models in a Digital Bank" name="twitter:title"/>
+<meta content="A 7-part series on building and monitoring a credit score model end-to-end in a digital bank — from problem formulation and EDA to model training, deployment, and production monitoring." name="twitter:description"/>
+<title>Building Credit Score Models in a Digital Bank — Binh Thanh Le</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="../resources/css/site.css" rel="stylesheet"/><style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -32,10 +33,10 @@
       --text-secondary: #6b6b67;
       --border: rgba(0,0,0,0.09);
       --border-hover: rgba(0,0,0,0.18);
-      --green: #1D9E75;
-      --green-bg: #E1F5EE;
-      --green-text: #0F6E56;
-      --green-mid: #9FE1CB;
+      --green: #1C3D6E;
+      --green-bg: #EEF2F8;
+      --green-text: #1C3D6E;
+      --green-mid: #C9D4E5;
       --radius-sm: 6px;
       --radius-md: 8px;
       --radius-lg: 14px;
@@ -72,7 +73,7 @@
     }
 
     /* ── NAV ── */
-    nav {
+    .site nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -346,256 +347,292 @@
       margin-bottom: 0;
       line-height: 1.6;
     }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
       .post-title { font-size: 26px; }
       .why-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  </style><style id="swiss-v1">
+/* swiss-v1: site design layer over the original post styles */
+body, body.dark {
+  --bg:#fff; --bg-secondary:#F2F3F5; --bg-card:#fff; --text-primary:#16191D; --text-secondary:#5C636D;
+  --border:#D9DCE1; --border-hover:#8D939B;
+  --green:#1C3D6E; --green-bg:#EEF2F8; --green-text:#1C3D6E;
+  --blue:#1C3D6E; --blue-bg:#EEF2F8; --blue-text:#1C3D6E;
+  --purple:#1C3D6E; --purple-bg:#EEF2F8; --purple-text:#1C3D6E;
+  --amber-bg:#FBF3E4; --red-bg:#FBEAEA;
+  --radius-sm:0; --radius-md:0; --radius-lg:0; --shadow-sm:none; --shadow-md:none;
+  font-family:var(--sans); background:#fff; color:var(--ink); transition:none;
+}
+.site { max-width:var(--max); margin:0 auto; padding:0 var(--gut) 72px; }
+.site > nav:first-of-type { display:none; }
+.post-header { padding:56px 0 30px; margin:0 0 8px; border-bottom:1px solid var(--ink); }
+.post-tag, .series-label { display:inline-block; background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important;
+  font-family:var(--sans) !important; font-size:14px !important; font-weight:500; color:var(--ink-2) !important; text-transform:none !important; letter-spacing:0 !important; }
+.series-nav-label { font-family:var(--sans); font-size:14px; color:var(--ink-2); text-transform:none; letter-spacing:0; margin-top:4px; }
+.post-title { font-family:var(--sans); font-size:clamp(32px, 4.4vw, 50px); font-weight:600; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); margin:12px 0 14px; max-width:20em; }
+.post-meta { font-family:var(--sans); font-size:14px; color:var(--ink-2); }
+.post-content { line-height:1.65; }
+.post-content > p, .post-content > ul > li, .post-content > ol > li { font-family:var(--serif); font-size:18px; line-height:1.65; color:var(--ink); }
+.post-content > p { margin:0 0 1em; }
+.post-content > ul, .post-content > ol { padding-left:22px; margin:0 0 1em; }
+.post-content > ul > li, .post-content > ol > li { margin:0 0 6px; }
+.post-content strong { color:var(--ink); font-weight:600; }
+.post-content a { color:var(--navy); text-decoration-color:var(--navy); }
+.post-content > h2 { font-family:var(--sans); font-size:26px; font-weight:600; letter-spacing:-0.02em; line-height:1.2; color:var(--ink);
+  margin:48px 0 14px; padding-top:18px; border-top:1px solid var(--ink); }
+.post-content > h3 { font-family:var(--sans); font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); margin:28px 0 8px; }
+.post-content > hr { display:none; }
+.post-content h2 .num { color:var(--ink-2); font-family:var(--sans); text-transform:none; letter-spacing:0; font-size:14px; }
+.step-label { font-family:var(--sans) !important; font-size:14px !important; font-weight:600; color:var(--ink) !important; text-transform:none !important; letter-spacing:0 !important; background:none !important; }
+.callout { border-radius:0 !important; }
+.post-nav { border-top:1px solid var(--ink) !important; font-family:var(--sans); }
+.post-nav a { color:var(--ink) !important; font-size:15px !important; }
+.post-nav a:hover { color:var(--navy) !important; }
+.site > div:not([class]) svg { max-width:100%; height:auto; }
+@media (min-width: 1000px) {
+  .site { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gut); align-content:start; }
+  .site > * { grid-column:4 / span 7; min-width:0; }
+  .site > .post-header { grid-column:1 / span 12; display:block; }
+  .site > .post-header > * { max-width:calc((100% - 11 * var(--gut)) / 12 * 9 + 8 * var(--gut)); }
+  .site > .post-content { grid-column:1 / span 10; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); column-gap:var(--gut); }
+  .post-content > * { grid-column:4 / span 7; min-width:0; }
+  .post-content > .step-label { grid-column:1 / span 3; margin:48px 0 0 !important; padding:18px 0 0 !important; border-top:1px solid var(--ink); align-self:start; }
+  .post-content > .step-label + h2 { margin-top:48px; }
+}
+@media (max-width: 999px) {
+  .site { padding:0 20px 56px; }
+  .post-content > .step-label { margin:44px 0 0 !important; padding:14px 0 0 !important; border-top:1px solid var(--ink); color:var(--ink-2) !important; font-weight:500; }
+  .post-content > .step-label + h2 { margin-top:6px; padding-top:0; border-top:0; }
+  .post-content > p, .post-content > ul > li, .post-content > ol > li { font-size:17px; }
+}
+</style>
 </head>
-<body>
-  <div class="site">
-
-    <nav>
-      <div class="nav-left">
-        <a class="nav-logo" href="../index.html">binhthanhlee.github.io</a>
-        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
-          <span id="toggleIcon">🌙</span>
-          <span id="toggleLabel">Dark</span>
-        </button>
-      </div>
-      <a class="back-link" href="../index.html#writing">← Writing</a>
-    </nav>
-
-    <div class="post-header">
-      <span class="post-tag">MLOps · Series · 7 parts</span>
-      <h1 class="post-title">Building Credit Score Models<br>in a Digital Bank</h1>
-      <div class="post-meta">Binh Thanh Le &nbsp;·&nbsp; 2026</div>
-    </div>
-
-    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
-      <svg width="100%" viewBox="0 0 700 82" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
-        <!-- 7-part pipeline: boxes y=14–58 (height=44), start x=51, width=76, gap=11 -->
-        <!-- P1 Problem -->
-        <rect x="51" y="14" width="76" height="44" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
-        <text x="89" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)" letter-spacing="0.06em">01</text>
-        <text x="89" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">Problem</text>
-        <line x1="127" y1="36" x2="135" y2="36" stroke="var(--border-hover)" stroke-width="1.5"/>
-        <polygon points="135,33 138,36 135,39" fill="var(--border-hover)"/>
-        <!-- P2 Data -->
-        <rect x="138" y="14" width="76" height="44" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
-        <text x="176" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)" letter-spacing="0.06em">02</text>
-        <text x="176" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">Data</text>
-        <line x1="214" y1="36" x2="222" y2="36" stroke="var(--border-hover)" stroke-width="1.5"/>
-        <polygon points="222,33 225,36 222,39" fill="var(--border-hover)"/>
-        <!-- P3 EDA -->
-        <rect x="225" y="14" width="76" height="44" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
-        <text x="263" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)" letter-spacing="0.06em">03</text>
-        <text x="263" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">EDA</text>
-        <line x1="301" y1="36" x2="309" y2="36" stroke="var(--border-hover)" stroke-width="1.5"/>
-        <polygon points="309,33 312,36 309,39" fill="var(--border-hover)"/>
-        <!-- P4 Training -->
-        <rect x="312" y="14" width="76" height="44" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
-        <text x="350" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)" letter-spacing="0.06em">04</text>
-        <text x="350" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">Training</text>
-        <line x1="388" y1="36" x2="396" y2="36" stroke="var(--border-hover)" stroke-width="1.5"/>
-        <polygon points="396,33 399,36 396,39" fill="var(--border-hover)"/>
-        <!-- P5 Impact -->
-        <rect x="399" y="14" width="76" height="44" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
-        <text x="437" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)" letter-spacing="0.06em">05</text>
-        <text x="437" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">Impact</text>
-        <line x1="475" y1="36" x2="483" y2="36" stroke="var(--border-hover)" stroke-width="1.5"/>
-        <polygon points="483,33 486,36 483,39" fill="var(--border-hover)"/>
-        <!-- P6 Deploy -->
-        <rect x="486" y="14" width="76" height="44" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
-        <text x="524" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)" letter-spacing="0.06em">06</text>
-        <text x="524" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">Deploy</text>
-        <line x1="562" y1="36" x2="570" y2="36" stroke="var(--border-hover)" stroke-width="1.5"/>
-        <polygon points="570,33 573,36 570,39" fill="var(--border-hover)"/>
-        <!-- P7 Monitor (amber = feedback stage) -->
-        <rect x="573" y="14" width="76" height="44" rx="8" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.2"/>
-        <text x="611" y="33" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--amber-text)" letter-spacing="0.06em">07</text>
-        <text x="611" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" fill="var(--text-primary)">Monitor</text>
-        <!-- Feedback loop: P7 bottom → under all boxes → P1 bottom -->
-        <path d="M 611,58 L 611,70 L 89,70 L 89,58" stroke="var(--amber)" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
-        <polygon points="92,58 89,52 86,58" fill="var(--amber)"/>
-      </svg>
-    </div>
-
-    <div class="post-content">
-
-      <p>Shipping a credit score model is not just about training accuracy. It requires translating a regulatory-constrained business problem into a well-defined ML task, auditing messy banking data, running rigorous experiments, estimating business impact in terms stakeholders actually care about, and keeping the model healthy long after deployment.</p>
-
-      <p>This series walks through the <strong>full ML lifecycle</strong> scoped to one concrete use case: building a credit scoring model at a digital bank. Each post covers one stage in depth. The stages follow each other, but the lifecycle is a loop — monitoring feeds back into problem formulation, and every retrain makes the next one faster.</p>
-
-      <!-- ── PIPELINE DIAGRAM ── -->
-      <div class="pipeline-wrap">
-        <div class="pipeline">
-          <div class="pipe-step">
-            <div class="pipe-box">
-              <div class="pipe-num">01</div>
-              <div class="pipe-label">Problem<br>Formulation</div>
-            </div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-step">
-            <div class="pipe-box">
-              <div class="pipe-num">02</div>
-              <div class="pipe-label">Data Source<br>Check</div>
-            </div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-step">
-            <div class="pipe-box">
-              <div class="pipe-num">03</div>
-              <div class="pipe-label">EDA &amp;<br>Quality</div>
-            </div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-step">
-            <div class="pipe-box">
-              <div class="pipe-num">04</div>
-              <div class="pipe-label">Train &amp;<br>Experiment</div>
-            </div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-step">
-            <div class="pipe-box">
-              <div class="pipe-num">05</div>
-              <div class="pipe-label">Business<br>Impact</div>
-            </div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-step">
-            <div class="pipe-box">
-              <div class="pipe-num">06</div>
-              <div class="pipe-label">Deploy<br>Model</div>
-            </div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-step">
-            <div class="pipe-box" style="border-color: var(--green); box-shadow: 0 0 0 2px rgba(29,158,117,0.15);">
-              <div class="pipe-num">07</div>
-              <div class="pipe-label">Monitor<br>Model</div>
-            </div>
-          </div>
-        </div>
-        <!-- feedback arrow row -->
-        <div style="display:flex; align-items:center; min-width:620px; justify-content:flex-end; padding: 4px 0 0 0; gap: 6px;">
-          <svg width="340" height="22" viewBox="0 0 340 22" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.45; flex-shrink:0;">
-            <path d="M335 6 L335 16 L10 16 L10 6" stroke="var(--green)" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
-            <polygon points="10,2 6,10 14,10" fill="var(--green)"/>
-          </svg>
-          <span style="font-size:10px; font-family:'DM Mono',monospace; color:var(--text-secondary); flex-shrink:0; margin-right:2px;">monitoring feeds back</span>
-        </div>
-      </div>
-
-      <hr>
-
-      <h2>Series Outline</h2>
-
-      <div class="series-list">
-
-        <a class="series-card" href="credit-score-p1-problem-formulation.html">
-          <span class="series-card-num">Part 1</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Problem Formulation</div>
-            <p class="series-card-desc">Map "assess borrower risk" to a precise ML objective. Define DPD90+ target, Gini/KS metrics, and the business metric. Run a feasibility check before committing to the pipeline.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-        <a class="series-card" href="credit-score-p2-data-source.html">
-          <span class="series-card-num">Part 2</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Data Source Check</div>
-            <p class="series-card-desc">Audit application data, bureau pulls, internal transaction history, and alternative data. Assess coverage, relevance, compliance, and training-serving consistency.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-        <a class="series-card" href="credit-score-p3-eda.html">
-          <span class="series-card-num">Part 3</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Exploratory Data Analysis</div>
-            <p class="series-card-desc">Systematic quality gate on credit data. Check class imbalance, target leakage, temporal consistency, and WOE/IV analysis before touching a model.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-        <a class="series-card" href="credit-score-p4-model-training.html">
-          <span class="series-card-num">Part 4</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Model Training &amp; Experimentation</div>
-            <p class="series-card-desc">From logistic regression scorecard to gradient-boosted models. Systematic experiment tracking. Model audit with adversarial tests, PSI, and KS.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-        <a class="series-card" href="credit-score-p5-business-impact.html">
-          <span class="series-card-num">Part 5</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Business Impact Estimation</div>
-            <p class="series-card-desc">Lift curves, cost-benefit framing on the confusion matrix, and retrospective simulation. Translate Gini into NPL reduction and approval rate impact.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-        <a class="series-card" href="credit-score-p6-deploy.html">
-          <span class="series-card-num">Part 6</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Deploy Model</div>
-            <p class="series-card-desc">Package and serve the scoring model. Shadow mode → canary → full cutover. Latency budgets, circuit breakers, and rollback conditions.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-        <a class="series-card" href="credit-score-p7-monitoring.html">
-          <span class="series-card-num">Part 7</span>
-          <div class="series-card-body">
-            <div class="series-card-title">Monitor Model</div>
-            <p class="series-card-desc">Data drift, score distribution shift, and concept drift. Vintage analysis, PSI alerting thresholds, and retraining triggers grounded in business risk tolerance.</p>
-          </div>
-          <span class="series-card-arrow">→</span>
-        </a>
-
-      </div>
-
-      <hr>
-
-      <h2>Why Credit Scoring?</h2>
-
-      <p>Credit scoring is one of the most consequential ML applications in financial services — and one of the most technically demanding. It sits at the intersection of four challenges that test every stage of the lifecycle:</p>
-
-      <div class="why-grid">
-        <div class="why-card">
-          <div class="why-card-label">Regulated</div>
-          <p>Certain features are prohibited. Models must be explainable to regulators and model governance committees. Fairness across segments is not optional.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card-label">Censored data</div>
-          <p>The bank only observes outcomes for approved borrowers. Every model operates on a biased sample — those it previously decided to approve.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card-label">Asymmetric cost</div>
-          <p>A false negative (approving a defaulter) costs principal + collection. A false positive costs foregone margin. The optimal threshold is a business decision, not a statistical one.</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card-label">Concept drift</div>
-          <p>Borrower behavior shifts with economic cycles. A model trained before a recession will be miscalibrated after it. Monitoring here is not operational hygiene — it is a risk management function.</p>
-        </div>
-      </div>
-
-      <div class="callout">
-        <p>Each post can be read independently, but the full value comes from reading in order — each stage builds on decisions made in the previous one. Start at Part 1 or jump directly to the stage most relevant to where you are.</p>
-      </div>
-
-    </div>
-
-  </div>
-
-  <script>
+<body><header class="bar">
+<div class="wrap">
+<a class="brand" href="../">Binh Thanh Le</a>
+<nav aria-label="Main"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/">Projects</a><a aria-current="page" href="../writing/">Writing</a><a href="../cv/">CV</a></nav>
+</div>
+</header>
+<div class="site">
+<nav>
+<div class="nav-left">
+<a class="nav-logo" href="../index.html">binhthanhlee.github.io</a>
+<button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+<span id="toggleIcon">🌙</span>
+<span id="toggleLabel">Dark</span>
+</button>
+</div>
+<a class="back-link" href="../index.html#writing">← Writing</a>
+</nav>
+<div class="post-header">
+<span class="post-tag">MLOps · Series · 7 parts</span>
+<h1 class="post-title">Building Credit Score Models<br/>in a Digital Bank</h1>
+<div class="post-meta">Binh Thanh Le  ·  2026</div>
+</div>
+<div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+<svg fill="none" style="display:block;" viewbox="0 0 700 82" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- 7-part pipeline: boxes y=14–58 (height=44), start x=51, width=76, gap=11 -->
+<!-- P1 Problem -->
+<rect fill="var(--green-bg)" height="44" rx="8" stroke="var(--green)" stroke-width="1.2" width="76" x="51" y="14"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="89" y="33">01</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="89" y="49">Problem</text>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="127" x2="135" y1="36" y2="36"></line>
+<polygon fill="var(--border-hover)" points="135,33 138,36 135,39"></polygon>
+<!-- P2 Data -->
+<rect fill="var(--green-bg)" height="44" rx="8" stroke="var(--green)" stroke-width="1.2" width="76" x="138" y="14"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="176" y="33">02</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="176" y="49">Data</text>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="214" x2="222" y1="36" y2="36"></line>
+<polygon fill="var(--border-hover)" points="222,33 225,36 222,39"></polygon>
+<!-- P3 EDA -->
+<rect fill="var(--green-bg)" height="44" rx="8" stroke="var(--green)" stroke-width="1.2" width="76" x="225" y="14"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="263" y="33">03</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="263" y="49">EDA</text>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="301" x2="309" y1="36" y2="36"></line>
+<polygon fill="var(--border-hover)" points="309,33 312,36 309,39"></polygon>
+<!-- P4 Training -->
+<rect fill="var(--green-bg)" height="44" rx="8" stroke="var(--green)" stroke-width="1.2" width="76" x="312" y="14"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="350" y="33">04</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="350" y="49">Training</text>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="388" x2="396" y1="36" y2="36"></line>
+<polygon fill="var(--border-hover)" points="396,33 399,36 396,39"></polygon>
+<!-- P5 Impact -->
+<rect fill="var(--green-bg)" height="44" rx="8" stroke="var(--green)" stroke-width="1.2" width="76" x="399" y="14"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="437" y="33">05</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="437" y="49">Impact</text>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="475" x2="483" y1="36" y2="36"></line>
+<polygon fill="var(--border-hover)" points="483,33 486,36 483,39"></polygon>
+<!-- P6 Deploy -->
+<rect fill="var(--green-bg)" height="44" rx="8" stroke="var(--green)" stroke-width="1.2" width="76" x="486" y="14"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="524" y="33">06</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="524" y="49">Deploy</text>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="562" x2="570" y1="36" y2="36"></line>
+<polygon fill="var(--border-hover)" points="570,33 573,36 570,39"></polygon>
+<!-- P7 Monitor (amber = feedback stage) -->
+<rect fill="var(--amber-bg)" height="44" rx="8" stroke="var(--amber)" stroke-width="1.2" width="76" x="573" y="14"></rect>
+<text fill="var(--amber-text)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" text-anchor="middle" x="611" y="33">07</text>
+<text fill="var(--text-primary)" font-family="DM Sans,sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="611" y="49">Monitor</text>
+<!-- Feedback loop: P7 bottom → under all boxes → P1 bottom -->
+<path d="M 611,58 L 611,70 L 89,70 L 89,58" fill="none" stroke="var(--amber)" stroke-dasharray="4,3" stroke-width="1"></path>
+<polygon fill="var(--amber)" points="92,58 89,52 86,58"></polygon>
+</svg>
+</div>
+<div class="post-content">
+<p>Shipping a credit score model is not just about training accuracy. It requires translating a regulatory-constrained business problem into a well-defined ML task, auditing messy banking data, running rigorous experiments, estimating business impact in terms stakeholders actually care about, and keeping the model healthy long after deployment.</p>
+<p>This series walks through the <strong>full ML lifecycle</strong> scoped to one concrete use case: building a credit scoring model at a digital bank. Each post covers one stage in depth. The stages follow each other, but the lifecycle is a loop — monitoring feeds back into problem formulation, and every retrain makes the next one faster.</p>
+<!-- ── PIPELINE DIAGRAM ── -->
+<div class="pipeline-wrap">
+<div class="pipeline">
+<div class="pipe-step">
+<div class="pipe-box">
+<div class="pipe-num">01</div>
+<div class="pipe-label">Problem<br/>Formulation</div>
+</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<div class="pipe-box">
+<div class="pipe-num">02</div>
+<div class="pipe-label">Data Source<br/>Check</div>
+</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<div class="pipe-box">
+<div class="pipe-num">03</div>
+<div class="pipe-label">EDA &amp;<br/>Quality</div>
+</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<div class="pipe-box">
+<div class="pipe-num">04</div>
+<div class="pipe-label">Train &amp;<br/>Experiment</div>
+</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<div class="pipe-box">
+<div class="pipe-num">05</div>
+<div class="pipe-label">Business<br/>Impact</div>
+</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<div class="pipe-box">
+<div class="pipe-num">06</div>
+<div class="pipe-label">Deploy<br/>Model</div>
+</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<div class="pipe-box" style="border-color: var(--green); box-shadow: 0 0 0 2px rgba(29,158,117,0.15);">
+<div class="pipe-num">07</div>
+<div class="pipe-label">Monitor<br/>Model</div>
+</div>
+</div>
+</div>
+<!-- feedback arrow row -->
+<div style="display:flex; align-items:center; min-width:620px; justify-content:flex-end; padding: 4px 0 0 0; gap: 6px;">
+<svg fill="none" height="22" style="opacity:0.45; flex-shrink:0;" viewbox="0 0 340 22" width="340" xmlns="http://www.w3.org/2000/svg">
+<path d="M335 6 L335 16 L10 16 L10 6" fill="none" stroke="var(--green)" stroke-dasharray="4 3" stroke-width="1.2"></path>
+<polygon fill="var(--green)" points="10,2 6,10 14,10"></polygon>
+</svg>
+<span style="font-size:10px; font-family:'DM Mono',monospace; color:var(--text-secondary); flex-shrink:0; margin-right:2px;">monitoring feeds back</span>
+</div>
+</div>
+<hr/>
+<h2>Series Outline</h2>
+<div class="series-list">
+<a class="series-card" href="credit-score-p1-problem-formulation.html">
+<span class="series-card-num">Part 1</span>
+<div class="series-card-body">
+<div class="series-card-title">Problem Formulation</div>
+<p class="series-card-desc">Map "assess borrower risk" to a precise ML objective. Define DPD90+ target, Gini/KS metrics, and the business metric. Run a feasibility check before committing to the pipeline.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+<a class="series-card" href="credit-score-p2-data-source.html">
+<span class="series-card-num">Part 2</span>
+<div class="series-card-body">
+<div class="series-card-title">Data Source Check</div>
+<p class="series-card-desc">Audit application data, bureau pulls, internal transaction history, and alternative data. Assess coverage, relevance, compliance, and training-serving consistency.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+<a class="series-card" href="credit-score-p3-eda.html">
+<span class="series-card-num">Part 3</span>
+<div class="series-card-body">
+<div class="series-card-title">Exploratory Data Analysis</div>
+<p class="series-card-desc">Systematic quality gate on credit data. Check class imbalance, target leakage, temporal consistency, and WOE/IV analysis before touching a model.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+<a class="series-card" href="credit-score-p4-model-training.html">
+<span class="series-card-num">Part 4</span>
+<div class="series-card-body">
+<div class="series-card-title">Model Training &amp; Experimentation</div>
+<p class="series-card-desc">From logistic regression scorecard to gradient-boosted models. Systematic experiment tracking. Model audit with adversarial tests, PSI, and KS.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+<a class="series-card" href="credit-score-p5-business-impact.html">
+<span class="series-card-num">Part 5</span>
+<div class="series-card-body">
+<div class="series-card-title">Business Impact Estimation</div>
+<p class="series-card-desc">Lift curves, cost-benefit framing on the confusion matrix, and retrospective simulation. Translate Gini into NPL reduction and approval rate impact.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+<a class="series-card" href="credit-score-p6-deploy.html">
+<span class="series-card-num">Part 6</span>
+<div class="series-card-body">
+<div class="series-card-title">Deploy Model</div>
+<p class="series-card-desc">Package and serve the scoring model. Shadow mode → canary → full cutover. Latency budgets, circuit breakers, and rollback conditions.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+<a class="series-card" href="credit-score-p7-monitoring.html">
+<span class="series-card-num">Part 7</span>
+<div class="series-card-body">
+<div class="series-card-title">Monitor Model</div>
+<p class="series-card-desc">Data drift, score distribution shift, and concept drift. Vintage analysis, PSI alerting thresholds, and retraining triggers grounded in business risk tolerance.</p>
+</div>
+<span class="series-card-arrow">→</span>
+</a>
+</div>
+<hr/>
+<h2>Why Credit Scoring?</h2>
+<p>Credit scoring is one of the most consequential ML applications in financial services — and one of the most technically demanding. It sits at the intersection of four challenges that test every stage of the lifecycle:</p>
+<div class="why-grid">
+<div class="why-card">
+<div class="why-card-label">Regulated</div>
+<p>Certain features are prohibited. Models must be explainable to regulators and model governance committees. Fairness across segments is not optional.</p>
+</div>
+<div class="why-card">
+<div class="why-card-label">Censored data</div>
+<p>The bank only observes outcomes for approved borrowers. Every model operates on a biased sample — those it previously decided to approve.</p>
+</div>
+<div class="why-card">
+<div class="why-card-label">Asymmetric cost</div>
+<p>A false negative (approving a defaulter) costs principal + collection. A false positive costs foregone margin. The optimal threshold is a business decision, not a statistical one.</p>
+</div>
+<div class="why-card">
+<div class="why-card-label">Concept drift</div>
+<p>Borrower behavior shifts with economic cycles. A model trained before a recession will be miscalibrated after it. Monitoring here is not operational hygiene — it is a risk management function.</p>
+</div>
+</div>
+<div class="callout">
+<p>Each post can be read independently, but the full value comes from reading in order — each stage builds on decisions made in the previous one. Start at Part 1 or jump directly to the stage most relevant to where you are.</p>
+</div>
+</div>
+</div><footer>
+<div class="wrap">
+<span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+<span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+<span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+<span>Updated December 2026</span>
+</div>
+</footer>
+<script>
     let dark = false;
     function toggleDark() {
       dark = !dark;

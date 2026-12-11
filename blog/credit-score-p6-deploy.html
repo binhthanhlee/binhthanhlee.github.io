@@ -1,33 +1,34 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="How to deploy a credit scoring model safely: packaging, champion-challenger setup, shadow mode testing, rollout strategy, and integration with lending decision systems." />
-  <meta name="author" content="Binh Thanh Le" />
-  <link rel="canonical" href="https://binhthanhlee.github.io/blog/credit-score-p6-deploy.html" />
-  <!-- Open Graph -->
-  <meta property="og:type"        content="article" />
-  <meta property="og:url"         content="https://binhthanhlee.github.io/blog/credit-score-p6-deploy.html" />
-  <meta property="og:site_name"   content="Binh Thanh Le" />
-  <meta property="og:title"       content="Part 6: Deploying a Credit Score Model to Production" />
-  <meta property="og:description" content="How to deploy a credit scoring model safely: packaging, champion-challenger setup, shadow mode testing, rollout strategy, and integration with lending decision systems." />
-  <meta property="article:author"        content="Binh Thanh Le" />
-  <meta property="article:published_time" content="2026-03-15" />
-  <meta property="article:tag"           content="MLOps, Model Deployment, Credit Scoring, Production ML" />
-  <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary" />
-  <meta name="twitter:title"       content="Part 6: Deploying a Credit Score Model to Production" />
-  <meta name="twitter:description" content="How to deploy a credit scoring model safely: packaging, champion-challenger setup, shadow mode testing, rollout strategy, and integration with lending decision systems." />
-  <title>Part 6: Deploy Model — Credit Score Model — Binh Thanh Le</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="How to deploy a credit scoring model safely: packaging, champion-challenger setup, shadow mode testing, rollout strategy, and integration with lending decision systems." name="description"/>
+<meta content="Binh Thanh Le" name="author"/>
+<link href="https://binhthanhlee.github.io/blog/credit-score-p6-deploy.html" rel="canonical"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="https://binhthanhlee.github.io/blog/credit-score-p6-deploy.html" property="og:url"/>
+<meta content="Binh Thanh Le" property="og:site_name"/>
+<meta content="Part 6: Deploying a Credit Score Model to Production" property="og:title"/>
+<meta content="How to deploy a credit scoring model safely: packaging, champion-challenger setup, shadow mode testing, rollout strategy, and integration with lending decision systems." property="og:description"/>
+<meta content="Binh Thanh Le" property="article:author"/>
+<meta content="2026-03-15" property="article:published_time"/>
+<meta content="MLOps, Model Deployment, Credit Scoring, Production ML" property="article:tag"/>
+<!-- Twitter Card -->
+<meta content="summary" name="twitter:card"/>
+<meta content="Part 6: Deploying a Credit Score Model to Production" name="twitter:title"/>
+<meta content="How to deploy a credit scoring model safely: packaging, champion-challenger setup, shadow mode testing, rollout strategy, and integration with lending decision systems." name="twitter:description"/>
+<title>Part 6: Deploy Model — Credit Score Model — Binh Thanh Le</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="../resources/css/site.css" rel="stylesheet"/><style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #fafaf8; --bg-secondary: #f1efea; --bg-card: #ffffff;
       --text-primary: #1a1a18; --text-secondary: #6b6b67;
       --border: rgba(0,0,0,0.1); --border-hover: rgba(0,0,0,0.2);
-      --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+      --green: #1C3D6E; --green-bg: #EEF2F8; --green-text: #1C3D6E;
       --amber: #D97706; --amber-bg: #FEF3C7; --amber-text: #92400E;
       --red: #EF4444; --red-bg: #FEE2E2; --red-text: #991B1B;
       --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px; --transition: 0.25s ease;
@@ -39,7 +40,7 @@
     }
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); transition: background var(--transition), color var(--transition); min-height: 100vh; }
     .site { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 5rem; }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .site nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
     .nav-left { display: flex; align-items: center; gap: 1rem; }
     .nav-logo { font-size: 15px; font-weight: 500; color: var(--text-primary); font-family: 'DM Mono', monospace; text-decoration: none; }
     .toggle-btn { font-size: 13px; font-family: 'DM Sans', sans-serif; padding: 5px 13px; border: 0.5px solid var(--border-hover); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background var(--transition), border-color var(--transition); }
@@ -68,8 +69,7 @@
     hr { border: none; border-top: 0.5px solid var(--border); margin: 2.5rem 0; }
     .post-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); gap: 1rem; }
     .post-nav a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); display: flex; align-items: center; gap: 0.4rem; }
-    .post-nav a:hover { color: var(--green); }
-    @media (max-width: 600px) { .post-title { font-size: 24px; } }
+    .post-nav a:hover { color: var(--green); } .post-title { font-size: 24px; }
 
     /* ── FIGURES ── */
     .figure {
@@ -98,8 +98,7 @@
     .gate-desc { font-size: 13px; color: var(--text-secondary); }
 
     /* ── FEATURE STORE GRID ── */
-    .fs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
-    @media (max-width: 520px) { .fs-grid { grid-template-columns: 1fr; } }
+    .fs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; } .fs-grid { grid-template-columns: 1fr; }
     .fs-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
     .fs-card-header { padding: 0.65rem 1rem; font-size: 13px; font-weight: 500; }
     .fs-card-header.green { background: var(--green); color: #fff; }
@@ -110,8 +109,7 @@
     .fs-latency { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-secondary); margin-top: 0.5rem; }
 
     /* ── CIRCUIT BREAKER ── */
-    .cb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.25rem 0; }
-    @media (max-width: 520px) { .cb-row { grid-template-columns: 1fr; } }
+    .cb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.25rem 0; } .cb-row { grid-template-columns: 1fr; }
     .cb-card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 1rem; text-align: center; }
     .cb-dot { width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 0.5rem; }
     .cb-dot.green { background: var(--green); }
@@ -119,373 +117,385 @@
     .cb-dot.amber { background: var(--amber); }
     .cb-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.3rem; }
     .cb-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
-  </style>
+  </style><style id="swiss-v1">
+/* swiss-v1: site design layer over the original post styles */
+body, body.dark {
+  --bg:#fff; --bg-secondary:#F2F3F5; --bg-card:#fff; --text-primary:#16191D; --text-secondary:#5C636D;
+  --border:#D9DCE1; --border-hover:#8D939B;
+  --green:#1C3D6E; --green-bg:#EEF2F8; --green-text:#1C3D6E;
+  --blue:#1C3D6E; --blue-bg:#EEF2F8; --blue-text:#1C3D6E;
+  --purple:#1C3D6E; --purple-bg:#EEF2F8; --purple-text:#1C3D6E;
+  --amber-bg:#FBF3E4; --red-bg:#FBEAEA;
+  --radius-sm:0; --radius-md:0; --radius-lg:0; --shadow-sm:none; --shadow-md:none;
+  font-family:var(--sans); background:#fff; color:var(--ink); transition:none;
+}
+.site { max-width:var(--max); margin:0 auto; padding:0 var(--gut) 72px; }
+.site > nav:first-of-type { display:none; }
+.post-header { padding:56px 0 30px; margin:0 0 8px; border-bottom:1px solid var(--ink); }
+.post-tag, .series-label { display:inline-block; background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important;
+  font-family:var(--sans) !important; font-size:14px !important; font-weight:500; color:var(--ink-2) !important; text-transform:none !important; letter-spacing:0 !important; }
+.series-nav-label { font-family:var(--sans); font-size:14px; color:var(--ink-2); text-transform:none; letter-spacing:0; margin-top:4px; }
+.post-title { font-family:var(--sans); font-size:clamp(32px, 4.4vw, 50px); font-weight:600; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); margin:12px 0 14px; max-width:20em; }
+.post-meta { font-family:var(--sans); font-size:14px; color:var(--ink-2); }
+.post-content { line-height:1.65; }
+.post-content > p, .post-content > ul > li, .post-content > ol > li { font-family:var(--serif); font-size:18px; line-height:1.65; color:var(--ink); }
+.post-content > p { margin:0 0 1em; }
+.post-content > ul, .post-content > ol { padding-left:22px; margin:0 0 1em; }
+.post-content > ul > li, .post-content > ol > li { margin:0 0 6px; }
+.post-content strong { color:var(--ink); font-weight:600; }
+.post-content a { color:var(--navy); text-decoration-color:var(--navy); }
+.post-content > h2 { font-family:var(--sans); font-size:26px; font-weight:600; letter-spacing:-0.02em; line-height:1.2; color:var(--ink);
+  margin:48px 0 14px; padding-top:18px; border-top:1px solid var(--ink); }
+.post-content > h3 { font-family:var(--sans); font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); margin:28px 0 8px; }
+.post-content > hr { display:none; }
+.post-content h2 .num { color:var(--ink-2); font-family:var(--sans); text-transform:none; letter-spacing:0; font-size:14px; }
+.step-label { font-family:var(--sans) !important; font-size:14px !important; font-weight:600; color:var(--ink) !important; text-transform:none !important; letter-spacing:0 !important; background:none !important; }
+.callout { border-radius:0 !important; }
+.post-nav { border-top:1px solid var(--ink) !important; font-family:var(--sans); }
+.post-nav a { color:var(--ink) !important; font-size:15px !important; }
+.post-nav a:hover { color:var(--navy) !important; }
+.site > div:not([class]) svg { max-width:100%; height:auto; }
+@media (min-width: 1000px) {
+  .site { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gut); align-content:start; }
+  .site > * { grid-column:4 / span 7; min-width:0; }
+  .site > .post-header { grid-column:1 / span 12; display:block; }
+  .site > .post-header > * { max-width:calc((100% - 11 * var(--gut)) / 12 * 9 + 8 * var(--gut)); }
+  .site > .post-content { grid-column:1 / span 10; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); column-gap:var(--gut); }
+  .post-content > * { grid-column:4 / span 7; min-width:0; }
+  .post-content > .step-label { grid-column:1 / span 3; margin:48px 0 0 !important; padding:18px 0 0 !important; border-top:1px solid var(--ink); align-self:start; }
+  .post-content > .step-label + h2 { margin-top:48px; }
+}
+@media (max-width: 999px) {
+  .site { padding:0 20px 56px; }
+  .post-content > .step-label { margin:44px 0 0 !important; padding:14px 0 0 !important; border-top:1px solid var(--ink); color:var(--ink-2) !important; font-weight:500; }
+  .post-content > .step-label + h2 { margin-top:6px; padding-top:0; border-top:0; }
+  .post-content > p, .post-content > ul > li, .post-content > ol > li { font-size:17px; }
+}
+</style>
 </head>
-<body>
-  <div class="site">
-    <nav>
-      <div class="nav-left">
-        <a class="nav-logo" href="../index.html">binhthanhlee.github.io</a>
-        <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
-          <span id="toggleIcon">🌙</span>
-          <span id="toggleLabel">Dark</span>
-        </button>
-      </div>
-      <a class="back-link" href="building-credit-score-models-in-digital-bank.html">← Series overview</a>
-    </nav>
-
-    <div class="post-header">
-      <span class="post-tag">MLOps · Part 6 of 7</span>
-      <div class="series-nav-label">Building and Monitoring a Credit Score Model</div>
-      <h1 class="post-title">Deploy Model</h1>
-      <div class="post-meta">Binh Thanh Le &nbsp;·&nbsp; 2026</div>
-    </div>
-
-    <div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
-      <svg width="100%" viewBox="0 0 700 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
-        <!-- Title -->
-        <text x="14" y="14" font-family="DM Mono,monospace" font-size="9" fill="var(--text-secondary)" letter-spacing="0.06em">CANARY TRAFFIC RAMP</text>
-        <!-- Baseline -->
-        <line x1="50" y1="100" x2="648" y2="100" stroke="var(--border)" stroke-width="0.8"/>
-        <!-- 50% guideline -->
-        <line x1="50" y1="45" x2="648" y2="45" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3"/>
-        <text x="44" y="48" text-anchor="end" font-family="DM Mono,monospace" font-size="8" fill="var(--text-secondary)">50%</text>
-        <!-- Bar 1: Wk 1 — 1% (h=7, y=93) x=58 -->
-        <rect x="58" y="93" width="76" height="7" rx="3" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.8"/>
-        <text x="96" y="89" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)">1%</text>
-        <text x="96" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">Wk 1</text>
-        <!-- Bar 2: Wk 2 — 5% (h=14, y=86) x=145 -->
-        <rect x="145" y="86" width="76" height="14" rx="3" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.8"/>
-        <text x="183" y="82" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)">5%</text>
-        <text x="183" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">Wk 2</text>
-        <!-- Bar 3: Wk 3 — 10% (h=22, y=78) x=232 -->
-        <rect x="232" y="78" width="76" height="22" rx="3" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.8"/>
-        <text x="270" y="74" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)">10%</text>
-        <text x="270" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">Wk 3</text>
-        <!-- Bar 4: Wk 4-5 — 25% (h=38, y=62) x=319 -->
-        <rect x="319" y="62" width="76" height="38" rx="3" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.8"/>
-        <text x="357" y="58" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)">25%</text>
-        <text x="357" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">Wk 4–5</text>
-        <!-- Bar 5: Wk 6 — 50% (h=55, y=45) x=406, amber -->
-        <rect x="406" y="45" width="76" height="55" rx="3" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="0.8"/>
-        <text x="444" y="41" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--amber-text)">50%</text>
-        <text x="444" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">Wk 6</text>
-        <!-- Bar 6: Wk 7-8 — 100% (h=76, y=24) x=493 -->
-        <rect x="493" y="24" width="76" height="76" rx="3" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.5"/>
-        <text x="531" y="20" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="var(--green-text)">100%</text>
-        <text x="531" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-secondary)">Wk 7–8</text>
-        <!-- Full rollout label -->
-        <text x="606" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--green-text)">Full</text>
-        <text x="606" y="70" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="var(--green-text)">rollout</text>
-      </svg>
-    </div>
-
-    <div class="post-content">
-
-      <p>The model has passed governance review and the business case has been signed off. Now comes the engineering work of making the credit score reliably available to every loan application processed by the bank's origination system. Deployment in banking is not a one-time event — it is a carefully staged rollout with defined checkpoints, fallback mechanisms, and a clear definition of what "done" means.</p>
-
-      <hr>
-
-      <div class="step-label">Readiness Gate</div>
-      <h2>Deployment Readiness Checklist</h2>
-
-      <p>Before any code touches production, five gates must be passed:</p>
-
-      <ul class="gate-list">
-        <li class="gate-item">
-          <div class="gate-check">✓</div>
-          <div>
-            <div class="gate-title">Model governance sign-off</div>
-            <div class="gate-desc">Risk committee approval document filed and dated.</div>
-          </div>
-        </li>
-        <li class="gate-item">
-          <div class="gate-check">✓</div>
-          <div>
-            <div class="gate-title">Business case approved</div>
-            <div class="gate-desc">Net expected value estimated (Part 5) and signed by finance.</div>
-          </div>
-        </li>
-        <li class="gate-item">
-          <div class="gate-check">✓</div>
-          <div>
-            <div class="gate-title">Audit report complete</div>
-            <div class="gate-desc">KS, Gini, PSI, subgroup tests all passing; no open exceptions.</div>
-          </div>
-        </li>
-        <li class="gate-item">
-          <div class="gate-check">✓</div>
-          <div>
-            <div class="gate-title">Pipeline serialization test</div>
-            <div class="gate-desc">Identical predictions in clean environment verified on test data.</div>
-          </div>
-        </li>
-        <li class="gate-item">
-          <div class="gate-check">✓</div>
-          <div>
-            <div class="gate-title">Rollback plan documented</div>
-            <div class="gate-desc">Old model kept warm; trigger conditions and thresholds defined.</div>
-          </div>
-        </li>
-      </ul>
-
-      <hr>
-
-      <div class="step-label">Packaging</div>
-      <h2>Packaging and Serving the Model</h2>
-
-      <h3>Model serialization</h3>
-      <ul>
-        <li>Serialize the scikit-learn pipeline (preprocessing + model) using <code>joblib</code> or <code>pickle</code>; use <code>ONNX</code> format for cross-environment portability.</li>
-        <li>Store the serialized artifact in the model registry with a version tag, never on a local filesystem where it can be silently overwritten.</li>
-        <li>Load the artifact in a clean environment (no shared state with training) and verify identical predictions on a fixed test set — this catches library version mismatches.</li>
-        <li>A model serialized with scikit-learn 1.2 may behave differently under 1.4 if preprocessing behavior changed; test across dependency versions.</li>
-      </ul>
-
-      <h3>Serving architecture</h3>
-      <ul>
-        <li><strong>REST API.</strong> Expose a scoring endpoint that accepts raw applicant features (application form + bureau pull) and returns probability of default, credit score band, and recommended decision (approve/decline/refer).</li>
-        <li><strong>Docker containerization.</strong> Package the service with all dependencies pinned; deploy on Kubernetes (or equivalent orchestration) for horizontal scaling during peak periods.</li>
-        <li><strong>SLA target.</strong> Response time must be within the loan origination system SLA — typically 500ms to 2 seconds including the upstream bureau call.</li>
-        <li><strong>Peak load.</strong> Vietnamese retail banking sees 3–5x spike in application volume during month-end salary periods; sizing must account for this seasonality.</li>
-      </ul>
-
-      <h3>Feature store integration</h3>
-
-      <div class="fs-grid">
-        <div class="fs-card">
-          <div class="fs-card-header green">Online Features</div>
-          <div class="fs-card-body">
-            <ul>
-              <li>Real-time lookup of applicant bureau score (fresh pull)</li>
-              <li>Application form fields submitted by user</li>
-              <li>Device fingerprint / risk signals</li>
-            </ul>
-            <div class="fs-latency">Latency: &lt; 50ms</div>
-          </div>
-        </div>
-        <div class="fs-card">
-          <div class="fs-card-header amber">Offline Features</div>
-          <div class="fs-card-body">
-            <ul>
-              <li>Pre-computed aggregates (avg balance last 3m)</li>
-              <li>Missed payments in last 6 months</li>
-              <li>Transaction count in last 30 days</li>
-            </ul>
-            <div class="fs-latency">Refresh: nightly batch</div>
-          </div>
-        </div>
-      </div>
-
-      <p>Features requiring historical aggregation (e.g., average balance over 3 months, missed payment count) are read from the feature store rather than recomputed on the fly. The feature store pre-computes and caches values on a defined refresh schedule. The serving code must handle stale or missing values with a defined fallback: either use a conservative default, or escalate for manual underwriting.</p>
-
-      <hr>
-
-      <div class="step-label">Latency Budget</div>
-      <h2>Load Testing and Latency Budgets</h2>
-
-      <p>The 500ms SLA is distributed across the service stack:</p>
-
-      <div class="figure">
-        <svg width="100%" viewBox="0 0 520 100" xmlns="http://www.w3.org/2000/svg" style="max-width: 520px; display: block; margin: 0 auto;">
-          <!-- Background -->
-          <rect x="10" y="20" width="500" height="50" rx="4" fill="var(--bg-secondary)" stroke="var(--border)" stroke-width="0.5"/>
-
-          <!-- Bureau API: 200ms (40%, amber) -->
-          <rect x="10" y="20" width="200" height="50" rx="4" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="0.5"/>
-          <text x="110" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="var(--amber-text)" font-weight="500">Bureau API</text>
-          <text x="110" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--amber-text)">200ms</text>
-
-          <!-- Feature store: 80ms (16%, blue) -->
-          <rect x="210" y="20" width="80" height="50" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.5"/>
-          <text x="250" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#1E40AF" font-weight="500">Feat Store</text>
-          <text x="250" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#1E40AF">80ms</text>
-
-          <!-- Inference: 30ms (6%, green) -->
-          <rect x="290" y="20" width="30" height="50" rx="4" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="305" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--green-text)" font-weight="500">Infer</text>
-          <text x="305" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--green-text)">30ms</text>
-
-          <!-- Pre/post processing: 50ms (10%, gray) -->
-          <rect x="320" y="20" width="50" height="50" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="0.5"/>
-          <text x="345" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#6B7280" font-weight="500">Pre/Post</text>
-          <text x="345" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#6B7280">50ms</text>
-
-          <!-- Network: 40ms (8%, light gray) -->
-          <rect x="370" y="20" width="40" height="50" rx="4" fill="#FAFAFA" stroke="#E5E7EB" stroke-width="0.5"/>
-          <text x="390" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#9CA3AF" font-weight="500">Net</text>
-          <text x="390" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#9CA3AF">40ms</text>
-
-          <!-- Buffer: 100ms (20%, dashed) -->
-          <rect x="410" y="20" width="100" height="50" rx="4" fill="none" stroke="#6B7280" stroke-width="1" stroke-dasharray="3,2"/>
-          <text x="460" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#6B7280" font-weight="500">Buffer</text>
-          <text x="460" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#6B7280">100ms</text>
-
-          <!-- Total label -->
-          <text x="10" y="95" font-family="DM Mono, monospace" font-size="11" fill="var(--text-secondary)" font-weight="500">Total SLA: 500ms</text>
-        </svg>
-        <div class="figure-caption">Fig 2 — Latency budget breakdown: bureau API dominates, feature store and inference are fast, buffer absorbs variance.</div>
-      </div>
-
-      <ul>
-        <li>Load test the scoring service at 2× expected peak traffic; define SLAs: P95 &lt; 500ms, P99 &lt; 1 second.</li>
-        <li>If targets are not met, identify the bottleneck: model inference (unlikely), feature store lookup, or bureau API call. Each has a different fix.</li>
-        <li>Instrument monitoring for all latency buckets; alert when any percentile approaches the SLA bound.</li>
-        <li>Run failure mode testing: what happens when the feature store is down, slow, or returns partial data?</li>
-      </ul>
-
-      <hr>
-
-      <div class="step-label">Rollout Strategy</div>
-      <h2>Staged Rollout</h2>
-
-      <h3>Shadow mode</h3>
-      <ul>
-        <li>Run the new model in parallel with the existing system for 2–4 weeks; process every application with both but log the new model's decisions without acting on them.</li>
-        <li>Answer critical questions: Are scores within expected distribution? Do any applicants fail to get a score (feature unavailability, edge cases)? How often does the new model agree with the old?</li>
-        <li>Review shadow mode data daily for the first week, then weekly; investigate anomalies (spikes in null scores, unexpected distribution shifts, product-specific disagreements) before advancing.</li>
-        <li>Advancement criteria: score distribution matches validation, null rate &lt; 0.1%, disagreement rate explainable by model differences alone.</li>
-      </ul>
-
-      <h3>Canary release</h3>
-
-      <div class="figure">
-        <svg width="100%" viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg" style="max-width: 520px; display: block; margin: 0 auto;">
-          <!-- Y-axis label -->
-          <text x="5" y="25" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">Traffic</text>
-          <text x="5" y="110" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">%</text>
-
-          <!-- X-axis -->
-          <line x1="30" y1="120" x2="510" y2="120" stroke="var(--border)" stroke-width="0.5"/>
-
-          <!-- Week labels -->
-          <text x="50" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W1</text>
-          <text x="100" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W2</text>
-          <text x="150" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W3</text>
-          <text x="200" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W4</text>
-          <text x="250" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W5</text>
-          <text x="300" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W6</text>
-          <text x="350" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W7</text>
-          <text x="400" y="135" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">W8+</text>
-
-          <!-- Week 1-4: Shadow (0% live, gray bar) -->
-          <rect x="35" y="110" width="170" height="8" fill="#D1D5DB" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="120" y="103" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)" font-weight="500">Shadow (0%)</text>
-
-          <!-- Week 5: 5% canary -->
-          <rect x="235" y="107" width="8" height="11" fill="var(--green)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="235" y="103" font-family="DM Mono, monospace" font-size="8" fill="var(--green)" font-weight="500">5%</text>
-
-          <!-- Week 6: 25% canary -->
-          <rect x="285" y="93" width="30" height="25" fill="var(--green)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="300" y="88" font-family="DM Mono, monospace" font-size="8" fill="var(--green)" font-weight="500">25%</text>
-
-          <!-- Week 7: 50% canary -->
-          <rect x="335" y="60" width="60" height="58" fill="var(--green)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="365" y="53" font-family="DM Mono, monospace" font-size="8" fill="var(--green)" font-weight="500">50%</text>
-
-          <!-- Week 8+: 100% cutover -->
-          <rect x="385" y="20" width="120" height="98" fill="var(--green)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="445" y="13" font-family="DM Mono, monospace" font-size="9" fill="var(--green)" font-weight="500">100%</text>
-
-          <!-- Title -->
-          <text x="10" y="15" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">CANARY RELEASE — TRAFFIC RAMP (8 WEEKS)</text>
-        </svg>
-        <div class="figure-caption">Fig 3 — Canary release: traffic allocates 0% live (shadow) → 5% → 25% → 50% → 100% full cutover over 8 weeks.</div>
-      </div>
-
-      <ul>
-        <li>Route a small fraction of live traffic (5–10%) to the new model; remaining traffic uses the existing system.</li>
-        <li>Monitor approval rates and score distributions for the canary segment against the control segment for 2–4 weeks; expand if metrics are within expected bounds and service is stable under load.</li>
-        <li>Progressive expansion: 10% → 25% → 50% → 100%; each stage lasts 1–2 weeks depending on data volumes and metric stability.</li>
-      </ul>
-
-      <h3>Full cutover and rollback</h3>
-      <ul>
-        <li>Switch 100% of traffic to the new model; keep the old model warm (not decommissioned) for a defined rollback window — typically 2 weeks.</li>
-        <li>If a critical issue emerges (e.g., systematic bias for a specific applicant segment not caught during audit), re-route traffic to the old model immediately without requiring a new deployment.</li>
-        <li>Pre-define rollback triggers: specific metric thresholds, incident severity levels, and approval thresholds. Make the rollback decision in advance, not under pressure after an incident.</li>
-      </ul>
-
-      <div class="callout">
-        <p>In banking, the rollback decision should be pre-agreed: define, before the cutover, the specific conditions (metric thresholds, incident severity levels) that trigger an automatic rollback vs. a manual investigation. A rollback decision made under pressure after an incident is rarely made well. Making it in advance removes the uncertainty.</p>
-      </div>
-
-      <hr>
-
-      <div class="step-label">Reliability</div>
-      <h2>Circuit Breaker and Fallback Modes</h2>
-
-      <p>The scoring service must gracefully degrade when external dependencies fail:</p>
-
-      <div class="cb-row">
-        <div class="cb-card">
-          <div class="cb-dot green"></div>
-          <div class="cb-title">Closed (Normal)</div>
-          <div class="cb-desc">All dependencies healthy; requests flow normally. Bureau API responding, feature store online.</div>
-        </div>
-        <div class="cb-card">
-          <div class="cb-dot red"></div>
-          <div class="cb-title">Open (Bureau Down)</div>
-          <div class="cb-desc">Bureau API unavailable; fallback to application-data-only score. Lower accuracy but operational.</div>
-        </div>
-        <div class="cb-card">
-          <div class="cb-dot amber"></div>
-          <div class="cb-title">Half-Open (Recovery)</div>
-          <div class="cb-desc">Testing if bureau is back; periodically retry with limited traffic until confirmed healthy.</div>
-        </div>
-      </div>
-
-      <ul>
-        <li>Define circuit breaker thresholds: if bureau API fails 5 times in 10 requests, trip the circuit and switch to fallback score.</li>
-        <li>The fallback behavior (application-data-only score) must be tested under simulated outage conditions and approved by the risk team, since it may have a different accuracy profile.</li>
-        <li>Document the fallback accuracy impact: "Fallback score has 8% lower AUC but 99.99% availability vs. full model at 97% AUC and 99.5% availability."</li>
-      </ul>
-
-      <!-- Keep the original staged rollout SVG exactly as-is -->
-      <h3>Staged rollout overview</h3>
-
-      <div class="figure">
-        <svg width="100%" viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg" style="max-width:540px; display:block; margin:0 auto;">
-          <text x="10" y="14" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)" font-weight="500">STAGED ROLLOUT — TRAFFIC ALLOCATION OVER TIME</text>
-          <!-- Shadow phase -->
-          <rect x="10" y="24" width="140" height="50" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="80" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--text-primary)" font-weight="500">Shadow</text>
-          <text x="80" y="60" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--text-secondary)">0% live traffic</text>
-          <text x="80" y="73" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--text-secondary)">Wk 1–4 · observe only</text>
-          <!-- Canary phase -->
-          <rect x="170" y="24" width="140" height="50" rx="6" fill="var(--green-bg)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="240" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="var(--green-text)" font-weight="500">Canary</text>
-          <text x="240" y="60" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="var(--green-text)">5% → 25% → 50%</text>
-          <text x="240" y="73" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="var(--green-text)">Wk 5–8 · compare vs ctrl</text>
-          <!-- Full cutover -->
-          <rect x="330" y="24" width="140" height="50" rx="6" fill="var(--green)" stroke="var(--green)" stroke-width="0.5"/>
-          <text x="400" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#fff" font-weight="500">Full Cutover</text>
-          <text x="400" y="60" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#fff">100% traffic</text>
-          <text x="400" y="73" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="rgba(255,255,255,0.8)">Wk 9+ · rollback ready</text>
-          <!-- Arrows -->
-          <line x1="152" y1="49" x2="168" y2="49" stroke="var(--border-hover)" stroke-width="1.5" marker-end="url(#arr)"/>
-          <line x1="312" y1="49" x2="328" y2="49" stroke="var(--border-hover)" stroke-width="1.5"/>
-          <polygon points="322,44 330,49 322,54" fill="var(--border-hover)"/>
-          <polygon points="162,44 170,49 162,54" fill="var(--border-hover)"/>
-          <!-- Rollback arrow -->
-          <path d="M480,78 Q480,100 400,100 Q240,100 80,100 Q30,100 20,78" stroke="#EF4444" stroke-width="1" fill="none" stroke-dasharray="4,3" opacity="0.6"/>
-          <polygon points="16,73 20,82 24,73" fill="#EF4444" opacity="0.6"/>
-          <text x="270" y="115" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#EF4444" opacity="0.7">rollback path (2-week window)</text>
-        </svg>
-        <div class="figure-caption">Fig 1 — Staged rollout: shadow (observe only) → canary (partial traffic) → full cutover with a rollback path kept warm.</div>
-      </div>
-
-    </div>
-
-    <div class="post-nav">
-      <a href="credit-score-p5-business-impact.html">← Part 5: Business Impact</a>
-      <a href="credit-score-p7-monitoring.html">Part 7: Monitor Model →</a>
-    </div>
-
-  </div>
-
-  <script>
+<body><header class="bar">
+<div class="wrap">
+<a class="brand" href="../">Binh Thanh Le</a>
+<nav aria-label="Main"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/">Projects</a><a aria-current="page" href="../writing/">Writing</a><a href="../cv/">CV</a></nav>
+</div>
+</header>
+<div class="site">
+<nav>
+<div class="nav-left">
+<a class="nav-logo" href="../index.html">binhthanhlee.github.io</a>
+<button class="toggle-btn" id="toggleBtn" onclick="toggleDark()">
+<span id="toggleIcon">🌙</span>
+<span id="toggleLabel">Dark</span>
+</button>
+</div>
+<a class="back-link" href="building-credit-score-models-in-digital-bank.html">← Series overview</a>
+</nav>
+<div class="post-header">
+<span class="post-tag">MLOps · Part 6 of 7</span>
+<div class="series-nav-label">Building and Monitoring a Credit Score Model</div>
+<h1 class="post-title">Deploy Model</h1>
+<div class="post-meta">Binh Thanh Le  ·  2026</div>
+</div>
+<div style="background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:3rem;">
+<svg fill="none" style="display:block;" viewbox="0 0 700 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Title -->
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.06em" x="14" y="14">CANARY TRAFFIC RAMP</text>
+<!-- Baseline -->
+<line stroke="var(--border)" stroke-width="0.8" x1="50" x2="648" y1="100" y2="100"></line>
+<!-- 50% guideline -->
+<line stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.5" x1="50" x2="648" y1="45" y2="45"></line>
+<text fill="var(--text-secondary)" font-family="DM Mono,monospace" font-size="8" text-anchor="end" x="44" y="48">50%</text>
+<!-- Bar 1: Wk 1 — 1% (h=7, y=93) x=58 -->
+<rect fill="var(--green-bg)" height="7" rx="3" stroke="var(--green)" stroke-width="0.8" width="76" x="58" y="93"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="96" y="89">1%</text>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="10" text-anchor="middle" x="96" y="114">Wk 1</text>
+<!-- Bar 2: Wk 2 — 5% (h=14, y=86) x=145 -->
+<rect fill="var(--green-bg)" height="14" rx="3" stroke="var(--green)" stroke-width="0.8" width="76" x="145" y="86"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="183" y="82">5%</text>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="10" text-anchor="middle" x="183" y="114">Wk 2</text>
+<!-- Bar 3: Wk 3 — 10% (h=22, y=78) x=232 -->
+<rect fill="var(--green-bg)" height="22" rx="3" stroke="var(--green)" stroke-width="0.8" width="76" x="232" y="78"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="270" y="74">10%</text>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="10" text-anchor="middle" x="270" y="114">Wk 3</text>
+<!-- Bar 4: Wk 4-5 — 25% (h=38, y=62) x=319 -->
+<rect fill="var(--green-bg)" height="38" rx="3" stroke="var(--green)" stroke-width="0.8" width="76" x="319" y="62"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="357" y="58">25%</text>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="10" text-anchor="middle" x="357" y="114">Wk 4–5</text>
+<!-- Bar 5: Wk 6 — 50% (h=55, y=45) x=406, amber -->
+<rect fill="var(--amber-bg)" height="55" rx="3" stroke="var(--amber)" stroke-width="0.8" width="76" x="406" y="45"></rect>
+<text fill="var(--amber-text)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="444" y="41">50%</text>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="10" text-anchor="middle" x="444" y="114">Wk 6</text>
+<!-- Bar 6: Wk 7-8 — 100% (h=76, y=24) x=493 -->
+<rect fill="var(--green-bg)" height="76" rx="3" stroke="var(--green)" stroke-width="1.5" width="76" x="493" y="24"></rect>
+<text fill="var(--green-text)" font-family="DM Mono,monospace" font-size="9" text-anchor="middle" x="531" y="20">100%</text>
+<text fill="var(--text-secondary)" font-family="DM Sans,sans-serif" font-size="10" text-anchor="middle" x="531" y="114">Wk 7–8</text>
+<!-- Full rollout label -->
+<text fill="var(--green-text)" font-family="DM Sans,sans-serif" font-size="11" text-anchor="middle" x="606" y="56">Full</text>
+<text fill="var(--green-text)" font-family="DM Sans,sans-serif" font-size="11" text-anchor="middle" x="606" y="70">rollout</text>
+</svg>
+</div>
+<div class="post-content">
+<p>The model has passed governance review and the business case has been signed off. Now comes the engineering work of making the credit score reliably available to every loan application processed by the bank's origination system. Deployment in banking is not a one-time event — it is a carefully staged rollout with defined checkpoints, fallback mechanisms, and a clear definition of what "done" means.</p>
+<hr/>
+<div class="step-label">Readiness Gate</div>
+<h2>Deployment Readiness Checklist</h2>
+<p>Before any code touches production, five gates must be passed:</p>
+<ul class="gate-list">
+<li class="gate-item">
+<div class="gate-check">✓</div>
+<div>
+<div class="gate-title">Model governance sign-off</div>
+<div class="gate-desc">Risk committee approval document filed and dated.</div>
+</div>
+</li>
+<li class="gate-item">
+<div class="gate-check">✓</div>
+<div>
+<div class="gate-title">Business case approved</div>
+<div class="gate-desc">Net expected value estimated (Part 5) and signed by finance.</div>
+</div>
+</li>
+<li class="gate-item">
+<div class="gate-check">✓</div>
+<div>
+<div class="gate-title">Audit report complete</div>
+<div class="gate-desc">KS, Gini, PSI, subgroup tests all passing; no open exceptions.</div>
+</div>
+</li>
+<li class="gate-item">
+<div class="gate-check">✓</div>
+<div>
+<div class="gate-title">Pipeline serialization test</div>
+<div class="gate-desc">Identical predictions in clean environment verified on test data.</div>
+</div>
+</li>
+<li class="gate-item">
+<div class="gate-check">✓</div>
+<div>
+<div class="gate-title">Rollback plan documented</div>
+<div class="gate-desc">Old model kept warm; trigger conditions and thresholds defined.</div>
+</div>
+</li>
+</ul>
+<hr/>
+<div class="step-label">Packaging</div>
+<h2>Packaging and Serving the Model</h2>
+<h3>Model serialization</h3>
+<ul>
+<li>Serialize the scikit-learn pipeline (preprocessing + model) using <code>joblib</code> or <code>pickle</code>; use <code>ONNX</code> format for cross-environment portability.</li>
+<li>Store the serialized artifact in the model registry with a version tag, never on a local filesystem where it can be silently overwritten.</li>
+<li>Load the artifact in a clean environment (no shared state with training) and verify identical predictions on a fixed test set — this catches library version mismatches.</li>
+<li>A model serialized with scikit-learn 1.2 may behave differently under 1.4 if preprocessing behavior changed; test across dependency versions.</li>
+</ul>
+<h3>Serving architecture</h3>
+<ul>
+<li><strong>REST API.</strong> Expose a scoring endpoint that accepts raw applicant features (application form + bureau pull) and returns probability of default, credit score band, and recommended decision (approve/decline/refer).</li>
+<li><strong>Docker containerization.</strong> Package the service with all dependencies pinned; deploy on Kubernetes (or equivalent orchestration) for horizontal scaling during peak periods.</li>
+<li><strong>SLA target.</strong> Response time must be within the loan origination system SLA — typically 500ms to 2 seconds including the upstream bureau call.</li>
+<li><strong>Peak load.</strong> Vietnamese retail banking sees 3–5x spike in application volume during month-end salary periods; sizing must account for this seasonality.</li>
+</ul>
+<h3>Feature store integration</h3>
+<div class="fs-grid">
+<div class="fs-card">
+<div class="fs-card-header green">Online Features</div>
+<div class="fs-card-body">
+<ul>
+<li>Real-time lookup of applicant bureau score (fresh pull)</li>
+<li>Application form fields submitted by user</li>
+<li>Device fingerprint / risk signals</li>
+</ul>
+<div class="fs-latency">Latency: &lt; 50ms</div>
+</div>
+</div>
+<div class="fs-card">
+<div class="fs-card-header amber">Offline Features</div>
+<div class="fs-card-body">
+<ul>
+<li>Pre-computed aggregates (avg balance last 3m)</li>
+<li>Missed payments in last 6 months</li>
+<li>Transaction count in last 30 days</li>
+</ul>
+<div class="fs-latency">Refresh: nightly batch</div>
+</div>
+</div>
+</div>
+<p>Features requiring historical aggregation (e.g., average balance over 3 months, missed payment count) are read from the feature store rather than recomputed on the fly. The feature store pre-computes and caches values on a defined refresh schedule. The serving code must handle stale or missing values with a defined fallback: either use a conservative default, or escalate for manual underwriting.</p>
+<hr/>
+<div class="step-label">Latency Budget</div>
+<h2>Load Testing and Latency Budgets</h2>
+<p>The 500ms SLA is distributed across the service stack:</p>
+<div class="figure">
+<svg style="max-width: 520px; display: block; margin: 0 auto;" viewbox="0 0 520 100" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Background -->
+<rect fill="var(--bg-secondary)" height="50" rx="4" stroke="var(--border)" stroke-width="0.5" width="500" x="10" y="20"></rect>
+<!-- Bureau API: 200ms (40%, amber) -->
+<rect fill="var(--amber-bg)" height="50" rx="4" stroke="var(--amber)" stroke-width="0.5" width="200" x="10" y="20"></rect>
+<text fill="var(--amber-text)" font-family="DM Mono, monospace" font-size="11" font-weight="500" text-anchor="middle" x="110" y="52">Bureau API</text>
+<text fill="var(--amber-text)" font-family="DM Mono, monospace" font-size="10" text-anchor="middle" x="110" y="62">200ms</text>
+<!-- Feature store: 80ms (16%, blue) -->
+<rect fill="#DBEAFE" height="50" rx="4" stroke="#1C3D6E" stroke-width="0.5" width="80" x="210" y="20"></rect>
+<text fill="#1E40AF" font-family="DM Mono, monospace" font-size="10" font-weight="500" text-anchor="middle" x="250" y="52">Feat Store</text>
+<text fill="#1E40AF" font-family="DM Mono, monospace" font-size="10" text-anchor="middle" x="250" y="62">80ms</text>
+<!-- Inference: 30ms (6%, green) -->
+<rect fill="var(--green-bg)" height="50" rx="4" stroke="var(--green)" stroke-width="0.5" width="30" x="290" y="20"></rect>
+<text fill="var(--green-text)" font-family="DM Mono, monospace" font-size="9" font-weight="500" text-anchor="middle" x="305" y="52">Infer</text>
+<text fill="var(--green-text)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="305" y="62">30ms</text>
+<!-- Pre/post processing: 50ms (10%, gray) -->
+<rect fill="#F3F4F6" height="50" rx="4" stroke="#D1D5DB" stroke-width="0.5" width="50" x="320" y="20"></rect>
+<text fill="#6B7280" font-family="DM Mono, monospace" font-size="9" font-weight="500" text-anchor="middle" x="345" y="52">Pre/Post</text>
+<text fill="#6B7280" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="345" y="62">50ms</text>
+<!-- Network: 40ms (8%, light gray) -->
+<rect fill="#FAFAFA" height="50" rx="4" stroke="#E5E7EB" stroke-width="0.5" width="40" x="370" y="20"></rect>
+<text fill="#9CA3AF" font-family="DM Mono, monospace" font-size="9" font-weight="500" text-anchor="middle" x="390" y="52">Net</text>
+<text fill="#9CA3AF" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="390" y="62">40ms</text>
+<!-- Buffer: 100ms (20%, dashed) -->
+<rect fill="none" height="50" rx="4" stroke="#6B7280" stroke-dasharray="3,2" stroke-width="1" width="100" x="410" y="20"></rect>
+<text fill="#6B7280" font-family="DM Mono, monospace" font-size="10" font-weight="500" text-anchor="middle" x="460" y="52">Buffer</text>
+<text fill="#6B7280" font-family="DM Mono, monospace" font-size="10" text-anchor="middle" x="460" y="62">100ms</text>
+<!-- Total label -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="11" font-weight="500" x="10" y="95">Total SLA: 500ms</text>
+</svg>
+<div class="figure-caption">Fig 2 — Latency budget breakdown: bureau API dominates, feature store and inference are fast, buffer absorbs variance.</div>
+</div>
+<ul>
+<li>Load test the scoring service at 2× expected peak traffic; define SLAs: P95 &lt; 500ms, P99 &lt; 1 second.</li>
+<li>If targets are not met, identify the bottleneck: model inference (unlikely), feature store lookup, or bureau API call. Each has a different fix.</li>
+<li>Instrument monitoring for all latency buckets; alert when any percentile approaches the SLA bound.</li>
+<li>Run failure mode testing: what happens when the feature store is down, slow, or returns partial data?</li>
+</ul>
+<hr/>
+<div class="step-label">Rollout Strategy</div>
+<h2>Staged Rollout</h2>
+<h3>Shadow mode</h3>
+<ul>
+<li>Run the new model in parallel with the existing system for 2–4 weeks; process every application with both but log the new model's decisions without acting on them.</li>
+<li>Answer critical questions: Are scores within expected distribution? Do any applicants fail to get a score (feature unavailability, edge cases)? How often does the new model agree with the old?</li>
+<li>Review shadow mode data daily for the first week, then weekly; investigate anomalies (spikes in null scores, unexpected distribution shifts, product-specific disagreements) before advancing.</li>
+<li>Advancement criteria: score distribution matches validation, null rate &lt; 0.1%, disagreement rate explainable by model differences alone.</li>
+</ul>
+<h3>Canary release</h3>
+<div class="figure">
+<svg style="max-width: 520px; display: block; margin: 0 auto;" viewbox="0 0 520 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Y-axis label -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="5" y="25">Traffic</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="5" y="110">%</text>
+<!-- X-axis -->
+<line stroke="var(--border)" stroke-width="0.5" x1="30" x2="510" y1="120" y2="120"></line>
+<!-- Week labels -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="50" y="135">W1</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="100" y="135">W2</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="150" y="135">W3</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="200" y="135">W4</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="250" y="135">W5</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="300" y="135">W6</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="350" y="135">W7</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="400" y="135">W8+</text>
+<!-- Week 1-4: Shadow (0% live, gray bar) -->
+<rect fill="#D1D5DB" height="8" stroke="var(--border)" stroke-width="0.5" width="170" x="35" y="110"></rect>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" font-weight="500" x="120" y="103">Shadow (0%)</text>
+<!-- Week 5: 5% canary -->
+<rect fill="var(--green)" height="11" stroke="var(--green)" stroke-width="0.5" width="8" x="235" y="107"></rect>
+<text fill="var(--green)" font-family="DM Mono, monospace" font-size="8" font-weight="500" x="235" y="103">5%</text>
+<!-- Week 6: 25% canary -->
+<rect fill="var(--green)" height="25" stroke="var(--green)" stroke-width="0.5" width="30" x="285" y="93"></rect>
+<text fill="var(--green)" font-family="DM Mono, monospace" font-size="8" font-weight="500" x="300" y="88">25%</text>
+<!-- Week 7: 50% canary -->
+<rect fill="var(--green)" height="58" stroke="var(--green)" stroke-width="0.5" width="60" x="335" y="60"></rect>
+<text fill="var(--green)" font-family="DM Mono, monospace" font-size="8" font-weight="500" x="365" y="53">50%</text>
+<!-- Week 8+: 100% cutover -->
+<rect fill="var(--green)" height="98" stroke="var(--green)" stroke-width="0.5" width="120" x="385" y="20"></rect>
+<text fill="var(--green)" font-family="DM Mono, monospace" font-size="9" font-weight="500" x="445" y="13">100%</text>
+<!-- Title -->
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="10" y="15">CANARY RELEASE — TRAFFIC RAMP (8 WEEKS)</text>
+</svg>
+<div class="figure-caption">Fig 3 — Canary release: traffic allocates 0% live (shadow) → 5% → 25% → 50% → 100% full cutover over 8 weeks.</div>
+</div>
+<ul>
+<li>Route a small fraction of live traffic (5–10%) to the new model; remaining traffic uses the existing system.</li>
+<li>Monitor approval rates and score distributions for the canary segment against the control segment for 2–4 weeks; expand if metrics are within expected bounds and service is stable under load.</li>
+<li>Progressive expansion: 10% → 25% → 50% → 100%; each stage lasts 1–2 weeks depending on data volumes and metric stability.</li>
+</ul>
+<h3>Full cutover and rollback</h3>
+<ul>
+<li>Switch 100% of traffic to the new model; keep the old model warm (not decommissioned) for a defined rollback window — typically 2 weeks.</li>
+<li>If a critical issue emerges (e.g., systematic bias for a specific applicant segment not caught during audit), re-route traffic to the old model immediately without requiring a new deployment.</li>
+<li>Pre-define rollback triggers: specific metric thresholds, incident severity levels, and approval thresholds. Make the rollback decision in advance, not under pressure after an incident.</li>
+</ul>
+<div class="callout">
+<p>In banking, the rollback decision should be pre-agreed: define, before the cutover, the specific conditions (metric thresholds, incident severity levels) that trigger an automatic rollback vs. a manual investigation. A rollback decision made under pressure after an incident is rarely made well. Making it in advance removes the uncertainty.</p>
+</div>
+<hr/>
+<div class="step-label">Reliability</div>
+<h2>Circuit Breaker and Fallback Modes</h2>
+<p>The scoring service must gracefully degrade when external dependencies fail:</p>
+<div class="cb-row">
+<div class="cb-card">
+<div class="cb-dot green"></div>
+<div class="cb-title">Closed (Normal)</div>
+<div class="cb-desc">All dependencies healthy; requests flow normally. Bureau API responding, feature store online.</div>
+</div>
+<div class="cb-card">
+<div class="cb-dot red"></div>
+<div class="cb-title">Open (Bureau Down)</div>
+<div class="cb-desc">Bureau API unavailable; fallback to application-data-only score. Lower accuracy but operational.</div>
+</div>
+<div class="cb-card">
+<div class="cb-dot amber"></div>
+<div class="cb-title">Half-Open (Recovery)</div>
+<div class="cb-desc">Testing if bureau is back; periodically retry with limited traffic until confirmed healthy.</div>
+</div>
+</div>
+<ul>
+<li>Define circuit breaker thresholds: if bureau API fails 5 times in 10 requests, trip the circuit and switch to fallback score.</li>
+<li>The fallback behavior (application-data-only score) must be tested under simulated outage conditions and approved by the risk team, since it may have a different accuracy profile.</li>
+<li>Document the fallback accuracy impact: "Fallback score has 8% lower AUC but 99.99% availability vs. full model at 97% AUC and 99.5% availability."</li>
+</ul>
+<!-- Keep the original staged rollout SVG exactly as-is -->
+<h3>Staged rollout overview</h3>
+<div class="figure">
+<svg style="max-width:540px; display:block; margin:0 auto;" viewbox="0 0 540 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" font-weight="500" x="10" y="14">STAGED ROLLOUT — TRAFFIC ALLOCATION OVER TIME</text>
+<!-- Shadow phase -->
+<rect fill="var(--bg-card)" height="50" rx="6" stroke="var(--border)" stroke-width="0.5" width="140" x="10" y="24"></rect>
+<text fill="var(--text-primary)" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="80" y="44">Shadow</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="10" text-anchor="middle" x="80" y="60">0% live traffic</text>
+<text fill="var(--text-secondary)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="80" y="73">Wk 1–4 · observe only</text>
+<!-- Canary phase -->
+<rect fill="var(--green-bg)" height="50" rx="6" stroke="var(--green)" stroke-width="0.5" width="140" x="170" y="24"></rect>
+<text fill="var(--green-text)" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="240" y="44">Canary</text>
+<text fill="var(--green-text)" font-family="DM Mono, monospace" font-size="10" text-anchor="middle" x="240" y="60">5% → 25% → 50%</text>
+<text fill="var(--green-text)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="240" y="73">Wk 5–8 · compare vs ctrl</text>
+<!-- Full cutover -->
+<rect fill="var(--green)" height="50" rx="6" stroke="var(--green)" stroke-width="0.5" width="140" x="330" y="24"></rect>
+<text fill="#fff" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" text-anchor="middle" x="400" y="44">Full Cutover</text>
+<text fill="#fff" font-family="DM Mono, monospace" font-size="10" text-anchor="middle" x="400" y="60">100% traffic</text>
+<text fill="rgba(255,255,255,0.8)" font-family="DM Mono, monospace" font-size="9" text-anchor="middle" x="400" y="73">Wk 9+ · rollback ready</text>
+<!-- Arrows -->
+<line marker-end="url(#arr)" stroke="var(--border-hover)" stroke-width="1.5" x1="152" x2="168" y1="49" y2="49"></line>
+<line stroke="var(--border-hover)" stroke-width="1.5" x1="312" x2="328" y1="49" y2="49"></line>
+<polygon fill="var(--border-hover)" points="322,44 330,49 322,54"></polygon>
+<polygon fill="var(--border-hover)" points="162,44 170,49 162,54"></polygon>
+<!-- Rollback arrow -->
+<path d="M480,78 Q480,100 400,100 Q240,100 80,100 Q30,100 20,78" fill="none" opacity="0.6" stroke="#EF4444" stroke-dasharray="4,3" stroke-width="1"></path>
+<polygon fill="#EF4444" opacity="0.6" points="16,73 20,82 24,73"></polygon>
+<text fill="#EF4444" font-family="DM Mono, monospace" font-size="9" opacity="0.7" text-anchor="middle" x="270" y="115">rollback path (2-week window)</text>
+</svg>
+<div class="figure-caption">Fig 1 — Staged rollout: shadow (observe only) → canary (partial traffic) → full cutover with a rollback path kept warm.</div>
+</div>
+</div>
+<div class="post-nav">
+<a href="credit-score-p5-business-impact.html">← Part 5: Business Impact</a>
+<a href="credit-score-p7-monitoring.html">Part 7: Monitor Model →</a>
+</div>
+</div><footer>
+<div class="wrap">
+<span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+<span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+<span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+<span>Updated December 2026</span>
+</div>
+</footer>
+<script>
     let dark = false;
     function toggleDark() {
       dark = !dark;

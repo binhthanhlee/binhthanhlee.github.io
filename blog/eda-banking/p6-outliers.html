@@ -1,20 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Part 6: Outlier Detection in banking EDA — IQR, Z-score, boxplot methods, and how to decide what to do with extreme values in loan data.">
-  <title>P6: Outlier Detection — EDA for Banking Loans | binhthanhlee.github.io</title>
-  <link rel="canonical" href="https://binhthanhlee.github.io/blog/eda-banking/p6-outliers.html">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
-  <style>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Part 6: Outlier Detection in banking EDA — IQR, Z-score, boxplot methods, and how to decide what to do with extreme values in loan data." name="description"/>
+<title>P6: Outlier Detection — EDA for Banking Loans | binhthanhlee.github.io</title>
+<link href="https://binhthanhlee.github.io/blog/eda-banking/p6-outliers.html" rel="canonical"/>
+
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="../../resources/css/site.css" rel="stylesheet"/><style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--bg:#fafaf8;--bg-secondary:#f1efea;--bg-card:#ffffff;--text-primary:#1a1a18;--text-secondary:#6b6b67;--border:rgba(0,0,0,0.1);--border-hover:rgba(0,0,0,0.2);--green:#1D9E75;--green-bg:#E1F5EE;--green-text:#0F6E56;--amber:#D97706;--amber-bg:#FEF3C7;--amber-text:#92400E;--red:#EF4444;--red-bg:#FEE2E2;--red-text:#991B1B;--blue:#3B82F6;--blue-bg:#EFF6FF;--blue-text:#1D4ED8;--purple:#7C3AED;--purple-bg:#EDE9FE;--purple-text:#5B21B6;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;--transition:0.25s ease}
+    :root{--bg:#fafaf8;--bg-secondary:#f1efea;--bg-card:#ffffff;--text-primary:#1a1a18;--text-secondary:#6b6b67;--border:rgba(0,0,0,0.1);--border-hover:rgba(0,0,0,0.2);--green:#1C3D6E;--green-bg:#EEF2F8;--green-text:#1C3D6E;--amber:#D97706;--amber-bg:#FEF3C7;--amber-text:#92400E;--red:#EF4444;--red-bg:#FEE2E2;--red-text:#991B1B;--blue:#1C3D6E;--blue-bg:#EFF6FF;--blue-text:#1D4ED8;--purple:#7C3AED;--purple-bg:#EDE9FE;--purple-text:#5B21B6;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;--transition:0.25s ease}
     body.dark{--bg:#111110;--bg-secondary:#1c1c1a;--bg-card:#1c1c1a;--text-primary:#f0ede6;--text-secondary:#888780;--border:rgba(255,255,255,0.09);--border-hover:rgba(255,255,255,0.18);--green-bg:rgba(29,158,117,0.15);--green-text:#6ee9c0;--amber-bg:rgba(217,119,6,0.15);--amber-text:#fcd34d;--red-bg:rgba(239,68,68,0.15);--red-text:#fca5a5;--blue-bg:rgba(59,130,246,0.15);--blue-text:#93c5fd;--purple-bg:rgba(124,58,237,0.15);--purple-text:#c4b5fd}
     body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-primary);transition:background var(--transition),color var(--transition);min-height:100vh}
     .site{max-width:720px;margin:0 auto;padding:0 1.5rem 5rem}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;border-bottom:0.5px solid var(--border);margin-bottom:2.5rem}
+    .site nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;border-bottom:0.5px solid var(--border);margin-bottom:2.5rem}
     .nav-left{display:flex;align-items:center;gap:1rem}
     .nav-logo{font-size:15px;font-weight:500;color:var(--text-primary);font-family:'DM Mono',monospace;text-decoration:none}
     .toggle-btn{font-size:13px;font-family:'DM Sans',sans-serif;padding:5px 13px;border:0.5px solid var(--border-hover);border-radius:var(--radius-pill);background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;gap:6px;transition:background var(--transition),border-color var(--transition)}
@@ -52,8 +53,7 @@
     .data-table th{text-align:left;padding:.6rem .85rem;background:var(--bg-secondary);color:var(--text-secondary);font-weight:500;font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
     .data-table td{padding:.65rem .85rem;border-top:0.5px solid var(--border);color:var(--text-secondary);font-size:13px;vertical-align:top}
     .data-table tr:hover td{background:var(--bg-secondary)}
-    .toc-sidebar{position:fixed;top:50%;transform:translateY(-50%);left:calc(50% - 542px);width:162px;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0;border:none;margin:0}
-    @media(max-width:1240px){.toc-sidebar{display:none!important}}
+    .toc-sidebar{position:fixed;top:50%;transform:translateY(-50%);left:calc(50% - 542px);width:162px;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0;border:none;margin:0}.toc-sidebar{display:none!important}
     .toc-heading{font-size:11px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:1rem;opacity:.5}
     .toc-item{display:flex;align-items:stretch;gap:10px;margin-bottom:3px;text-decoration:none;width:100%}
     .toc-bar{flex-shrink:0;width:2px;background:var(--border);border-radius:1px;transition:background var(--transition)}
@@ -67,458 +67,456 @@
     .toc-divider{width:100%;height:.5px;background:var(--border);margin:5px 0 8px}
     .post-nav{display:flex;justify-content:space-between;align-items:center;margin-top:3rem;padding-top:2rem;border-top:.5px solid var(--border);gap:1rem}
     .post-nav a{font-size:13px;color:var(--text-secondary);text-decoration:none;transition:color var(--transition);display:flex;align-items:center;gap:.4rem}
-    .post-nav a:hover{color:var(--green)}
-    @media(max-width:600px){.post-title{font-size:22px}}
-  </style>
+    .post-nav a:hover{color:var(--green)}.post-title{font-size:22px}
+  </style><style id="swiss-v1">
+/* swiss-v1: site design layer over the original post styles */
+.toc-sidebar { top:auto !important; bottom:40px; transform:none !important; }
+
+body, body.dark {
+  --bg:#fff; --bg-secondary:#F2F3F5; --bg-card:#fff; --text-primary:#16191D; --text-secondary:#5C636D;
+  --border:#D9DCE1; --border-hover:#8D939B;
+  --green:#1C3D6E; --green-bg:#EEF2F8; --green-text:#1C3D6E;
+  --blue:#1C3D6E; --blue-bg:#EEF2F8; --blue-text:#1C3D6E;
+  --purple:#1C3D6E; --purple-bg:#EEF2F8; --purple-text:#1C3D6E;
+  --amber-bg:#FBF3E4; --red-bg:#FBEAEA;
+  --radius-sm:0; --radius-md:0; --radius-lg:0; --shadow-sm:none; --shadow-md:none;
+  font-family:var(--sans); background:#fff; color:var(--ink); transition:none;
+}
+.site { max-width:var(--max); margin:0 auto; padding:0 var(--gut) 72px; }
+.site > nav:first-of-type { display:none; }
+.post-header { padding:56px 0 30px; margin:0 0 8px; border-bottom:1px solid var(--ink); }
+.post-tag, .series-label { display:inline-block; background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important;
+  font-family:var(--sans) !important; font-size:14px !important; font-weight:500; color:var(--ink-2) !important; text-transform:none !important; letter-spacing:0 !important; }
+.series-nav-label { font-family:var(--sans); font-size:14px; color:var(--ink-2); text-transform:none; letter-spacing:0; margin-top:4px; }
+.post-title { font-family:var(--sans); font-size:clamp(32px, 4.4vw, 50px); font-weight:600; letter-spacing:-0.025em; line-height:1.08; color:var(--ink); margin:12px 0 14px; max-width:20em; }
+.post-meta { font-family:var(--sans); font-size:14px; color:var(--ink-2); }
+.post-content { line-height:1.65; }
+.post-content > p, .post-content > ul > li, .post-content > ol > li { font-family:var(--serif); font-size:18px; line-height:1.65; color:var(--ink); }
+.post-content > p { margin:0 0 1em; }
+.post-content > ul, .post-content > ol { padding-left:22px; margin:0 0 1em; }
+.post-content > ul > li, .post-content > ol > li { margin:0 0 6px; }
+.post-content strong { color:var(--ink); font-weight:600; }
+.post-content a { color:var(--navy); text-decoration-color:var(--navy); }
+.post-content > h2 { font-family:var(--sans); font-size:26px; font-weight:600; letter-spacing:-0.02em; line-height:1.2; color:var(--ink);
+  margin:48px 0 14px; padding-top:18px; border-top:1px solid var(--ink); }
+.post-content > h3 { font-family:var(--sans); font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); margin:28px 0 8px; }
+.post-content > hr { display:none; }
+.post-content h2 .num { color:var(--ink-2); font-family:var(--sans); text-transform:none; letter-spacing:0; font-size:14px; }
+.step-label { font-family:var(--sans) !important; font-size:14px !important; font-weight:600; color:var(--ink) !important; text-transform:none !important; letter-spacing:0 !important; background:none !important; }
+.callout { border-radius:0 !important; }
+.post-nav { border-top:1px solid var(--ink) !important; font-family:var(--sans); }
+.post-nav a { color:var(--ink) !important; font-size:15px !important; }
+.post-nav a:hover { color:var(--navy) !important; }
+.site > div:not([class]) svg { max-width:100%; height:auto; }
+@media (min-width: 1000px) {
+  .site { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gut); align-content:start; }
+  .site > * { grid-column:4 / span 7; min-width:0; }
+  .site > .post-header { grid-column:1 / span 12; display:block; }
+  .site > .post-header > * { max-width:calc((100% - 11 * var(--gut)) / 12 * 9 + 8 * var(--gut)); }
+  .site > .post-content { grid-column:1 / span 10; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); column-gap:var(--gut); }
+  .post-content > * { grid-column:4 / span 7; min-width:0; }
+  .post-content > .step-label { grid-column:1 / span 3; margin:48px 0 0 !important; padding:18px 0 0 !important; border-top:1px solid var(--ink); align-self:start; }
+  .post-content > .step-label + h2 { margin-top:48px; }
+}
+@media (max-width: 999px) {
+  .site { padding:0 20px 56px; }
+  .post-content > .step-label { margin:44px 0 0 !important; padding:14px 0 0 !important; border-top:1px solid var(--ink); color:var(--ink-2) !important; font-weight:500; }
+  .post-content > .step-label + h2 { margin-top:6px; padding-top:0; border-top:0; }
+  .post-content > p, .post-content > ul > li, .post-content > ol > li { font-size:17px; }
+}
+</style>
 </head>
-<body>
+<body><header class="bar">
+<div class="wrap">
+<a class="brand" href="../../">Binh Thanh Le</a>
+<nav aria-label="Main"><a href="../../">Home</a><a href="../../research/">Research</a><a href="../../projects/">Projects</a><a aria-current="page" href="../../writing/">Writing</a><a href="../../cv/">CV</a></nav>
+</div>
+</header>
 <div class="site">
-  <nav>
-    <div class="nav-left">
-      <a class="nav-logo" href="../../index.html">binhthanhlee.github.io</a>
-      <button class="toggle-btn" id="toggleBtn" onclick="toggleDark()"><span id="toggleIcon">🌙</span><span id="toggleLabel">Dark</span></button>
-    </div>
-    <a class="back-link" href="../../index.html">← Home</a>
-  </nav>
-
-  <!-- TOC Sidebar -->
-  <aside class="toc-sidebar" id="tocSidebar">
-    <div class="toc-heading">On this page</div>
-    <a class="toc-item" href="#what-are-outliers" data-section="what-are-outliers">
-      <div class="toc-bar"></div>
-      <div class="toc-body"><span class="toc-num">01</span><span class="toc-name">What Are Outliers?</span></div>
-    </a>
-    <a class="toc-item" href="#types-of-outliers" data-section="types-of-outliers">
-      <div class="toc-bar"></div>
-      <div class="toc-body"><span class="toc-num">02</span><span class="toc-name">Three Types in Banking</span></div>
-    </a>
-    <a class="toc-item" href="#detection-methods" data-section="detection-methods">
-      <div class="toc-bar"></div>
-      <div class="toc-body"><span class="toc-num">03</span><span class="toc-name">Detection Methods</span></div>
-    </a>
-    <a class="toc-item" href="#loan-amount-boxplot" data-section="loan-amount-boxplot">
-      <div class="toc-bar"></div>
-      <div class="toc-body"><span class="toc-num">04</span><span class="toc-name">Loan Amount Boxplot</span></div>
-    </a>
-    <a class="toc-item" href="#decision-framework" data-section="decision-framework">
-      <div class="toc-bar"></div>
-      <div class="toc-body"><span class="toc-num">05</span><span class="toc-name">Decision Framework</span></div>
-    </a>
-    <a class="toc-item" href="#banking-insight" data-section="banking-insight">
-      <div class="toc-bar"></div>
-      <div class="toc-body"><span class="toc-num">06</span><span class="toc-name">The Banking Paradox</span></div>
-    </a>
-  </aside>
-
-  <!-- Series Nav -->
-  <div class="series-nav">
-    <a class="series-step" href="p1-why-explore.html">P1<br>Why EDA</a>
-    <a class="series-step" href="p2-missing-values.html">P2<br>Missing</a>
-    <a class="series-step" href="p3-univariate.html">P3<br>Univariate</a>
-    <a class="series-step" href="p4-bivariate.html">P4<br>Bivariate</a>
-    <a class="series-step" href="p5-multivariate.html">P5<br>Multivariate</a>
-    <a class="series-step active" href="p6-outliers.html">P6<br>Outliers</a>
-    <a class="series-step" href="p7-target.html">P7<br>Target Var</a>
-    <a class="series-step" href="p8-insights.html">P8<br>Insights</a>
-  </div>
-
-  <!-- Post Header -->
-  <header class="post-header">
-    <span class="series-label">EDA for Banking Loans · Part 6 of 8</span>
-    <h1 class="post-title">Outlier Detection —<br>When Extremes Tell the Truth</h1>
-    <div class="post-meta">Binh Thanh Le · Data Scientist, Cake by VPBank · April 2026</div>
-    <span class="post-tag tag-red">Outliers</span>
-    <span class="post-tag tag-amber">Data Quality</span>
-    <span class="post-tag tag-green">Risk Signals</span>
-  </header>
-
-  <div class="post-content">
-
-    <p>A borrower with an annual income of 5 billion VND in a dataset where everyone else earns under 200 million. A loan amount of 0 VND. A DTI ratio of 4.7 when most values cluster between 0.1 and 0.9. Are these errors? Are they real? Should you remove them?</p>
-
-    <p>Outlier handling is where many data scientists make one of two opposite mistakes: they either remove too aggressively, throwing away the most informative records in the dataset, or they do nothing, letting extreme values distort every model they train. This part shows you how to think about outliers in banking — what they <em>mean</em> before you decide what to <em>do</em> with them.</p>
-
-    <hr>
-
-    <h2 id="what-are-outliers"><span class="num">01 — Definition</span>What Are Outliers, Really?</h2>
-
-    <p>An outlier is an observation that is <strong>significantly different from the majority of the data</strong>. The key word is "significantly" — which is where judgment comes in. Statistical tests give you candidates; domain knowledge tells you whether they're problems.</p>
-
-    <p>In a loan dataset, outliers appear in every numeric feature: loan amounts at the extremes, income figures that dwarf all others, debt-to-income ratios above 1.0 (technically impossible but present in real data due to measurement timing), or late payment counts far above the norm.</p>
-
-    <div class="callout blue">
-      <p><strong>Why this matters for banking models:</strong> Most ML algorithms (linear regression, logistic regression, gradient boosting) are sensitive to extreme values. An outlier doesn't just affect the prediction for that one record — it shifts the weights learned from all other records. A single income value of 50 billion VND can move a regression coefficient dramatically.</p>
-    </div>
-
-    <h2 id="types-of-outliers"><span class="num">02 — Classification</span>Three Types of Outliers in Banking Data</h2>
-
-    <p>Before deciding how to handle an outlier, classify it. Each type has a different correct response.</p>
-
-    <!-- 3-Type Cards SVG -->
-    <div class="chart-wrap">
-      <div class="chart-title">Outlier Classification Framework</div>
-      <div class="chart-sub">Three distinct types requiring different responses</div>
-      <svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-        <defs>
-          <style>
+<nav>
+<div class="nav-left">
+<a class="nav-logo" href="../../index.html">binhthanhlee.github.io</a>
+<button class="toggle-btn" id="toggleBtn" onclick="toggleDark()"><span id="toggleIcon">🌙</span><span id="toggleLabel">Dark</span></button>
+</div>
+<a class="back-link" href="../../index.html">← Home</a>
+</nav>
+<!-- TOC Sidebar -->
+<aside class="toc-sidebar" id="tocSidebar">
+<div class="toc-heading">On this page</div>
+<a class="toc-item" data-section="what-are-outliers" href="#what-are-outliers">
+<div class="toc-bar"></div>
+<div class="toc-body"><span class="toc-num">01</span><span class="toc-name">What Are Outliers?</span></div>
+</a>
+<a class="toc-item" data-section="types-of-outliers" href="#types-of-outliers">
+<div class="toc-bar"></div>
+<div class="toc-body"><span class="toc-num">02</span><span class="toc-name">Three Types in Banking</span></div>
+</a>
+<a class="toc-item" data-section="detection-methods" href="#detection-methods">
+<div class="toc-bar"></div>
+<div class="toc-body"><span class="toc-num">03</span><span class="toc-name">Detection Methods</span></div>
+</a>
+<a class="toc-item" data-section="loan-amount-boxplot" href="#loan-amount-boxplot">
+<div class="toc-bar"></div>
+<div class="toc-body"><span class="toc-num">04</span><span class="toc-name">Loan Amount Boxplot</span></div>
+</a>
+<a class="toc-item" data-section="decision-framework" href="#decision-framework">
+<div class="toc-bar"></div>
+<div class="toc-body"><span class="toc-num">05</span><span class="toc-name">Decision Framework</span></div>
+</a>
+<a class="toc-item" data-section="banking-insight" href="#banking-insight">
+<div class="toc-bar"></div>
+<div class="toc-body"><span class="toc-num">06</span><span class="toc-name">The Banking Paradox</span></div>
+</a>
+</aside>
+<!-- Series Nav -->
+<div class="series-nav">
+<a class="series-step" href="p1-why-explore.html">P1<br/>Why EDA</a>
+<a class="series-step" href="p2-missing-values.html">P2<br/>Missing</a>
+<a class="series-step" href="p3-univariate.html">P3<br/>Univariate</a>
+<a class="series-step" href="p4-bivariate.html">P4<br/>Bivariate</a>
+<a class="series-step" href="p5-multivariate.html">P5<br/>Multivariate</a>
+<a class="series-step active" href="p6-outliers.html">P6<br/>Outliers</a>
+<a class="series-step" href="p7-target.html">P7<br/>Target Var</a>
+<a class="series-step" href="p8-insights.html">P8<br/>Insights</a>
+</div>
+<!-- Post Header -->
+<header class="post-header">
+<span class="series-label">EDA for Banking Loans · Part 6 of 8</span>
+<h1 class="post-title">Outlier Detection —<br/>When Extremes Tell the Truth</h1>
+<div class="post-meta">Binh Thanh Le · Data Scientist, Cake by VPBank · April 2026</div>
+<span class="post-tag tag-red">Outliers</span>
+<span class="post-tag tag-amber">Data Quality</span>
+<span class="post-tag tag-green">Risk Signals</span>
+</header>
+<div class="post-content">
+<p>A borrower with an annual income of 5 billion VND in a dataset where everyone else earns under 200 million. A loan amount of 0 VND. A DTI ratio of 4.7 when most values cluster between 0.1 and 0.9. Are these errors? Are they real? Should you remove them?</p>
+<p>Outlier handling is where many data scientists make one of two opposite mistakes: they either remove too aggressively, throwing away the most informative records in the dataset, or they do nothing, letting extreme values distort every model they train. This part shows you how to think about outliers in banking — what they <em>mean</em> before you decide what to <em>do</em> with them.</p>
+<hr/>
+<h2 id="what-are-outliers"><span class="num">01 — Definition</span>What Are Outliers, Really?</h2>
+<p>An outlier is an observation that is <strong>significantly different from the majority of the data</strong>. The key word is "significantly" — which is where judgment comes in. Statistical tests give you candidates; domain knowledge tells you whether they're problems.</p>
+<p>In a loan dataset, outliers appear in every numeric feature: loan amounts at the extremes, income figures that dwarf all others, debt-to-income ratios above 1.0 (technically impossible but present in real data due to measurement timing), or late payment counts far above the norm.</p>
+<div class="callout blue">
+<p><strong>Why this matters for banking models:</strong> Most ML algorithms (linear regression, logistic regression, gradient boosting) are sensitive to extreme values. An outlier doesn't just affect the prediction for that one record — it shifts the weights learned from all other records. A single income value of 50 billion VND can move a regression coefficient dramatically.</p>
+</div>
+<h2 id="types-of-outliers"><span class="num">02 — Classification</span>Three Types of Outliers in Banking Data</h2>
+<p>Before deciding how to handle an outlier, classify it. Each type has a different correct response.</p>
+<!-- 3-Type Cards SVG -->
+<div class="chart-wrap">
+<div class="chart-title">Outlier Classification Framework</div>
+<div class="chart-sub">Three distinct types requiring different responses</div>
+<svg style="width:100%;height:auto;display:block" viewbox="0 0 660 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style>
             .oc-card{fill:var(--bg-secondary,#f1efea);rx:8}
             .oc-label{font-family:'DM Mono',monospace;font-size:10px;fill:var(--text-secondary,#6b6b67);text-transform:uppercase;letter-spacing:.05em}
             .oc-title{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;fill:var(--text-primary,#1a1a18)}
             .oc-body{font-family:'DM Sans',sans-serif;font-size:11px;fill:var(--text-secondary,#6b6b67)}
             .oc-ex{font-family:'DM Mono',monospace;font-size:10px}
           </style>
-        </defs>
-        <!-- Card 1: Erroneous -->
-        <rect x="10" y="10" width="198" height="175" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="0.5"/>
-        <text x="24" y="36" class="oc-label" fill="#991B1B">Type 1</text>
-        <text x="24" y="56" class="oc-title" fill="#991B1B">Erroneous</text>
-        <text x="24" y="78" class="oc-body" fill="#7f1d1d">Data entry mistakes,</text>
-        <text x="24" y="94" class="oc-body" fill="#7f1d1d">system bugs, unit</text>
-        <text x="24" y="110" class="oc-body" fill="#7f1d1d">conversion errors.</text>
-        <text x="24" y="134" class="oc-ex" fill="#EF4444">income = 0 VND</text>
-        <text x="24" y="150" class="oc-ex" fill="#EF4444">loan_amount = –500</text>
-        <text x="24" y="167" class="oc-ex" fill="#EF4444">age = 3 years old</text>
-
-        <!-- Card 2: Legitimate -->
-        <rect x="231" y="10" width="198" height="175" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.5"/>
-        <text x="245" y="36" class="oc-label" fill="#0F6E56">Type 2</text>
-        <text x="245" y="56" class="oc-title" fill="#0F6E56">Legitimate</text>
-        <text x="245" y="78" class="oc-body" fill="#064e3b">Real edge-case customers</text>
-        <text x="245" y="94" class="oc-body" fill="#064e3b">that genuinely exist.</text>
-        <text x="245" y="110" class="oc-body" fill="#064e3b">Often highest-risk or</text>
-        <text x="245" y="126" class="oc-body" fill="#064e3b">most-profitable segment.</text>
-        <text x="245" y="150" class="oc-ex" fill="#1D9E75">income = 5B VND (CEO)</text>
-        <text x="245" y="167" class="oc-ex" fill="#1D9E75">late_payments = 18</text>
-
-        <!-- Card 3: Ambiguous -->
-        <rect x="452" y="10" width="198" height="175" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="0.5"/>
-        <text x="466" y="36" class="oc-label" fill="#92400E">Type 3</text>
-        <text x="466" y="56" class="oc-title" fill="#92400E">Ambiguous</text>
-        <text x="466" y="78" class="oc-body" fill="#78350f">Can't tell without more</text>
-        <text x="466" y="94" class="oc-body" fill="#78350f">investigation. Common</text>
-        <text x="466" y="110" class="oc-body" fill="#78350f">in scraped or merged</text>
-        <text x="466" y="126" class="oc-body" fill="#78350f">datasets.</text>
-        <text x="466" y="150" class="oc-ex" fill="#D97706">dti = 1.2</text>
-        <text x="466" y="167" class="oc-ex" fill="#D97706">loan_term = 360 months</text>
-      </svg>
-    </div>
-
-    <p>The distinction matters enormously. An erroneous outlier should be corrected or removed — it's noise. A legitimate outlier should almost never be removed — it represents a real borrower type your model needs to handle. An ambiguous outlier requires investigation: cross-reference another column, check the source system, or contact the data owner.</p>
-
-    <h2 id="detection-methods"><span class="num">03 — Methods</span>Three Detection Approaches</h2>
-
-    <p>There is no single correct method. Each technique has different assumptions and catches different kinds of extremes. Good practice uses at least two.</p>
-
-    <h3>IQR Rule (Interquartile Range)</h3>
-    <p>The most common approach in banking. Compute Q1 (25th percentile) and Q3 (75th percentile). The IQR is Q3 – Q1. Any value below <code>Q1 – 1.5 × IQR</code> or above <code>Q3 + 1.5 × IQR</code> is flagged. This is robust because it ignores the extreme values themselves when defining the boundaries.</p>
-
-    <div class="callout">
-      <p><strong>IQR on loan_amount:</strong> If Q1 = 50M VND and Q3 = 300M VND, then IQR = 250M. Lower fence = 50M – 375M = –325M (no lower outliers). Upper fence = 300M + 375M = 675M VND. Any loan above 675M is an IQR outlier — worth examining, though not necessarily erroneous.</p>
-    </div>
-
-    <h3>Z-Score (Standard Deviations from Mean)</h3>
-    <p>Compute the mean (μ) and standard deviation (σ) of a feature. A Z-score of <code>(x – μ) / σ</code> measures how many standard deviations a value is from the mean. Values with |Z| > 3 are typically flagged. <strong>Limitation:</strong> Z-scores are themselves distorted by the outliers you're trying to detect. Use with caution on skewed distributions — and most banking variables (income, loan_amount) are heavily right-skewed.</p>
-
-    <h3>Visual Inspection — Boxplots</h3>
-    <p>Before any calculation, plot the data. Boxplots directly display the IQR fence and show individual outlier dots. They tell you not just <em>that</em> outliers exist, but how many there are, whether they're one-sided (right-skew) or symmetric, and how extreme they are relative to the bulk of the distribution.</p>
-
-    <!-- Detection Method Comparison SVG -->
-    <div class="chart-wrap">
-      <div class="chart-title">Detection Method Comparison</div>
-      <div class="chart-sub">When to use each approach on banking features</div>
-      <svg viewBox="0 0 660 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-        <defs>
-          <style>
+</defs>
+<!-- Card 1: Erroneous -->
+<rect fill="#FEE2E2" height="175" rx="8" stroke="#EF4444" stroke-width="0.5" width="198" x="10" y="10"></rect>
+<text class="oc-label" fill="#991B1B" x="24" y="36">Type 1</text>
+<text class="oc-title" fill="#991B1B" x="24" y="56">Erroneous</text>
+<text class="oc-body" fill="#7f1d1d" x="24" y="78">Data entry mistakes,</text>
+<text class="oc-body" fill="#7f1d1d" x="24" y="94">system bugs, unit</text>
+<text class="oc-body" fill="#7f1d1d" x="24" y="110">conversion errors.</text>
+<text class="oc-ex" fill="#EF4444" x="24" y="134">income = 0 VND</text>
+<text class="oc-ex" fill="#EF4444" x="24" y="150">loan_amount = –500</text>
+<text class="oc-ex" fill="#EF4444" x="24" y="167">age = 3 years old</text>
+<!-- Card 2: Legitimate -->
+<rect fill="#EEF2F8" height="175" rx="8" stroke="#1C3D6E" stroke-width="0.5" width="198" x="231" y="10"></rect>
+<text class="oc-label" fill="#1C3D6E" x="245" y="36">Type 2</text>
+<text class="oc-title" fill="#1C3D6E" x="245" y="56">Legitimate</text>
+<text class="oc-body" fill="#064e3b" x="245" y="78">Real edge-case customers</text>
+<text class="oc-body" fill="#064e3b" x="245" y="94">that genuinely exist.</text>
+<text class="oc-body" fill="#064e3b" x="245" y="110">Often highest-risk or</text>
+<text class="oc-body" fill="#064e3b" x="245" y="126">most-profitable segment.</text>
+<text class="oc-ex" fill="#1C3D6E" x="245" y="150">income = 5B VND (CEO)</text>
+<text class="oc-ex" fill="#1C3D6E" x="245" y="167">late_payments = 18</text>
+<!-- Card 3: Ambiguous -->
+<rect fill="#FEF3C7" height="175" rx="8" stroke="#D97706" stroke-width="0.5" width="198" x="452" y="10"></rect>
+<text class="oc-label" fill="#92400E" x="466" y="36">Type 3</text>
+<text class="oc-title" fill="#92400E" x="466" y="56">Ambiguous</text>
+<text class="oc-body" fill="#78350f" x="466" y="78">Can't tell without more</text>
+<text class="oc-body" fill="#78350f" x="466" y="94">investigation. Common</text>
+<text class="oc-body" fill="#78350f" x="466" y="110">in scraped or merged</text>
+<text class="oc-body" fill="#78350f" x="466" y="126">datasets.</text>
+<text class="oc-ex" fill="#D97706" x="466" y="150">dti = 1.2</text>
+<text class="oc-ex" fill="#D97706" x="466" y="167">loan_term = 360 months</text>
+</svg>
+</div>
+<p>The distinction matters enormously. An erroneous outlier should be corrected or removed — it's noise. A legitimate outlier should almost never be removed — it represents a real borrower type your model needs to handle. An ambiguous outlier requires investigation: cross-reference another column, check the source system, or contact the data owner.</p>
+<h2 id="detection-methods"><span class="num">03 — Methods</span>Three Detection Approaches</h2>
+<p>There is no single correct method. Each technique has different assumptions and catches different kinds of extremes. Good practice uses at least two.</p>
+<h3>IQR Rule (Interquartile Range)</h3>
+<p>The most common approach in banking. Compute Q1 (25th percentile) and Q3 (75th percentile). The IQR is Q3 – Q1. Any value below <code>Q1 – 1.5 × IQR</code> or above <code>Q3 + 1.5 × IQR</code> is flagged. This is robust because it ignores the extreme values themselves when defining the boundaries.</p>
+<div class="callout">
+<p><strong>IQR on loan_amount:</strong> If Q1 = 50M VND and Q3 = 300M VND, then IQR = 250M. Lower fence = 50M – 375M = –325M (no lower outliers). Upper fence = 300M + 375M = 675M VND. Any loan above 675M is an IQR outlier — worth examining, though not necessarily erroneous.</p>
+</div>
+<h3>Z-Score (Standard Deviations from Mean)</h3>
+<p>Compute the mean (μ) and standard deviation (σ) of a feature. A Z-score of <code>(x – μ) / σ</code> measures how many standard deviations a value is from the mean. Values with |Z| &gt; 3 are typically flagged. <strong>Limitation:</strong> Z-scores are themselves distorted by the outliers you're trying to detect. Use with caution on skewed distributions — and most banking variables (income, loan_amount) are heavily right-skewed.</p>
+<h3>Visual Inspection — Boxplots</h3>
+<p>Before any calculation, plot the data. Boxplots directly display the IQR fence and show individual outlier dots. They tell you not just <em>that</em> outliers exist, but how many there are, whether they're one-sided (right-skew) or symmetric, and how extreme they are relative to the bulk of the distribution.</p>
+<!-- Detection Method Comparison SVG -->
+<div class="chart-wrap">
+<div class="chart-title">Detection Method Comparison</div>
+<div class="chart-sub">When to use each approach on banking features</div>
+<svg style="width:100%;height:auto;display:block" viewbox="0 0 660 170" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style>
             .dm-h{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;fill:var(--text-secondary,#6b6b67)}
             .dm-cell{font-family:'DM Sans',sans-serif;font-size:12px;fill:var(--text-secondary,#6b6b67)}
             .dm-meth{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;fill:var(--text-primary,#1a1a18)}
             .dm-row-bg{fill:var(--bg-secondary,#f1efea)}
-            .dm-good{fill:#1D9E75;font-family:'DM Mono',monospace;font-size:11px}
+            .dm-good{fill:#1C3D6E;font-family:'DM Mono',monospace;font-size:11px}
             .dm-warn{fill:#D97706;font-family:'DM Mono',monospace;font-size:11px}
           </style>
-        </defs>
-        <!-- Header -->
-        <rect x="0" y="0" width="660" height="26" rx="6" fill="var(--bg-secondary,#f1efea)"/>
-        <text x="14" y="17" class="dm-h">Method</text>
-        <text x="140" y="17" class="dm-h">Best For</text>
-        <text x="340" y="17" class="dm-h">Avoid When</text>
-        <text x="530" y="17" class="dm-h">Robust?</text>
-        <!-- Row 1 -->
-        <text x="14" y="50" class="dm-meth">IQR Rule</text>
-        <text x="140" y="50" class="dm-cell">Skewed distributions</text>
-        <text x="340" y="50" class="dm-cell">Bimodal distributions</text>
-        <text x="530" y="50" class="dm-good">✓ Yes</text>
-        <!-- Row 2 -->
-        <rect x="0" y="60" width="660" height="30" rx="0" fill="var(--bg-secondary,#f1efea)" opacity="0.5"/>
-        <text x="14" y="80" class="dm-meth">Z-Score</text>
-        <text x="140" y="80" class="dm-cell">Symmetric distributions</text>
-        <text x="340" y="80" class="dm-cell">Skewed data (income)</text>
-        <text x="530" y="80" class="dm-warn">✗ No</text>
-        <!-- Row 3 -->
-        <text x="14" y="110" class="dm-meth">Boxplot</text>
-        <text x="140" y="110" class="dm-cell">Any feature, quick scan</text>
-        <text x="340" y="110" class="dm-cell">Large number of features</text>
-        <text x="530" y="110" class="dm-good">✓ Yes</text>
-        <!-- Row 4 -->
-        <rect x="0" y="120" width="660" height="30" rx="0" fill="var(--bg-secondary,#f1efea)" opacity="0.5"/>
-        <text x="14" y="140" class="dm-meth">Domain Rules</text>
-        <text x="140" y="140" class="dm-cell">Known business bounds</text>
-        <text x="340" y="140" class="dm-cell">Novel feature types</text>
-        <text x="530" y="140" class="dm-good">✓ Best</text>
-        <!-- dividers -->
-        <line x1="0" y1="27" x2="660" y2="27" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-        <line x1="0" y1="57" x2="660" y2="57" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-        <line x1="0" y1="87" x2="660" y2="87" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-        <line x1="0" y1="117" x2="660" y2="117" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-        <line x1="0" y1="147" x2="660" y2="147" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-      </svg>
-    </div>
-
-    <h2 id="loan-amount-boxplot"><span class="num">04 — Visualization</span>Reading the Loan Amount Boxplot</h2>
-
-    <p>Let's walk through what a boxplot tells us about <code>loan_amount</code> in our banking dataset. The chart below represents a realistic distribution: the bulk of loans cluster between 50M–350M VND, with a long right tail of large loans.</p>
-
-    <!-- Loan Amount Boxplot SVG -->
-    <div class="chart-wrap">
-      <div class="chart-title">loan_amount — Boxplot with Outlier Flags</div>
-      <div class="chart-sub">IQR method; values in millions VND (M)</div>
-      <svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-        <defs>
-          <style>
+</defs>
+<!-- Header -->
+<rect fill="var(--bg-secondary,#f1efea)" height="26" rx="6" width="660" x="0" y="0"></rect>
+<text class="dm-h" x="14" y="17">Method</text>
+<text class="dm-h" x="140" y="17">Best For</text>
+<text class="dm-h" x="340" y="17">Avoid When</text>
+<text class="dm-h" x="530" y="17">Robust?</text>
+<!-- Row 1 -->
+<text class="dm-meth" x="14" y="50">IQR Rule</text>
+<text class="dm-cell" x="140" y="50">Skewed distributions</text>
+<text class="dm-cell" x="340" y="50">Bimodal distributions</text>
+<text class="dm-good" x="530" y="50">✓ Yes</text>
+<!-- Row 2 -->
+<rect fill="var(--bg-secondary,#f1efea)" height="30" opacity="0.5" rx="0" width="660" x="0" y="60"></rect>
+<text class="dm-meth" x="14" y="80">Z-Score</text>
+<text class="dm-cell" x="140" y="80">Symmetric distributions</text>
+<text class="dm-cell" x="340" y="80">Skewed data (income)</text>
+<text class="dm-warn" x="530" y="80">✗ No</text>
+<!-- Row 3 -->
+<text class="dm-meth" x="14" y="110">Boxplot</text>
+<text class="dm-cell" x="140" y="110">Any feature, quick scan</text>
+<text class="dm-cell" x="340" y="110">Large number of features</text>
+<text class="dm-good" x="530" y="110">✓ Yes</text>
+<!-- Row 4 -->
+<rect fill="var(--bg-secondary,#f1efea)" height="30" opacity="0.5" rx="0" width="660" x="0" y="120"></rect>
+<text class="dm-meth" x="14" y="140">Domain Rules</text>
+<text class="dm-cell" x="140" y="140">Known business bounds</text>
+<text class="dm-cell" x="340" y="140">Novel feature types</text>
+<text class="dm-good" x="530" y="140">✓ Best</text>
+<!-- dividers -->
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="0" x2="660" y1="27" y2="27"></line>
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="0" x2="660" y1="57" y2="57"></line>
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="0" x2="660" y1="87" y2="87"></line>
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="0" x2="660" y1="117" y2="117"></line>
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="0" x2="660" y1="147" y2="147"></line>
+</svg>
+</div>
+<h2 id="loan-amount-boxplot"><span class="num">04 — Visualization</span>Reading the Loan Amount Boxplot</h2>
+<p>Let's walk through what a boxplot tells us about <code>loan_amount</code> in our banking dataset. The chart below represents a realistic distribution: the bulk of loans cluster between 50M–350M VND, with a long right tail of large loans.</p>
+<!-- Loan Amount Boxplot SVG -->
+<div class="chart-wrap">
+<div class="chart-title">loan_amount — Boxplot with Outlier Flags</div>
+<div class="chart-sub">IQR method; values in millions VND (M)</div>
+<svg style="width:100%;height:auto;display:block" viewbox="0 0 660 280" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style>
             .bp-label{font-family:'DM Mono',monospace;font-size:10px;fill:var(--text-secondary,#6b6b67)}
             .bp-val{font-family:'DM Mono',monospace;font-size:9px;fill:var(--text-secondary,#6b6b67)}
             .bp-annot{font-family:'DM Sans',sans-serif;font-size:11px;fill:var(--text-secondary,#6b6b67)}
             .bp-annot-b{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;fill:var(--text-primary,#1a1a18)}
           </style>
-        </defs>
-        <!-- Axes -->
-        <line x1="80" y1="30" x2="80" y2="200" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-        <line x1="80" y1="200" x2="640" y2="200" stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5"/>
-
-        <!-- Scale: 0 to 900M, mapped 80→640 = 560px for 900M → 0.622px/M -->
-        <!-- Whisker left at 50M: 80 + 50*0.622 = 111 -->
-        <!-- Q1 at 80M: 80 + 80*0.622 = 130 -->
-        <!-- Median at 180M: 80 + 180*0.622 = 192 -->
-        <!-- Q3 at 320M: 80 + 320*0.622 = 280 -->
-        <!-- IQR = 240, upper fence = 320+360=680M: 80 + 680*0.622 = 503 -->
-        <!-- Outliers at 720, 780, 850 -->
-
-        <!-- Grid lines -->
-        <line x1="80" y1="140" x2="640" y2="140" stroke="var(--border,rgba(0,0,0,0.08))" stroke-width="0.5" stroke-dasharray="4,4"/>
-        <line x1="192" y1="140" x2="192" y2="200" stroke="var(--border,rgba(0,0,0,0.08))" stroke-width="0.5" stroke-dasharray="4,4"/>
-        <line x1="280" y1="140" x2="280" y2="200" stroke="var(--border,rgba(0,0,0,0.08))" stroke-width="0.5" stroke-dasharray="4,4"/>
-        <line x1="503" y1="140" x2="503" y2="200" stroke="var(--border,rgba(0,0,0,0.08))" stroke-width="0.5" stroke-dasharray="4,4"/>
-
-        <!-- Lower whisker -->
-        <line x1="111" y1="165" x2="130" y2="165" stroke="var(--text-primary,#1a1a18)" stroke-width="1.5"/>
-        <line x1="111" y1="155" x2="111" y2="175" stroke="var(--text-primary,#1a1a18)" stroke-width="1.5"/>
-
-        <!-- IQR Box -->
-        <rect x="130" y="140" width="150" height="50" rx="3" fill="var(--blue-bg,#EFF6FF)" stroke="var(--blue,#3B82F6)" stroke-width="1.5"/>
-
-        <!-- Median line -->
-        <line x1="192" y1="140" x2="192" y2="190" stroke="var(--green,#1D9E75)" stroke-width="2.5"/>
-
-        <!-- Upper whisker to fence -->
-        <line x1="280" y1="165" x2="503" y2="165" stroke="var(--text-primary,#1a1a18)" stroke-width="1.5" stroke-dasharray="5,3"/>
-        <line x1="503" y1="155" x2="503" y2="175" stroke="var(--text-primary,#1a1a18)" stroke-width="1.5"/>
-
-        <!-- Outlier dots -->
-        <circle cx="528" cy="165" r="5" fill="none" stroke="#EF4444" stroke-width="1.5"/>
-        <circle cx="560" cy="165" r="5" fill="none" stroke="#EF4444" stroke-width="1.5"/>
-        <circle cx="598" cy="165" r="5" fill="none" stroke="#EF4444" stroke-width="1.5"/>
-        <circle cx="628" cy="165" r="5" fill="none" stroke="#EF4444" stroke-width="1.5"/>
-
-        <!-- X-axis labels -->
-        <text x="111" y="215" class="bp-val" text-anchor="middle">50M</text>
-        <text x="130" y="215" class="bp-val" text-anchor="middle">80M</text>
-        <text x="192" y="215" class="bp-val" text-anchor="middle">180M</text>
-        <text x="280" y="215" class="bp-val" text-anchor="middle">320M</text>
-        <text x="503" y="215" class="bp-val" text-anchor="middle">680M</text>
-        <text x="565" y="215" class="bp-val" text-anchor="middle">720–850M</text>
-
-        <!-- Y axis label -->
-        <text x="77" y="165" class="bp-val" text-anchor="end">loan_amount</text>
-
-        <!-- Annotation callouts -->
-        <!-- Whisker min -->
-        <line x1="111" y1="148" x2="111" y2="120" stroke="var(--text-secondary,#6b6b67)" stroke-width="0.5" stroke-dasharray="3,2"/>
-        <text x="111" y="115" class="bp-annot" text-anchor="middle">Min whisker</text>
-
-        <!-- Q1 -->
-        <line x1="130" y1="138" x2="130" y2="108" stroke="var(--text-secondary,#6b6b67)" stroke-width="0.5" stroke-dasharray="3,2"/>
-        <text x="130" y="103" class="bp-annot" text-anchor="middle">Q1</text>
-
-        <!-- Median -->
-        <line x1="192" y1="138" x2="192" y2="70" stroke="var(--green,#1D9E75)" stroke-width="0.5" stroke-dasharray="3,2"/>
-        <text x="192" y="60" class="bp-annot-b" text-anchor="middle" fill="#1D9E75">Median</text>
-
-        <!-- Q3 -->
-        <line x1="280" y1="138" x2="280" y2="108" stroke="var(--text-secondary,#6b6b67)" stroke-width="0.5" stroke-dasharray="3,2"/>
-        <text x="280" y="103" class="bp-annot" text-anchor="middle">Q3</text>
-
-        <!-- IQR fence -->
-        <line x1="503" y1="148" x2="503" y2="120" stroke="var(--amber,#D97706)" stroke-width="0.5" stroke-dasharray="3,2"/>
-        <text x="503" y="115" class="bp-annot" text-anchor="middle" fill="#D97706">IQR Fence</text>
-
-        <!-- Outlier label -->
-        <text x="570" y="148" class="bp-annot" fill="#EF4444">4 outliers</text>
-        <text x="570" y="162" class="bp-annot" fill="#EF4444">(0.4% of data)</text>
-
-        <!-- IQR brace -->
-        <line x1="130" y1="232" x2="280" y2="232" stroke="var(--blue,#3B82F6)" stroke-width="1"/>
-        <line x1="130" y1="228" x2="130" y2="236" stroke="var(--blue,#3B82F6)" stroke-width="1"/>
-        <line x1="280" y1="228" x2="280" y2="236" stroke="var(--blue,#3B82F6)" stroke-width="1"/>
-        <text x="205" y="248" class="bp-annot" text-anchor="middle" fill="#3B82F6">IQR = 240M</text>
-        <text x="205" y="262" class="bp-annot" text-anchor="middle" fill="#3B82F6">Fence = Q3 + 1.5×IQR = 680M</text>
-      </svg>
-    </div>
-
-    <p>Reading this boxplot: the median loan is 180M VND — that's the typical customer. The middle 50% of loans (the box) fall between 80M–320M VND. Beyond the upper fence of 680M, we have 4 loans (0.4% of data) that are outliers by the IQR rule. These are not necessarily wrong — they may be high-value corporate or real-estate loans that genuinely exist in the portfolio.</p>
-
-    <h2 id="decision-framework"><span class="num">05 — Decision</span>What to Do With Outliers</h2>
-
-    <p>After identifying and classifying outliers, you have four options. Which one is right depends on the outlier type and your modeling objective.</p>
-
-    <div class="chart-wrap">
-      <div class="chart-title">Outlier Treatment Decision Table</div>
-      <div class="chart-sub">Matched to outlier type and business context</div>
-      <table class="data-table">
-        <thead>
-          <tr><th>Treatment</th><th>When to Use</th><th>Example in Banking</th><th>Risk</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Remove</strong></td>
-            <td>Clearly erroneous; data entry mistake with no way to recover correct value</td>
-            <td><code>income = 0</code> or <code>age = 2</code> — impossible values</td>
-            <td>Lose real data if misclassified</td>
-          </tr>
-          <tr>
-            <td><strong>Cap (Winsorize)</strong></td>
-            <td>Legitimate but extreme; real customers you want to include, but value is too influential</td>
-            <td>Cap <code>loan_amount</code> at 99th percentile (650M) — large loans still included but capped</td>
-            <td>Distorts prediction for extreme-but-real cases</td>
-          </tr>
-          <tr>
-            <td><strong>Transform</strong></td>
-            <td>Right-skewed distribution; log transform compresses the tail without removing data</td>
-            <td><code>log(annual_income)</code> — brings 5B VND CEO income closer to 500M median</td>
-            <td>Coefficients harder to interpret in raw units</td>
-          </tr>
-          <tr>
-            <td><strong>Keep as-is</strong></td>
-            <td>Outlier is informative; model needs to learn its behavior</td>
-            <td><code>num_late_payments = 18</code> — this person is very high risk; removing them would create a blind spot</td>
-            <td>Instability in linear models; tree models handle it fine</td>
-          </tr>
-          <tr>
-            <td><strong>Flag &amp; Segment</strong></td>
-            <td>Outlier represents a fundamentally different customer type needing separate treatment</td>
-            <td>Create <code>is_large_loan = True</code> indicator; build separate model or apply separate policy rule</td>
-            <td>Increases model complexity; needs more data per segment</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="callout amber">
-      <p><strong>The winsorization threshold question:</strong> Should you cap at the 95th, 99th, or 99.9th percentile? There is no universal answer. In consumer credit, 99th is common. In SME or corporate lending where variability is higher, 99.5th may be more appropriate. Always document your choice in your Model Development Document (MDD) so auditors and validators can review the justification.</p>
-    </div>
-
-    <h2 id="banking-insight"><span class="num">06 — The Paradox</span>Outliers in Banking Are Often the Point</h2>
-
-    <p>Here is the uncomfortable truth about outlier handling in credit risk: <strong>the "outliers" are often exactly the borrowers you need to understand most.</strong></p>
-
-    <p>Consider <code>num_late_payments</code>. A borrower with 18 late payments is a massive outlier — most borrowers have 0 or 1. But this borrower is also, almost certainly, a defaulter. If you remove them as an outlier, you're removing your highest-risk cases from the training data. Your model will then be systematically blind to severe credit deterioration patterns.</p>
-
-    <!-- The Paradox Visual -->
-    <div class="chart-wrap">
-      <div class="chart-title">late_payments vs. is_default — Why Outliers Must Stay</div>
-      <div class="chart-sub">Removing outliers on the left removes the highest-default-rate segment</div>
-      <svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
-        <defs>
-          <style>
+</defs>
+<!-- Axes -->
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="80" x2="80" y1="30" y2="200"></line>
+<line stroke="var(--border,rgba(0,0,0,0.1))" stroke-width="0.5" x1="80" x2="640" y1="200" y2="200"></line>
+<!-- Scale: 0 to 900M, mapped 80→640 = 560px for 900M → 0.622px/M -->
+<!-- Whisker left at 50M: 80 + 50*0.622 = 111 -->
+<!-- Q1 at 80M: 80 + 80*0.622 = 130 -->
+<!-- Median at 180M: 80 + 180*0.622 = 192 -->
+<!-- Q3 at 320M: 80 + 320*0.622 = 280 -->
+<!-- IQR = 240, upper fence = 320+360=680M: 80 + 680*0.622 = 503 -->
+<!-- Outliers at 720, 780, 850 -->
+<!-- Grid lines -->
+<line stroke="var(--border,rgba(0,0,0,0.08))" stroke-dasharray="4,4" stroke-width="0.5" x1="80" x2="640" y1="140" y2="140"></line>
+<line stroke="var(--border,rgba(0,0,0,0.08))" stroke-dasharray="4,4" stroke-width="0.5" x1="192" x2="192" y1="140" y2="200"></line>
+<line stroke="var(--border,rgba(0,0,0,0.08))" stroke-dasharray="4,4" stroke-width="0.5" x1="280" x2="280" y1="140" y2="200"></line>
+<line stroke="var(--border,rgba(0,0,0,0.08))" stroke-dasharray="4,4" stroke-width="0.5" x1="503" x2="503" y1="140" y2="200"></line>
+<!-- Lower whisker -->
+<line stroke="var(--text-primary,#1a1a18)" stroke-width="1.5" x1="111" x2="130" y1="165" y2="165"></line>
+<line stroke="var(--text-primary,#1a1a18)" stroke-width="1.5" x1="111" x2="111" y1="155" y2="175"></line>
+<!-- IQR Box -->
+<rect fill="var(--blue-bg,#EFF6FF)" height="50" rx="3" stroke="var(--blue,#1C3D6E)" stroke-width="1.5" width="150" x="130" y="140"></rect>
+<!-- Median line -->
+<line stroke="var(--green,#1C3D6E)" stroke-width="2.5" x1="192" x2="192" y1="140" y2="190"></line>
+<!-- Upper whisker to fence -->
+<line stroke="var(--text-primary,#1a1a18)" stroke-dasharray="5,3" stroke-width="1.5" x1="280" x2="503" y1="165" y2="165"></line>
+<line stroke="var(--text-primary,#1a1a18)" stroke-width="1.5" x1="503" x2="503" y1="155" y2="175"></line>
+<!-- Outlier dots -->
+<circle cx="528" cy="165" fill="none" r="5" stroke="#EF4444" stroke-width="1.5"></circle>
+<circle cx="560" cy="165" fill="none" r="5" stroke="#EF4444" stroke-width="1.5"></circle>
+<circle cx="598" cy="165" fill="none" r="5" stroke="#EF4444" stroke-width="1.5"></circle>
+<circle cx="628" cy="165" fill="none" r="5" stroke="#EF4444" stroke-width="1.5"></circle>
+<!-- X-axis labels -->
+<text class="bp-val" text-anchor="middle" x="111" y="215">50M</text>
+<text class="bp-val" text-anchor="middle" x="130" y="215">80M</text>
+<text class="bp-val" text-anchor="middle" x="192" y="215">180M</text>
+<text class="bp-val" text-anchor="middle" x="280" y="215">320M</text>
+<text class="bp-val" text-anchor="middle" x="503" y="215">680M</text>
+<text class="bp-val" text-anchor="middle" x="565" y="215">720–850M</text>
+<!-- Y axis label -->
+<text class="bp-val" text-anchor="end" x="77" y="165">loan_amount</text>
+<!-- Annotation callouts -->
+<!-- Whisker min -->
+<line stroke="var(--text-secondary,#6b6b67)" stroke-dasharray="3,2" stroke-width="0.5" x1="111" x2="111" y1="148" y2="120"></line>
+<text class="bp-annot" text-anchor="middle" x="111" y="115">Min whisker</text>
+<!-- Q1 -->
+<line stroke="var(--text-secondary,#6b6b67)" stroke-dasharray="3,2" stroke-width="0.5" x1="130" x2="130" y1="138" y2="108"></line>
+<text class="bp-annot" text-anchor="middle" x="130" y="103">Q1</text>
+<!-- Median -->
+<line stroke="var(--green,#1C3D6E)" stroke-dasharray="3,2" stroke-width="0.5" x1="192" x2="192" y1="138" y2="70"></line>
+<text class="bp-annot-b" fill="#1C3D6E" text-anchor="middle" x="192" y="60">Median</text>
+<!-- Q3 -->
+<line stroke="var(--text-secondary,#6b6b67)" stroke-dasharray="3,2" stroke-width="0.5" x1="280" x2="280" y1="138" y2="108"></line>
+<text class="bp-annot" text-anchor="middle" x="280" y="103">Q3</text>
+<!-- IQR fence -->
+<line stroke="var(--amber,#D97706)" stroke-dasharray="3,2" stroke-width="0.5" x1="503" x2="503" y1="148" y2="120"></line>
+<text class="bp-annot" fill="#D97706" text-anchor="middle" x="503" y="115">IQR Fence</text>
+<!-- Outlier label -->
+<text class="bp-annot" fill="#EF4444" x="570" y="148">4 outliers</text>
+<text class="bp-annot" fill="#EF4444" x="570" y="162">(0.4% of data)</text>
+<!-- IQR brace -->
+<line stroke="var(--blue,#1C3D6E)" stroke-width="1" x1="130" x2="280" y1="232" y2="232"></line>
+<line stroke="var(--blue,#1C3D6E)" stroke-width="1" x1="130" x2="130" y1="228" y2="236"></line>
+<line stroke="var(--blue,#1C3D6E)" stroke-width="1" x1="280" x2="280" y1="228" y2="236"></line>
+<text class="bp-annot" fill="#1C3D6E" text-anchor="middle" x="205" y="248">IQR = 240M</text>
+<text class="bp-annot" fill="#1C3D6E" text-anchor="middle" x="205" y="262">Fence = Q3 + 1.5×IQR = 680M</text>
+</svg>
+</div>
+<p>Reading this boxplot: the median loan is 180M VND — that's the typical customer. The middle 50% of loans (the box) fall between 80M–320M VND. Beyond the upper fence of 680M, we have 4 loans (0.4% of data) that are outliers by the IQR rule. These are not necessarily wrong — they may be high-value corporate or real-estate loans that genuinely exist in the portfolio.</p>
+<h2 id="decision-framework"><span class="num">05 — Decision</span>What to Do With Outliers</h2>
+<p>After identifying and classifying outliers, you have four options. Which one is right depends on the outlier type and your modeling objective.</p>
+<div class="chart-wrap">
+<div class="chart-title">Outlier Treatment Decision Table</div>
+<div class="chart-sub">Matched to outlier type and business context</div>
+<table class="data-table">
+<thead>
+<tr><th>Treatment</th><th>When to Use</th><th>Example in Banking</th><th>Risk</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Remove</strong></td>
+<td>Clearly erroneous; data entry mistake with no way to recover correct value</td>
+<td><code>income = 0</code> or <code>age = 2</code> — impossible values</td>
+<td>Lose real data if misclassified</td>
+</tr>
+<tr>
+<td><strong>Cap (Winsorize)</strong></td>
+<td>Legitimate but extreme; real customers you want to include, but value is too influential</td>
+<td>Cap <code>loan_amount</code> at 99th percentile (650M) — large loans still included but capped</td>
+<td>Distorts prediction for extreme-but-real cases</td>
+</tr>
+<tr>
+<td><strong>Transform</strong></td>
+<td>Right-skewed distribution; log transform compresses the tail without removing data</td>
+<td><code>log(annual_income)</code> — brings 5B VND CEO income closer to 500M median</td>
+<td>Coefficients harder to interpret in raw units</td>
+</tr>
+<tr>
+<td><strong>Keep as-is</strong></td>
+<td>Outlier is informative; model needs to learn its behavior</td>
+<td><code>num_late_payments = 18</code> — this person is very high risk; removing them would create a blind spot</td>
+<td>Instability in linear models; tree models handle it fine</td>
+</tr>
+<tr>
+<td><strong>Flag &amp; Segment</strong></td>
+<td>Outlier represents a fundamentally different customer type needing separate treatment</td>
+<td>Create <code>is_large_loan = True</code> indicator; build separate model or apply separate policy rule</td>
+<td>Increases model complexity; needs more data per segment</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout amber">
+<p><strong>The winsorization threshold question:</strong> Should you cap at the 95th, 99th, or 99.9th percentile? There is no universal answer. In consumer credit, 99th is common. In SME or corporate lending where variability is higher, 99.5th may be more appropriate. Always document your choice in your Model Development Document (MDD) so auditors and validators can review the justification.</p>
+</div>
+<h2 id="banking-insight"><span class="num">06 — The Paradox</span>Outliers in Banking Are Often the Point</h2>
+<p>Here is the uncomfortable truth about outlier handling in credit risk: <strong>the "outliers" are often exactly the borrowers you need to understand most.</strong></p>
+<p>Consider <code>num_late_payments</code>. A borrower with 18 late payments is a massive outlier — most borrowers have 0 or 1. But this borrower is also, almost certainly, a defaulter. If you remove them as an outlier, you're removing your highest-risk cases from the training data. Your model will then be systematically blind to severe credit deterioration patterns.</p>
+<!-- The Paradox Visual -->
+<div class="chart-wrap">
+<div class="chart-title">late_payments vs. is_default — Why Outliers Must Stay</div>
+<div class="chart-sub">Removing outliers on the left removes the highest-default-rate segment</div>
+<svg style="width:100%;height:auto;display:block" viewbox="0 0 660 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style>
             .par-lab{font-family:'DM Mono',monospace;font-size:10px;fill:var(--text-secondary,#6b6b67)}
             .par-val{font-family:'DM Sans',sans-serif;font-size:12px;fill:var(--text-secondary,#6b6b67)}
             .par-pct{font-family:'DM Mono',monospace;font-size:11px;font-weight:600}
           </style>
-        </defs>
-        <!-- Background zones -->
-        <rect x="70" y="15" width="300" height="165" rx="6" fill="var(--green-bg,#E1F5EE)" opacity="0.5"/>
-        <rect x="380" y="15" width="270" height="165" rx="6" fill="var(--red-bg,#FEE2E2)" opacity="0.5"/>
-
-        <!-- Zone labels -->
-        <text x="220" y="35" class="par-lab" text-anchor="middle" fill="#0F6E56">Normal range (kept)</text>
-        <text x="515" y="35" class="par-lab" text-anchor="middle" fill="#991B1B">Outlier zone (risky to remove)</text>
-
-        <!-- X axis -->
-        <line x1="70" y1="165" x2="640" y2="165" stroke="var(--border,rgba(0,0,0,0.15))" stroke-width="0.5"/>
-
-        <!-- Bars: default rate by num_late_payments group -->
-        <!-- 0: 4%, 1: 8%, 2-3: 15%, 4-5: 24%, 6-9: 38%, 10+: 62% -->
-        <!-- Bar height = rate * 120 (so 100% = 120px), base at y=165 -->
-        <rect x="90" y="117" width="45" height="48" rx="3" fill="var(--green,#1D9E75)"/>
-        <text x="112" y="112" class="par-pct" text-anchor="middle" fill="#1D9E75">4%</text>
-        <text x="112" y="183" class="par-lab" text-anchor="middle">0</text>
-
-        <rect x="155" y="69" width="45" height="96" rx="3" fill="var(--green,#1D9E75)" opacity="0.8"/>
-        <text x="177" y="64" class="par-pct" text-anchor="middle" fill="#1D9E75">8%</text>
-        <text x="177" y="183" class="par-lab" text-anchor="middle">1</text>
-
-        <rect x="220" y="75" width="45" height="90" rx="3" fill="var(--amber,#D97706)" opacity="0.7"/>
-        <text x="242" y="70" class="par-pct" text-anchor="middle" fill="#D97706">15%</text>
-        <text x="242" y="183" class="par-lab" text-anchor="middle">2–3</text>
-
-        <rect x="285" y="76" width="45" height="89" rx="3" fill="var(--amber,#D97706)"/>
-        <text x="307" y="71" class="par-pct" text-anchor="middle" fill="#D97706">24%</text>
-        <text x="307" y="183" class="par-lab" text-anchor="middle">4–5</text>
-
-        <rect x="395" y="119" width="45" height="46" rx="3" fill="var(--red,#EF4444)" opacity="0.7"/>
-        <text x="417" y="114" class="par-pct" text-anchor="middle" fill="#EF4444">38%</text>
-        <text x="417" y="183" class="par-lab" text-anchor="middle">6–9</text>
-
-        <rect x="460" y="91" width="45" height="74" rx="3" fill="var(--red,#EF4444)"/>
-        <text x="482" y="86" class="par-pct" text-anchor="middle" fill="#EF4444">62%</text>
-        <text x="482" y="183" class="par-lab" text-anchor="middle">10–14</text>
-
-        <rect x="530" y="60" width="45" height="105" rx="3" fill="#991B1B"/>
-        <text x="552" y="55" class="par-pct" text-anchor="middle" fill="#991B1B">88%</text>
-        <text x="552" y="183" class="par-lab" text-anchor="middle">15+</text>
-
-        <!-- Y-axis label -->
-        <text x="62" y="165" class="par-lab" text-anchor="end">0%</text>
-        <text x="62" y="117" class="par-lab" text-anchor="end">40%</text>
-        <text x="62" y="65" class="par-lab" text-anchor="end">80%</text>
-        <text x="350" y="12" class="par-lab" text-anchor="middle">Default Rate (%)</text>
-        <text x="350" y="197" class="par-lab" text-anchor="middle">num_late_payments (groups)</text>
-
-        <!-- Dashed fence line -->
-        <line x1="375" y1="15" x2="375" y2="175" stroke="#EF4444" stroke-width="1" stroke-dasharray="5,3"/>
-      </svg>
-    </div>
-
-    <p>Borrowers with 15+ late payments default at 88%. These are unambiguously the most important observations for a credit risk model to learn from. The IQR fence might flag them as outliers — but removing them would be catastrophic for model quality and, ultimately, for the bank's ability to price risk correctly.</p>
-
-    <div class="callout">
-      <p><strong>The right approach for late_payments:</strong> Keep all values as-is for model training. Consider log-transforming for linear models to reduce leverage. Create a binary flag <code>is_repeat_defaulter</code> if counts exceed a business threshold. Never remove — these records are signal, not noise.</p>
-    </div>
-
-    <div class="callout red">
-      <p><strong>Regulatory note:</strong> Under SBV Circular 11 and Basel model validation standards, your outlier treatment methodology must be documented and justified. "We removed outliers" is not acceptable documentation. The MDD must specify: which features, which thresholds, which method, and why — and must demonstrate that removal did not systematically exclude a protected or minority borrower group.</p>
-    </div>
-
-    <p>Outlier detection is ultimately a question of domain knowledge applied to data. No algorithm can tell you whether a 5-billion-VND income is real or erroneous — only the business context can. EDA is the bridge between the raw numbers and that judgment.</p>
-
-    <hr>
-    <!-- Post Nav -->
-    <div class="post-nav">
-      <a href="p5-multivariate.html">← P5: Multivariate Analysis</a>
-      <a href="p7-target.html">P7: Target Variable →</a>
-    </div>
-  </div>
+</defs>
+<!-- Background zones -->
+<rect fill="var(--green-bg,#EEF2F8)" height="165" opacity="0.5" rx="6" width="300" x="70" y="15"></rect>
+<rect fill="var(--red-bg,#FEE2E2)" height="165" opacity="0.5" rx="6" width="270" x="380" y="15"></rect>
+<!-- Zone labels -->
+<text class="par-lab" fill="#1C3D6E" text-anchor="middle" x="220" y="35">Normal range (kept)</text>
+<text class="par-lab" fill="#991B1B" text-anchor="middle" x="515" y="35">Outlier zone (risky to remove)</text>
+<!-- X axis -->
+<line stroke="var(--border,rgba(0,0,0,0.15))" stroke-width="0.5" x1="70" x2="640" y1="165" y2="165"></line>
+<!-- Bars: default rate by num_late_payments group -->
+<!-- 0: 4%, 1: 8%, 2-3: 15%, 4-5: 24%, 6-9: 38%, 10+: 62% -->
+<!-- Bar height = rate * 120 (so 100% = 120px), base at y=165 -->
+<rect fill="var(--green,#1C3D6E)" height="48" rx="3" width="45" x="90" y="117"></rect>
+<text class="par-pct" fill="#1C3D6E" text-anchor="middle" x="112" y="112">4%</text>
+<text class="par-lab" text-anchor="middle" x="112" y="183">0</text>
+<rect fill="var(--green,#1C3D6E)" height="96" opacity="0.8" rx="3" width="45" x="155" y="69"></rect>
+<text class="par-pct" fill="#1C3D6E" text-anchor="middle" x="177" y="64">8%</text>
+<text class="par-lab" text-anchor="middle" x="177" y="183">1</text>
+<rect fill="var(--amber,#D97706)" height="90" opacity="0.7" rx="3" width="45" x="220" y="75"></rect>
+<text class="par-pct" fill="#D97706" text-anchor="middle" x="242" y="70">15%</text>
+<text class="par-lab" text-anchor="middle" x="242" y="183">2–3</text>
+<rect fill="var(--amber,#D97706)" height="89" rx="3" width="45" x="285" y="76"></rect>
+<text class="par-pct" fill="#D97706" text-anchor="middle" x="307" y="71">24%</text>
+<text class="par-lab" text-anchor="middle" x="307" y="183">4–5</text>
+<rect fill="var(--red,#EF4444)" height="46" opacity="0.7" rx="3" width="45" x="395" y="119"></rect>
+<text class="par-pct" fill="#EF4444" text-anchor="middle" x="417" y="114">38%</text>
+<text class="par-lab" text-anchor="middle" x="417" y="183">6–9</text>
+<rect fill="var(--red,#EF4444)" height="74" rx="3" width="45" x="460" y="91"></rect>
+<text class="par-pct" fill="#EF4444" text-anchor="middle" x="482" y="86">62%</text>
+<text class="par-lab" text-anchor="middle" x="482" y="183">10–14</text>
+<rect fill="#991B1B" height="105" rx="3" width="45" x="530" y="60"></rect>
+<text class="par-pct" fill="#991B1B" text-anchor="middle" x="552" y="55">88%</text>
+<text class="par-lab" text-anchor="middle" x="552" y="183">15+</text>
+<!-- Y-axis label -->
+<text class="par-lab" text-anchor="end" x="62" y="165">0%</text>
+<text class="par-lab" text-anchor="end" x="62" y="117">40%</text>
+<text class="par-lab" text-anchor="end" x="62" y="65">80%</text>
+<text class="par-lab" text-anchor="middle" x="350" y="12">Default Rate (%)</text>
+<text class="par-lab" text-anchor="middle" x="350" y="197">num_late_payments (groups)</text>
+<!-- Dashed fence line -->
+<line stroke="#EF4444" stroke-dasharray="5,3" stroke-width="1" x1="375" x2="375" y1="15" y2="175"></line>
+</svg>
 </div>
-
+<p>Borrowers with 15+ late payments default at 88%. These are unambiguously the most important observations for a credit risk model to learn from. The IQR fence might flag them as outliers — but removing them would be catastrophic for model quality and, ultimately, for the bank's ability to price risk correctly.</p>
+<div class="callout">
+<p><strong>The right approach for late_payments:</strong> Keep all values as-is for model training. Consider log-transforming for linear models to reduce leverage. Create a binary flag <code>is_repeat_defaulter</code> if counts exceed a business threshold. Never remove — these records are signal, not noise.</p>
+</div>
+<div class="callout red">
+<p><strong>Regulatory note:</strong> Under SBV Circular 11 and Basel model validation standards, your outlier treatment methodology must be documented and justified. "We removed outliers" is not acceptable documentation. The MDD must specify: which features, which thresholds, which method, and why — and must demonstrate that removal did not systematically exclude a protected or minority borrower group.</p>
+</div>
+<p>Outlier detection is ultimately a question of domain knowledge applied to data. No algorithm can tell you whether a 5-billion-VND income is real or erroneous — only the business context can. EDA is the bridge between the raw numbers and that judgment.</p>
+<hr/>
+<!-- Post Nav -->
+<div class="post-nav">
+<a href="p5-multivariate.html">← P5: Multivariate Analysis</a>
+<a href="p7-target.html">P7: Target Variable →</a>
+</div>
+</div>
+</div><footer>
+<div class="wrap">
+<span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+<span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+<span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+<span>Updated December 2026</span>
+</div>
+</footer>
 <script>
   (function(){
     const saved = localStorage.getItem('theme');

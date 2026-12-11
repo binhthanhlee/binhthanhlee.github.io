@@ -249,3 +249,45 @@ table.res.ex u { text-decoration-color: #B4232A; text-decoration-thickness: 2px;
   table.res.txt { display: table; white-space: normal; }
   .eq { padding: 12px; font-size: 16px; }
 }
+
+/* ---------- Dark version: follows the visitor's system setting ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0D0E10;
+    --ink: #E8EAED;
+    --ink-2: #A3A9B2;
+    --ink-3: #737A84;
+    --rule: #2C3138;
+    --rule-2: #1E2226;
+    --navy: #8FB1E3;
+    --navy-tint: #161D28;
+  }
+  .bar { background: rgba(13,14,16,.92); }
+  .actions a.primary, .actions a.primary:hover { color: var(--paper); }
+  .actions a.primary:hover { background: var(--navy); }
+  .hero .photo img { filter: grayscale(12%) brightness(.94); }
+  /* charts, screenshots and diagrams are drawn for light paper: keep them on a light panel */
+  figure.fig img, figure.fig svg, .pitem .im, .prow .im, .pubentry figure img, .pub figure img { background: #F4F5F7; border-color: var(--rule); }
+  figure.fig.bare img, figure.fig.bare svg { background: #F4F5F7; padding: 10px; }
+  .pitem .im img, .prow .im img, figure.fig img { filter: brightness(.96); }
+  .logo { background: #F4F5F7; padding: 3px 6px; height: 28px; }
+  .legend i.team { background: transparent; border-color: var(--ink); }
+  table.res.ex u { text-decoration-color: #F08A8F; }
+  .katex { color: var(--ink); }
+  ::selection { background: #2B3A55; color: #fff; }
+
+  /* restyled blog posts */
+  html body, html body.dark {
+    --bg: #0D0E10; --bg-secondary: #17191C; --bg-card: #121417;
+    --text-primary: #E8EAED; --text-secondary: #A3A9B2;
+    --border: #2C3138; --border-hover: #4A5059;
+    --green: #8FB1E3; --green-bg: #161D28; --green-text: #A9C3EA;
+    --blue: #8FB1E3; --blue-bg: #161D28; --blue-text: #A9C3EA;
+    --purple: #8FB1E3; --purple-bg: #161D28; --purple-text: #A9C3EA;
+    --amber-bg: rgba(217,119,6,.14); --amber-text: #FCD34D;
+    --red-bg: rgba(239,68,68,.14); --red-text: #FCA5A5;
+    background: var(--paper); color: var(--ink);
+  }
+  html body .post-content code { background: #1E2226; color: var(--ink); }
+}

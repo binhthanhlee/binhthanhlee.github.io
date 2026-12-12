@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../resources/css/site.css?v=20261212a" />
+  <link rel="stylesheet" href="../resources/css/pages.css?v=20261212b" />
 </head>
 <body>
   <header class="bar">
@@ -30,74 +31,62 @@
       <button class="theme-toggle" type="button" aria-label="Switch theme" title="Light or dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </div>
   </header>
-  <main>
+  <main class="pg pg-index">
     <div class="wrap">
-      <section class="phead"><div><p class="crumb"><a href="../">Home</a> / Projects</p><h1>Machine learning and AI projects</h1><p class="lede">Each project page shows the system, what I did, the results and the code.</p></div></section>
-      <h2 class="group">Hackathons</h2>
-      <article class="prow">
-        <a class="im" href="bank-product-likelihood.html"><img src="../resources/img/covers/thumb-tcb.png" data-dark="../resources/img/covers/thumb-tcb-dark.png" alt="Illustration: customers by products, shaded by likelihood, with each customer’s top pick and its explanation" width="1200" height="750" loading="lazy"></a>
-        <div class="tx">
-          <p class="k">Second Prize · Hack &lt;CX&gt; Together 2025 · May–Jun 2025</p>
-          <h2><a href="bank-product-likelihood.html">Automated recommendation system for banking products</a></h2>
-          <p>LLM agents write the code that cleans bank data, a decision tree per product category gives each customer a likelihood, and an agent explains every recommendation to staff.</p>
-          <p class="mine"><b>My part:</b> the modelling and serving side: feature-selection and training agents, likelihood API, ranking and explanation agent, data layer; contributed to the team’s cleaning agents (65 of 90 commits).</p>
+      <section class="px-head"><p class="crumb"><a href="../">Home</a> / Projects</p><h1>Machine learning and AI projects</h1><p class="lede">A paper, two hackathon systems, two write-ups from industry work, and a tool. Each page explains why the work took the shape it did.</p></section>
+
+      <article class="px-lead">
+        <div class="px-lead-tx">
+          <p class="px-kind">Research, published</p>
+          <h2><a href="../research/">Spelling correction that knows when to leave a word alone</a></h2>
+          <p class="px-th"><span class="x">ngon <s>thì</s></span> <span class="y">ngon <b>TH</b></span></p>
+          <p>A Transformer with a copy path, so Vietnamese names and acronyms it has never seen come through unchanged. Against a BPE baseline on the same data, the copy path with punctuation handling raised error-detection F1 from 55.7 to 71.8.</p>
+          <p class="px-meta">ICAISC 2024, Springer LNCS. My bachelor’s thesis, graded 9.9/10. I built the error generator and data, adapted and trained the model, ran the experiments and wrote the paper.</p>
+          <div class="links"><a href="../research/">Read the paper page</a><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a><a href="https://github.com/binhthanhlee/Pointer-Network">Code</a></div>
+        </div>
+        <a class="px-lead-im" href="../research/"><img src="../resources/img/covers/thumb-research.png" data-dark="../resources/img/covers/thumb-research-dark.png" alt="Illustration: the company name TH copied unchanged from input to output instead of being changed to thì" width="1200" height="750"></a>
+      </article>
+
+      <h2 class="px-group">Two hackathons, two prizes</h2>
+      <div class="px-pair">
+        <article class="px-card c-bank">
+          <a class="im" href="bank-product-likelihood.html"><img src="../resources/img/covers/thumb-tcb.png" data-dark="../resources/img/covers/thumb-tcb-dark.png" alt="Illustration: customers by products, shaded by likelihood, with each customer’s top pick and its explanation" width="1200" height="750" loading="lazy"></a>
+          <p class="px-prize">Second Prize, Hack &lt;CX&gt; Together 2025</p>
+          <h3><a href="bank-product-likelihood.html">Automated recommendation system for banking products</a></h3>
+          <p>LLM agents clean bank data and choose features from a product brief; one decision tree per product category gives each customer a likelihood, and an agent explains each recommendation to staff.</p>
+          <p class="mine">I built the modelling and serving side and the data layer, and contributed to the cleaning agents: 65 of 90 commits.</p>
           <div class="links"><a href="bank-product-likelihood.html">Read the write-up</a><a href="https://github.com/bhdl-ai/tcb-ai">Code</a></div>
-        </div>
-      </article>
-      <article class="prow">
-        <a class="im" href="hospital-insight-pipeline.html"><img src="../resources/img/covers/thumb-nrc.png" data-dark="../resources/img/covers/thumb-nrc-dark.png" alt="Illustration: patient comments tagged by sentiment, summarised per hospital department" width="1200" height="750" loading="lazy"></a>
-        <div class="tx">
-          <p class="k">Runner-up · NRC × FPT Hackathon 2024 · Oct 2024</p>
-          <h2><a href="hospital-insight-pipeline.html">Insight pipeline for hospital data</a></h2>
-          <p>A prototype analyst: it asks ten questions of a survey, runs the analysis in a sandbox, reads its own charts and sorts comments by department and sentiment.</p>
-          <p class="mine"><b>My part:</b> technical lead; designed both pipelines, guided teammates’ code, wrote question generation, reasoning and actions, and the data layer (37 of 110 commits).</p>
+        </article>
+        <article class="px-card c-hosp">
+          <a class="im" href="hospital-insight-pipeline.html"><img src="../resources/img/covers/thumb-nrc.png" data-dark="../resources/img/covers/thumb-nrc-dark.png" alt="Illustration: patient comments tagged by sentiment, summarised per hospital department" width="1200" height="750" loading="lazy"></a>
+          <p class="px-prize">Runner-up, NRC × FPT Hackathon 2024</p>
+          <h3><a href="hospital-insight-pipeline.html">Insight pipeline for hospital data</a></h3>
+          <p>A prototype that proposes ten questions about a patient survey, runs the analysis in a sandbox, reads its own charts, and sorts every comment by department and sentiment.</p>
+          <p class="mine">Technical lead: I designed both pipelines, guided teammates’ code and wrote question generation, reasoning and actions, and the data layer: 37 of 110 commits.</p>
           <div class="links"><a href="hospital-insight-pipeline.html">Read the write-up</a><a href="https://github.com/bhdl-ai/nrc-ai">Code</a></div>
-        </div>
-      </article>
-      <h2 class="group">Research</h2>
-      <article class="prow">
-        <a class="im" href="../research/"><img src="../resources/img/covers/thumb-research.png" data-dark="../resources/img/covers/thumb-research-dark.png" alt="Illustration: the company name TH copied unchanged from input to output instead of being changed to thì" width="1200" height="750" loading="lazy"></a>
-        <div class="tx">
-          <p class="k">ICAISC 2024 · Springer LNCS · bachelor’s thesis, 9.9/10</p>
-          <h2><a href="../research/">Spelling correction with a pointer network</a></h2>
-          <p>A Transformer that copies words it has never seen instead of “correcting” them. Against a BPE baseline on the same data, the copy path with punctuation handling raised error-detection F1 from 55.7 to 71.8.</p>
-          <p class="mine"><b>My part:</b> error generator and data preparation, adapting and training the model, experiments, paper writing.</p>
-          <div class="links"><a href="../research/">Method and results</a><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a><a href="https://github.com/binhthanhlee/Pointer-Network">Code</a></div>
-        </div>
-      </article>
-      <h2 class="group">Work, written up</h2>
-      <article class="prow">
-        <a class="im" href="../blog/building-credit-score-models-in-digital-bank.html"><img src="../resources/img/covers/thumb-credit.png" data-dark="../resources/img/covers/thumb-credit-dark.png" alt="Illustration: score distributions of good and bad customers with a cut-off" width="1200" height="750" loading="lazy"></a>
-        <div class="tx">
-          <p class="k">7-part series · from my work at Cake by VPBank</p>
-          <h2><a href="../blog/building-credit-score-models-in-digital-bank.html">Credit score models in a digital bank</a></h2>
-          <p>Problem framing, data sources, EDA, training, business impact, deployment and monitoring. My work is confidential, so the series uses illustrative data.</p>
-          
-          <div class="links"><a href="../blog/building-credit-score-models-in-digital-bank.html">Read the series</a></div>
-        </div>
-      </article>
-      <article class="prow">
-        <a class="im" href="../blog/text-embedding-at-scale.html"><img src="../resources/img/covers/thumb-embedding.png" data-dark="../resources/img/covers/thumb-embedding-dark.png" alt="Illustration: embedded points in clusters, a query and its nearest neighbours" width="1200" height="750" loading="lazy"></a>
-        <div class="tx">
-          <p class="k">Article · from my work at Coc Coc</p>
-          <h2><a href="../blog/text-embedding-at-scale.html">Embedding search at scale</a></h2>
-          <p>Choosing, fine-tuning and serving text embedding models for ad search: 30 million ads, 7 million requests a day.</p>
-          
-          <div class="links"><a href="../blog/text-embedding-at-scale.html">Read the article</a></div>
-        </div>
-      </article>
-      <h2 class="group">Tools</h2>
-      <article class="prow">
+        </article>
+      </div>
+
+      <h2 class="px-group">From my work, written up</h2>
+      <div class="px-mini">
+        <article>
+          <a class="im" href="../blog/building-credit-score-models-in-digital-bank.html"><img src="../resources/img/covers/thumb-credit.png" data-dark="../resources/img/covers/thumb-credit-dark.png" alt="Illustration: score distributions of good and bad customers with a cut-off" width="1200" height="750" loading="lazy"></a>
+          <div><h3><a href="../blog/building-credit-score-models-in-digital-bank.html">Credit score models in a digital bank</a></h3>
+          <p>A seven-part series from Cake by VPBank: problem framing, data, EDA, training, business impact, deployment and monitoring. The work is confidential, so the series uses illustrative data.</p></div>
+        </article>
+        <article>
+          <a class="im" href="../blog/text-embedding-at-scale.html"><img src="../resources/img/covers/thumb-embedding.png" data-dark="../resources/img/covers/thumb-embedding-dark.png" alt="Illustration: embedded points in clusters, a query and its nearest neighbours" width="1200" height="750" loading="lazy"></a>
+          <div><h3><a href="../blog/text-embedding-at-scale.html">Embedding search at scale</a></h3>
+          <p>From Coc Coc: choosing, fine-tuning and serving text embedding models for ad search, with 30 million ads and 7 million requests a day.</p></div>
+        </article>
+      </div>
+
+      <aside class="px-tool">
         <a class="im" href="../auto-eda.html"><img src="../resources/img/covers/thumb-autoeda.png" data-dark="../resources/img/covers/thumb-autoeda-dark.png" alt="Illustration: histogram, box plots, scatter plot and correlation grid" width="1200" height="750" loading="lazy"></a>
-        <div class="tx">
-          <p class="k">Open source · 2026</p>
-          <h2><a href="../auto-eda.html">Auto EDA</a></h2>
-          <p>A CSV explorer for the first look at a dataset: overview, insights, distributions and correlations. It runs in the browser, so no data is uploaded.</p>
-          
-          <div class="links"><a href="../auto-eda.html">Open the tool</a><a href="https://github.com/binhthanhlee/binhthanhlee.github.io/tree/main/auto-eda">Code</a></div>
-        </div>
-      </article>
-      <h2 class="group">Earlier projects</h2>
+        <p><b><a href="../auto-eda.html">Auto EDA</a></b>, an open-source tool from 2026: drop in a CSV for a first look at the data, with an overview, insights, distributions and correlations. It runs in your browser, so nothing is uploaded. <a href="https://github.com/binhthanhlee/binhthanhlee.github.io/tree/main/auto-eda">Code</a></p>
+      </aside>
+
+      <h2 class="px-group">Earlier projects</h2>
       <ul class="plain">
         <li><span class="when">Apr 2024</span><span><a href="https://github.com/binhthanhlee/onnx">Model serving with ONNX, TorchServe and DVC</a><span class="d">Export PyTorch models to ONNX, serve with TorchServe, version models and data with DVC.</span></span><span></span></li>
         <li><span class="when">Nov 2023</span><span><a href="https://github.com/binhthanhlee/SC-CopyNet">SC-CopyNet</a><span class="d">First experiments on Vietnamese spelling correction with a copy mechanism.</span></span><span></span></li>

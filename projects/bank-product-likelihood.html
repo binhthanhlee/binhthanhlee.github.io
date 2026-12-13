@@ -6,8 +6,8 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LLM agents for bank product propensity – Binh Thanh Le</title>
-  <meta name="description" content="Second Prize at Hack &lt;CX&gt; Together 2025: LLM agents clean bank data and choose features, one decision tree per product category scores every customer, and an agent explains each recommendation." />
+  <title>Bank product recommendations: data pipelines and LLM agents – Binh Thanh Le</title>
+  <meta name="description" content="Second Prize at Hack &lt;CX&gt; Together 2025: a pipeline from raw bank tables to explained recommendations, with LLM agents for data preparation, feature selection and explanation, and one decision tree per product category." />
   <meta name="author" content="Binh Thanh Le" />
   <link rel="canonical" href="https://binhthanhlee.github.io/projects/bank-product-likelihood.html" />
   <link rel="icon" href="../resources/img/icon/favicon.svg" type="image/svg+xml" />
@@ -16,15 +16,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://binhthanhlee.github.io/projects/bank-product-likelihood.html" />
   <meta property="og:site_name" content="Binh Thanh Le" />
-  <meta property="og:title" content="LLM agents for bank product propensity – Binh Thanh Le" />
-  <meta property="og:description" content="Second Prize at Hack &lt;CX&gt; Together 2025: LLM agents clean bank data and choose features, one decision tree per product category scores every customer, and an agent explains each recommendation." />
+  <meta property="og:title" content="Bank product recommendations: data pipelines and LLM agents – Binh Thanh Le" />
+  <meta property="og:description" content="Second Prize at Hack &lt;CX&gt; Together 2025: a pipeline from raw bank tables to explained recommendations, with LLM agents for data preparation, feature selection and explanation, and one decision tree per product category." />
   <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/covers/cover-tcb.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../resources/css/site.css?v=20261212a" />
-  <link rel="stylesheet" href="../resources/css/pages.css?v=20261213b" />
+  <link rel="stylesheet" href="../resources/css/pages.css?v=20261213c" />
 </head>
 <body>
   <header class="bar">
@@ -38,44 +38,71 @@
     <div class="wrap">
       <header class="bank-head">
         <p class="crumb"><a href="../">Home</a> / <a href="./">Projects</a> / Automated recommendation system for banking products</p>
-        <h1 class="bank-h1">LLM agents that set up a bank’s propensity models, with a decision tree staff can read</h1>
-        <p class="bank-q">The brief at Hack &lt;CX&gt; Together 2025: for every customer and every product, how likely is the customer to take it up, and why?</p>
+        <h1 class="bank-h1">From raw bank tables to recommendations staff can check: data pipelines, LLM agents and one readable model per product</h1>
         <div class="bank-meta">
-          <p>Our team’s answer won <b>Second Prize</b>; 106 teams registered. BK Fintech (HUST × Techcombank), May–June 2025. Team BHDL from FPT University, five people. Entry title: “Real-time Compatibility Scoring Engine for Personalized Financial Product Recommendations”. <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">Results</a></p>
-          <p>I built the modelling and serving side: feature selection, training, scoring and explanation, and the data layer; I also contributed to the cleaning agents. 65 of the 90 commits are mine. Everything ran on mock bank data, so there is no accuracy figure to report. <a href="https://github.com/bhdl-ai/tcb-ai">Code on GitHub</a></p>
+          <p><b>Second Prize</b> at Hack &lt;CX&gt; Together 2025 (BK Fintech, HUST × Techcombank; 106 teams registered), May–June 2025. Team BHDL from FPT University, five people. Entry title: “Real-time Compatibility Scoring Engine for Personalized Financial Product Recommendations”. <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">Results</a></p>
+          <p>I built the modelling and serving side (stages 3 to 6 below) and the data layer, and contributed to the data-preparation agents: 65 of the 90 commits. All data was mock bank data, so there is no accuracy figure. <a href="https://github.com/bhdl-ai/tcb-ai">Code on GitHub</a></p>
         </div>
       </header>
+      <figure class="journey wide">
+  <p class="jl">Data preparation</p><ol class="jr"><li class="jd">Raw bank tables</li><li class="jp o-anhme"><a href="#stage-1"><span class="n">1</span>Profile</a></li><li class="jd">Column report</li><li class="jp o-anhme"><a href="#stage-2"><span class="n">2</span>Clean</a></li><li class="jd">Cleaned tables</li></ol>
+  <p class="jgap">The modelling side reads the same database through one data layer; in the demo the two halves were run as separate steps, and modelling used a prepared mock table.</p>
+  <p class="jl">Modelling and serving</p><ol class="jr"><li class="jd">Customer × product table</li><li class="jp o-me"><a href="#stage-3"><span class="n">3</span>Choose features</a></li><li class="jd">Feature list</li><li class="jp o-me"><a href="#stage-4"><span class="n">4</span>Train</a></li><li class="jd">Tree and encoders</li><li class="jp o-me"><a href="#stage-5"><span class="n">5</span>Score</a></li><li class="jd">Likelihood table</li><li class="jp o-me"><a href="#stage-6"><span class="n">6</span>Explain</a></li><li class="jd">Reason for staff</li></ol>
+  <div class="jkey"><span class="k-d">Data</span><span class="k-me">Step built by me</span><span class="k-anh">Step built by Anh Dinh Nguyen, with parts by me</span></div>
+  <figcaption>The data’s journey from raw tables to a reason staff can read. Select a step to jump to it.</figcaption>
+</figure>
 
       <article class="article">
-        <h2>The idea</h2>
-        <p>Banks usually answer this brief with propensity models: one model per product or product category, trained on which customers took which product, as in the Santander product-recommendation task [1]. Two things make that slow. Every category needs its own features, chosen by someone who knows the product, and staff will not act on a score they cannot question.</p>
-        <p>By 2025, research had shown that LLMs can help with the first: CAAFE writes new features from a description of the dataset [2], LLM-Select picks predictive features from their names alone [3], and agents such as Data Interpreter run whole data-science tasks as code [4]. Handing an LLM the whole task makes it hard to check, though, and a bank must be able to check.</p>
-        <p>So we split the work. LLM agents do the language work: read raw tables, write cleaning code, choose features from a product brief, and explain results. The prediction itself stays with a small decision tree per category, so every likelihood can be traced to a few readable rules.</p>
-
-        <h2>The AI pipeline</h2>
-        <ol class="pipe wide">
-          <li class="o-anhme"><b>Read the tables</b><span>schema analysis agent</span></li>
-          <li class="o-anhme"><b>Write cleaning code</b><span>cleaning agent</span></li>
-          <li class="o-me"><b>Choose features</b><span>feature-selection agent</span></li>
-          <li class="o-me"><b>Train a tree</b><span>training agent</span></li>
-          <li class="o-me"><b>Score everyone</b><span>likelihood API</span></li>
-          <li class="o-me"><b>Explain one</b><span>explanation agent</span></li>
+        <h2>From brief to requirements</h2>
+        <p>The brief: for every customer and every product, how likely is the customer to take it up, and why? Turned into what a system has to do:</p>
+        <ol class="reqs">
+          <li id="r1"><b>Work from raw bank tables.</b> Source tables have wrong types, mixed formats and missing values, and each source is different.</li>
+          <li id="r2"><b>Model each product category separately.</b> This is the usual propensity set-up, as in the Santander product-recommendation task [1], but each category needs its own features, chosen by someone who knows the product. LLMs had recently been shown to help here: CAAFE writes new features from a dataset description [2], and LLM-Select picks features from their names alone [3].</li>
+          <li id="r3"><b>Score every customer–product pair, and store the scores</b> so the app can rank and show them without waiting.</li>
+          <li id="r4"><b>Explain every score</b> in words staff understand, or they will not act on it.</li>
+          <li id="r5"><b>Let a person check and correct each step.</b> Agents that run a whole data-science task alone, such as Data Interpreter [4], are hard to audit, and a bank must be able to audit.</li>
         </ol>
-        <p class="pipe-key"><span class="o-me">My code</span> <span class="o-anhme">Anh Dinh Nguyen’s code, with parts by me</span></p>
-        <p>Most agents follow one pattern: two LLM calls. The first reasons in free text, which streams to the screen so staff can follow and correct it. The second extracts a strict output from that text, a JSON object or plain code, which the next step can use directly. Readable reasoning for people, exact output for the code.</p>
 
-        <h3>1. Read the raw tables <span class="who">Anh’s code, parts by me</span></h3>
-        <p>The schema analysis agent receives each column’s name and stored type and 20 sample records. It is asked, for every column, for its business purpose, its real type (a date stored as text, say), its format, whether values are unique, the share of missing values, patterns, value range and quality problems. The extraction call turns this into one JSON entry per column.</p>
+        <h2>Design decisions</h2>
+        <table class="dd">
+          <tbody>
+            <tr><td>LLMs do the language work: read tables, write cleaning code, choose features, explain. A small decision tree per category makes every prediction.</td><td>Requirements 2, 4</td></tr>
+            <tr><td>Each agent makes two LLM calls: one reasons in free text, streamed to the screen; one extracts strict output, JSON or code, for the next step.</td><td>Requirements 1, 5</td></tr>
+            <tr><td>Each stage is its own route in one service, so staff run, read and correct stages one at a time.</td><td>Requirement 5</td></tr>
+            <tr><td>Scores are computed in batch per category and written to a table; explanations are generated on demand.</td><td>Requirements 3, 4</td></tr>
+          </tbody>
+        </table>
 
-        <h3>2. Write cleaning code, one column at a time <span class="who">Anh’s code, parts by me</span></h3>
-        <p>For each column in that analysis, the cleaning agent reasons about type conversion, missing values, formats, business rules and outliers, then the extraction call returns only pandas code that edits that one column in place, wrapped in a try–except. The service runs the code on the table cleaned so far, so each column builds on the last, and streams each result to the screen. Staff can also describe a fix in plain words, such as “only true or false”, and get code for it (screens 3 and 4 below). A data-quality step was planned after cleaning; in the demo it returned a fixed score.</p>
+        <h2>The data’s journey</h2>
+        <p>Six stages, each with what goes in, what comes out and who built it, followed by its screens from the demo. The web app in the screenshots was built by teammates; select a screen to open it full size.</p>
 
-        <h3>3. Choose features from the product brief <span class="who w-mine">My code</span></h3>
-        <p>A model for debit cards needs different signals from a model for savings. The feature-selection agent applies the LLM-Select idea [3] in the same two calls. The reasoning call receives the product’s name, description and target customer, plus the name and description of every customer field, and must pick only from those fields, never invent new ones. Earlier chat messages are passed back in, so when staff say “drop age and income tier”, the next list takes that into account (screens 6 and 7). The extraction call returns the list as JSON.</p>
+        <section class="stage" id="stage-1">
+          <h3><span class="sn">1</span> Profile the raw tables</h3>
+          <dl class="io"><div><dt>In</dt><dd>Column names and stored types, 20 sample records</dd></div><div><dt>Out</dt><dd>One JSON entry per column</dd></div><div><dt>Built by</dt><dd><span class="who">Anh Dinh Nguyen, with parts by me</span> The data layer that reads the source: <span class="who w-mine">Me</span></dd></div></dl>
+          <p>The schema analysis agent is asked, for every column, for its business purpose, its real type (a date stored as text, say), its format, whether values are unique, the share of missing values, patterns, value range and quality problems. The extraction call turns that report into JSON, which drives the next stage.</p>
+        </section>
+        <figure class="shots wide"><ol><li><a href="../resources/img/projects/tcb-2.jpg"><img src="../resources/img/projects/tcb-2.jpg" alt="Demo screen: Load a raw table: here mock ATM transactions, with wrong types and odd values." loading="lazy"></a><span>Load a raw table: here mock ATM transactions, with wrong types and odd values.</span></li><li><a href="../resources/img/projects/tcb-3.jpg"><img src="../resources/img/projects/tcb-3.jpg" alt="Demo screen: The schema analysis agent describes each column and its problems." loading="lazy"></a><span>The schema analysis agent describes each column and its problems.</span></li></ol></figure>
 
-        <h3>4. Build the training table and train one tree <span class="who w-mine">My code</span></h3>
-        <p>For a category such as credit cards, each row is one customer–product pair, labelled with whether the customer adopted that product. Only the chosen fields are kept. A five-number peer-cluster vector is split into five columns; list and dictionary fields and ID columns are dropped; text fields are label-encoded, and the encoders are saved with the model so that scoring uses the same codes.</p>
-        <p>The model is a scikit-learn decision tree with a maximum depth of 5, trained on a random 80% of rows and evaluated on the other 20%. After training, the tree is exported twice: as text, which an LLM turns into a plain-language summary for the product owner, and as JSON, which the web app draws. A pair follows the splits down to one leaf, and its likelihood is the share of training rows in that leaf that adopted the product.</p>
+        <section class="stage" id="stage-2">
+          <h3><span class="sn">2</span> Clean, one column at a time</h3>
+          <dl class="io"><div><dt>In</dt><dd>The column report and the table</dd></div><div><dt>Out</dt><dd>A cleaned table, and the code that cleaned it</dd></div><div><dt>Built by</dt><dd><span class="who">Anh Dinh Nguyen, with parts by me</span></dd></div></dl>
+          <p>For each column, the cleaning agent reasons about type conversion, missing values, formats, business rules and outliers; the extraction call returns only pandas code that edits that one column in place, inside a try–except. The service runs it on the table cleaned so far, so each column builds on the last, and streams each result. Staff can also describe a fix in plain words and get code for it. A data-quality score was planned after cleaning; in the demo it was a fixed value.</p>
+        </section>
+        <figure class="shots wide"><ol><li><a href="../resources/img/projects/tcb-4.jpg"><img src="../resources/img/projects/tcb-4.jpg" alt="Demo screen: Staff describe a fix in plain words: “only true or false”." loading="lazy"></a><span>Staff describe a fix in plain words: “only true or false”.</span></li><li><a href="../resources/img/projects/tcb-5.jpg"><img src="../resources/img/projects/tcb-5.jpg" alt="Demo screen: The cleaning agent writes pandas code for that column." loading="lazy"></a><span>The cleaning agent writes pandas code for that column.</span></li><li><a href="../resources/img/projects/tcb-6.jpg"><img src="../resources/img/projects/tcb-6.jpg" alt="Demo screen: The cleaned column is profiled: rows, unique values, type." loading="lazy"></a><span>The cleaned column is profiled: rows, unique values, type.</span></li></ol></figure>
+
+        <section class="stage" id="stage-3">
+          <h3><span class="sn">3</span> Choose features for a product category</h3>
+          <dl class="io"><div><dt>In</dt><dd>Product name, description and target customer; name and meaning of 71 customer, product and usage fields</dd></div><div><dt>Out</dt><dd>A list of field names</dd></div><div><dt>Built by</dt><dd><span class="who w-mine">Me</span></dd></div></dl>
+          <p>The reasoning call must pick only from the given fields, never invent new ones, and explain each choice. Earlier chat messages are passed back in, so when staff push back, the next list takes that into account. The extraction call returns the final list as JSON.</p>
+        </section>
+        <figure class="shots wide"><ol><li><a href="../resources/img/projects/tcb-7.jpg"><img src="../resources/img/projects/tcb-7.jpg" alt="Demo screen: For debit cards, the agent proposes features with a reason for each." loading="lazy"></a><span>For debit cards, the agent proposes features with a reason for each.</span></li><li><a href="../resources/img/projects/tcb-8.jpg"><img src="../resources/img/projects/tcb-8.jpg" alt="Demo screen: Staff ask to drop age and income tier; the list is revised." loading="lazy"></a><span>Staff ask to drop age and income tier; the list is revised.</span></li></ol></figure>
+
+        <section class="stage" id="stage-4">
+          <h3><span class="sn">4</span> Build the training table and train one tree</h3>
+          <dl class="io"><div><dt>In</dt><dd>The customer × product table and the feature list</dd></div><div><dt>Out</dt><dd>A saved tree with its encoders, scores, and a plain-language summary</dd></div><div><dt>Built by</dt><dd><span class="who w-mine">Me</span></dd></div></dl>
+          <p>Each row is one customer–product pair in the category, labelled with whether the customer adopted the product. Only the chosen fields are kept; a five-number peer-cluster vector becomes five columns; list, dictionary and ID columns are dropped; text fields are label-encoded, and the encoders are saved with the model so scoring uses the same codes.</p>
+          <p>The model is a scikit-learn decision tree with a maximum depth of 5, trained on a random 80% of rows and evaluated on the rest. It is exported as text, which an LLM turns into a summary for the product owner, and as JSON, which the app draws. A pair’s likelihood is the share of training rows in its leaf that adopted the product:</p>
+        </section>
         <figure class="dtree wide" id="dtree">
   <div class="tr-wrap"><svg viewBox="0 0 1040 352" class="tr-svg" role="img" aria-label="Decision tree with four levels"><path d="M576,64 C576,88 297,88 297,112" class="tr-e" data-to="1"/><text x="436" y="84" class="tr-el">yes</text><path d="M576,64 C576,88 854,88 854,112" class="tr-e" data-to="8"/><text x="715" y="84" class="tr-el">no</text><path d="M297,156 C297,180 149,180 149,204" class="tr-e" data-to="2"/><text x="223" y="176" class="tr-el">yes</text><path d="M297,156 C297,180 446,180 446,204" class="tr-e" data-to="5"/><text x="371" y="176" class="tr-el">no</text><path d="M149,248 C149,272 74,272 74,296" class="tr-e" data-to="3"/><text x="111" y="268" class="tr-el">yes</text><path d="M149,248 C149,272 223,272 223,296" class="tr-e" data-to="4"/><text x="186" y="268" class="tr-el">no</text><path d="M446,248 C446,272 371,272 371,296" class="tr-e" data-to="6"/><text x="409" y="268" class="tr-el">yes</text><path d="M446,248 C446,272 520,272 520,296" class="tr-e" data-to="7"/><text x="483" y="268" class="tr-el">no</text><path d="M854,156 C854,180 743,180 743,204" class="tr-e" data-to="9"/><text x="799" y="176" class="tr-el">yes</text><path d="M854,156 C854,180 966,180 966,204" class="tr-e" data-to="12"/><text x="910" y="176" class="tr-el">no</text><path d="M743,248 C743,272 669,272 669,296" class="tr-e" data-to="10"/><text x="706" y="268" class="tr-el">yes</text><path d="M743,248 C743,272 817,272 817,296" class="tr-e" data-to="11"/><text x="780" y="268" class="tr-el">no</text><g class="tr-n split" data-i="0" tabindex="0" role="button" style="--p:0.190"><rect x="487" y="20" width="178" height="44" rx="5"/><text x="576" y="39" class="t1">brand_loyalty_score ≤ 88.5</text><text x="576" y="53" class="t2">686 rows</text></g><g class="tr-n split" data-i="1" tabindex="0" role="button" style="--p:0.178"><rect x="208" y="112" width="178" height="44" rx="5"/><text x="297" y="131" class="t1">education_level ≤ 3.5</text><text x="297" y="145" class="t2">668 rows</text></g><g class="tr-n split" data-i="2" tabindex="0" role="button" style="--p:0.166"><rect x="60" y="204" width="178" height="44" rx="5"/><text x="149" y="223" class="t1">num_dependents ≤ 4.5</text><text x="149" y="237" class="t2">643 rows</text></g><g class="tr-n leaf" data-i="3" tabindex="0" role="button" style="--p:0.161"><rect x="18" y="296" width="112" height="44" rx="5"/><rect class="pb" x="24" y="332" width="16.1" height="4" rx="2"/><text x="74" y="315" class="t1">0.16</text><text x="74" y="329" class="t2">102 of 634 adopted</text></g><g class="tr-n leaf" data-i="4" tabindex="0" role="button" style="--p:0.556"><rect x="167" y="296" width="112" height="44" rx="5"/><rect class="pb" x="173" y="332" width="55.6" height="4" rx="2"/><text x="223" y="315" class="t1">0.56</text><text x="223" y="329" class="t2">5 of 9 adopted</text></g><g class="tr-n split" data-i="5" tabindex="0" role="button" style="--p:0.480"><rect x="357" y="204" width="178" height="44" rx="5"/><text x="446" y="223" class="t1">has_insurance_policy ≤ 0.5</text><text x="446" y="237" class="t2">25 rows</text></g><g class="tr-n leaf" data-i="6" tabindex="0" role="button" style="--p:0.316"><rect x="315" y="296" width="112" height="44" rx="5"/><rect class="pb" x="321" y="332" width="31.6" height="4" rx="2"/><text x="371" y="315" class="t1">0.32</text><text x="371" y="329" class="t2">6 of 19 adopted</text></g><g class="tr-n leaf" data-i="7" tabindex="0" role="button" style="--p:1.000"><rect x="464" y="296" width="112" height="44" rx="5"/><rect class="pb" x="470" y="332" width="100.0" height="4" rx="2"/><text x="520" y="315" class="t1">1.00</text><text x="520" y="329" class="t2">6 of 6 adopted</text></g><g class="tr-n split" data-i="8" tabindex="0" role="button" style="--p:0.611"><rect x="765" y="112" width="178" height="44" rx="5"/><text x="854" y="131" class="t1">digital_engagement_score ≤ 71.5</text><text x="854" y="145" class="t2">18 rows</text></g><g class="tr-n split" data-i="9" tabindex="0" role="button" style="--p:0.786"><rect x="654" y="204" width="178" height="44" rx="5"/><text x="743" y="223" class="t1">utility_payment_consistency ≤ 0.925</text><text x="743" y="237" class="t2">14 rows</text></g><g class="tr-n leaf" data-i="10" tabindex="0" role="button" style="--p:1.000"><rect x="613" y="296" width="112" height="44" rx="5"/><rect class="pb" x="619" y="332" width="100.0" height="4" rx="2"/><text x="669" y="315" class="t1">1.00</text><text x="669" y="329" class="t2">8 of 8 adopted</text></g><g class="tr-n leaf" data-i="11" tabindex="0" role="button" style="--p:0.500"><rect x="761" y="296" width="112" height="44" rx="5"/><rect class="pb" x="767" y="332" width="50.0" height="4" rx="2"/><text x="817" y="315" class="t1">0.50</text><text x="817" y="329" class="t2">3 of 6 adopted</text></g><g class="tr-n leaf" data-i="12" tabindex="0" role="button" style="--p:0.000"><rect x="910" y="204" width="112" height="44" rx="5"/><rect class="pb" x="916" y="240" width="0.0" height="4" rx="2"/><text x="966" y="223" class="t1">0.00</text><text x="966" y="237" class="t2">0 of 4 adopted</text></g></svg></div>
   <div class="tr-note" aria-live="polite"></div>
@@ -88,15 +115,23 @@ f.querySelectorAll(".tr-e").forEach(function(e){e.classList.toggle("on",p.indexO
 for(var j=0;j<p.length-1;j++){var c=N[p[j]].c.replace("<=","≤"),yes=N[p[j]].k[0]===p[j+1];h.push(yes?c:c.replace("≤",">"))}
 var n=N[i],pr=(n.y/n.n);note.innerHTML=(N[i].k.length?"<p>Inner node: "+n.n+" rows reach it. Select a leaf to see a likelihood.</p>":"<p><b>Path:</b> "+h.join(" <span>and</span> ")+"</p><p><b>Likelihood</b> = adopters in this leaf ÷ rows in this leaf = "+n.y+" ÷ "+n.n+" = <b>"+pr.toFixed(2)+"</b>. Every customer–product pair that lands here gets this number.</p>")}
 f.querySelectorAll(".tr-n").forEach(function(g){g.addEventListener("click",function(){s(g.dataset.i)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();s(g.dataset.i)}})});s("4")})();</script>
+        <figure class="shots wide"><ol><li><a href="../resources/img/projects/tcb-9.jpg"><img src="../resources/img/projects/tcb-9.jpg" alt="Demo screen: One tree trained for the category, with its scores (mock data)." loading="lazy"></a><span>One tree trained for the category, with its scores (mock data).</span></li></ol></figure>
 
-        <h3>5. Score every customer <span class="who w-mine">My code</span></h3>
-        <p>The likelihood API loads the saved tree and its encoders, scores every customer–product pair in the category, and writes each likelihood to the database in a background thread, so the request returns at once. With each score it stores the model’s feature importances above 0.01, sorted.</p>
+        <section class="stage" id="stage-5">
+          <h3><span class="sn">5</span> Score every customer, and store the scores</h3>
+          <dl class="io"><div><dt>In</dt><dd>A saved tree and all customer–product pairs in its category</dd></div><div><dt>Out</dt><dd>Rows in the likelihood table</dd></div><div><dt>Built by</dt><dd><span class="who w-mine">Me</span></dd></div></dl>
+          <p>The likelihood API loads the tree and its encoders, scores every pair, and writes the results to PostgreSQL in a background thread, so the request returns at once. Each row holds the customer, product, predicted label, likelihood, category, model ID, timestamps, and the model’s feature importances above 0.01, kept for the explanation step.</p>
+        </section>
 
-        <h3>6. Explain one recommendation <span class="who w-mine">My code</span></h3>
-        <p>When staff open a recommendation, the explanation agent receives the likelihood, the predicted label, those feature importances, the customer’s own values for the same features, and what each feature and the product category mean. It writes three to five sentences on why this customer does or does not fit this product, and a one-sentence summary for the list view (screen 9).</p>
+        <section class="stage" id="stage-6">
+          <h3><span class="sn">6</span> Explain one recommendation</h3>
+          <dl class="io"><div><dt>In</dt><dd>One row of the likelihood table, the customer’s values, field meanings</dd></div><div><dt>Out</dt><dd>Three to five sentences, and a one-line summary</dd></div><div><dt>Built by</dt><dd><span class="who w-mine">Me</span></dd></div></dl>
+          <p>The explanation agent is given the likelihood and predicted label, the stored feature importances, this customer’s values for those features, and what each field and the product category mean. It writes why this customer does or does not fit this product, plus one sentence for the list view.</p>
+        </section>
+        <figure class="shots wide"><ol><li><a href="../resources/img/projects/tcb-10.jpg"><img src="../resources/img/projects/tcb-10.jpg" alt="Demo screen: One customer and one product: likelihood, summary and reason. 100% comes from mock data." loading="lazy"></a><span>One customer and one product: likelihood, summary and reason. 100% comes from mock data.</span></li></ol></figure>
 
-        <h2>System architecture</h2>
-        <p>Everything runs in one Python service that the web app calls. Each agent is a small LangGraph graph behind its own route, and each streams its progress back to the screen. The data-preparation side and the modelling side share one data layer; in the demo they ran as separate steps rather than one automatic chain.</p>
+        <h2>How it runs</h2>
+        <p>One Python service (FastAPI) holds every stage as its own route; each agent is a small LangGraph graph, and each streams its progress to the web app. The service skeleton started from an open-source template [5]; Anh Dinh Nguyen set up deployment, a GitHub Actions job that updates the server over SSH. Select a part to see who built it and what it connects to.</p>
         <figure class="arch wide" id="arch">
   <div class="ar-grid">
     <div class="ar-col"><span class="ar-h">Staff</span><button type="button" class="ar-c o-team" data-k="web" data-l="svc" aria-pressed="false">Web app</button></div>
@@ -115,34 +150,18 @@ function s(k){var on=f.querySelector('.ar-c[data-k="'+k+'"]'),l=(on.dataset.l||"
 b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.k===k?"true":"false");var lk=l.indexOf(x.dataset.k)>=0||(x.dataset.l||"").split(" ").indexOf(k)>=0;x.classList.toggle("lk",lk&&x.dataset.k!==k)});
 p.forEach(function(x){x.hidden=x.dataset.k!==k})}
 b.forEach(function(x){x.addEventListener("click",function(){s(x.dataset.k)})});s("train")})();</script>
-      </article>
 
-      <section class="band">
-        <h2>The demo, screen by screen</h2>
-        <figure class="tour wide" id="tour">
-  <ol class="tour-steps"><li class="tg"><span class="tg-name">Clean the tables</span><ol><li><button type="button" data-i="0" class="w-teammate" aria-pressed="false">Load a table</button></li><li><button type="button" data-i="1" class="w-teammate" aria-pressed="false">Read the schema</button></li><li><button type="button" data-i="2" class="w-teammate" aria-pressed="false">Say how to fix it</button></li><li><button type="button" data-i="3" class="w-teammate" aria-pressed="false">Generate cleaning code</button></li><li><button type="button" data-i="4" class="w-teammate" aria-pressed="false">Profile the result</button></li></ol></li><li class="tg"><span class="tg-name">Model one category</span><ol><li><button type="button" data-i="5" class="w-mine" aria-pressed="false">Propose features</button></li><li><button type="button" data-i="6" class="w-mine" aria-pressed="false">Revise in chat</button></li><li><button type="button" data-i="7" class="w-mine" aria-pressed="false">Train and evaluate</button></li></ol></li><li class="tg"><span class="tg-name">Explain</span><ol><li><button type="button" data-i="8" class="w-mine" aria-pressed="false">Explain one recommendation</button></li></ol></li></ol>
-  <div class="tour-view"><div class="tour-slide" data-i="0" hidden><a href="../resources/img/projects/tcb-2.jpg"><img src="../resources/img/projects/tcb-2.jpg" alt="Load a table: screen from the team’s demo" loading="lazy"></a><p><span class="who w-teammate">Teammate’s agent</span> The ETL service loads a bank table, here mock ATM transactions, and shows the raw rows, with their wrong types and odd values.</p></div><div class="tour-slide" data-i="1" hidden><a href="../resources/img/projects/tcb-3.jpg"><img src="../resources/img/projects/tcb-3.jpg" alt="Read the schema: screen from the team’s demo" loading="lazy"></a><p><span class="who w-teammate">Teammate’s agent</span> A schema-analysis agent describes each table and column, and infers each column’s real type and its problems.</p></div><div class="tour-slide" data-i="2" hidden><a href="../resources/img/projects/tcb-4.jpg"><img src="../resources/img/projects/tcb-4.jpg" alt="Say how to fix it: screen from the team’s demo" loading="lazy"></a><p><span class="who w-teammate">Teammate’s agent</span> For a problem column, staff describe the fix in plain words, for example “only true or false”.</p></div><div class="tour-slide" data-i="3" hidden><a href="../resources/img/projects/tcb-5.jpg"><img src="../resources/img/projects/tcb-5.jpg" alt="Generate cleaning code: screen from the team’s demo" loading="lazy"></a><p><span class="who w-teammate">Teammate’s agent</span> A second agent writes step-by-step pandas code for that column, and the service runs it on the table.</p></div><div class="tour-slide" data-i="4" hidden><a href="../resources/img/projects/tcb-6.jpg"><img src="../resources/img/projects/tcb-6.jpg" alt="Profile the result: screen from the team’s demo" loading="lazy"></a><p><span class="who w-teammate">Teammate’s agent</span> The cleaned column is profiled: row count, unique values and type.</p></div><div class="tour-slide" data-i="5" hidden><a href="../resources/img/projects/tcb-7.jpg"><img src="../resources/img/projects/tcb-7.jpg" alt="Propose features: screen from the team’s demo" loading="lazy"></a><p><span class="who w-mine">My agent</span> For a product category, here debit cards, the feature-selection agent reads the product table and 71 customer, product and usage fields, and proposes a short list with a reason for each.</p></div><div class="tour-slide" data-i="6" hidden><a href="../resources/img/projects/tcb-8.jpg"><img src="../resources/img/projects/tcb-8.jpg" alt="Revise in chat: screen from the team’s demo" loading="lazy"></a><p><span class="who w-mine">My agent</span> Staff push back, here asking to drop age and income tier, and the agent revises the list.</p></div><div class="tour-slide" data-i="7" hidden><a href="../resources/img/projects/tcb-9.jpg"><img src="../resources/img/projects/tcb-9.jpg" alt="Train and evaluate: screen from the team’s demo" loading="lazy"></a><p><span class="who w-mine">My agent</span> The training agent fits one decision tree for the category and reports its scores. The data is mock, so the scores show that the flow works, not how well it predicts.</p></div><div class="tour-slide" data-i="8" hidden><a href="../resources/img/projects/tcb-10.jpg"><img src="../resources/img/projects/tcb-10.jpg" alt="Explain one recommendation: screen from the team’s demo" loading="lazy"></a><p><span class="who w-mine">My agent</span> For one customer and one product: the stored likelihood, a one-line summary and a longer reason built from the model’s most important features and the customer’s values. The 100% comes from mock data. The reason also mentions marital status, which is exactly why a bias check would be needed before real use.</p></div>
-    <div class="tour-nav"><button type="button" class="prev" aria-label="Previous screen">Previous</button><span class="count"></span><button type="button" class="next" aria-label="Next screen">Next</button></div>
-  </div>
-  <figcaption>Nine screens from the demo, in the order staff would use it. The web app was built by teammates; the labels say whose agent does the work behind each screen.</figcaption>
-</figure>
-<script>(function(){var f=document.getElementById("tour");var b=f.querySelectorAll(".tour-steps button"),s=f.querySelectorAll(".tour-slide"),c=f.querySelector(".count"),n=s.length,cur=0;
-function go(i){cur=(i+n)%n;b.forEach(function(x){x.setAttribute("aria-pressed",+x.dataset.i===cur?"true":"false")});s.forEach(function(x){x.hidden=+x.dataset.i!==cur});c.textContent=(cur+1)+" of "+n}
-b.forEach(function(x){x.addEventListener("click",function(){go(+x.dataset.i)})});f.querySelector(".prev").addEventListener("click",function(){go(cur-1)});f.querySelector(".next").addEventListener("click",function(){go(cur+1)});
-f.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});go(0)})();</script>
-      </section>
-
-      <article class="article">
-        <h2>Results, limitations and improvements</h2>
-        <p>The whole flow works end to end on mock data: clean the tables, choose features in chat, train a category’s tree, store a likelihood for every customer and product, and explain any one of them, with every step’s output on screen. It won Second Prize. It does not show how well the models predict real customers, or whether they treat customer groups fairly; screen 9’s reason even mentions marital status.</p>
+        <h2>Results, and the road to production</h2>
+        <p>The whole journey works on mock data: profile and clean raw tables, choose features in chat, train a category’s tree, store a likelihood for every customer and product, and explain any one of them, with each stage’s output on screen. It won Second Prize. It does not show how well the models predict real customers, or whether they treat customer groups fairly; screen 9’s reason even mentions marital status.</p>
         <table class="limits">
-          <thead><tr><th>Limitation</th><th>Improvement</th></tr></thead>
+          <thead><tr><th>In the demo</th><th>Next, for production</th></tr></thead>
           <tbody>
-            <tr><td>The reason uses the model’s overall feature importances, which are the same for every customer.</td><td>Explain with each customer’s own path through the tree, as in the figure above, or with SHAP values.</td></tr>
-            <tr><td>The 80/20 split is over customer–product rows, so one customer can be in both training and test data, which flatters the scores.</td><td>Split by customer, and by time once there is real history.</td></tr>
-            <tr><td>A depth-5 tree gives at most 32 distinct likelihoods, and they are not calibrated.</td><td>Gradient boosting with calibrated probabilities, keeping the tree as an explainable baseline.</td></tr>
-            <tr><td>Two bugs: ROC AUC is computed on predicted labels, not probabilities, and the prompt for the tree summary describes the two classes the wrong way round.</td><td>Compute AUC on the likelihoods; swap the class descriptions.</td></tr>
-            <tr><td>Generated cleaning code runs inside the service process, without a sandbox.</td><td>Run it in an isolated sandbox, and have staff approve it first.</td></tr>
+            <tr><td>Stages run one at a time, and modelling reads a prepared mock table.</td><td>Chain them into a scheduled pipeline: cleaned tables feed the customer × product table, and scores refresh on a schedule.</td></tr>
+            <tr><td>Generated cleaning code runs inside the service, and the quality score is fixed.</td><td>Run code in a sandbox after a person approves it, and add real data-quality checks between stages.</td></tr>
+            <tr><td>The 80/20 split is over customer–product rows, so one customer can be in both training and test data.</td><td>Split by customer, and by time once there is real history.</td></tr>
+            <tr><td>A depth-5 tree gives at most 32 distinct, uncalibrated likelihoods.</td><td>Gradient boosting with calibrated probabilities, keeping the tree as an explainable baseline.</td></tr>
+            <tr><td>Explanations use the model’s overall feature importances, the same for every customer.</td><td>Use each customer’s own path through the tree, or SHAP values.</td></tr>
+            <tr><td>Two bugs: AUC is computed on labels, and the tree-summary prompt swaps the two classes.</td><td>Fix both, then monitor scores and input drift, and check fairness across customer groups.</td></tr>
           </tbody>
         </table>
 

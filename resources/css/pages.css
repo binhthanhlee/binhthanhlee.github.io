@@ -354,3 +354,19 @@
 .limits td { vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); line-height: 1.5; width: 50%; }
 .limits td:last-child { padding-left: 12px; border-left: 3px solid var(--acc); }
 @media (max-width: 600px) { .limits thead { display: none; } .limits td { display: block; width: auto; border-bottom: 0; } .limits tr { display: block; border-bottom: 1px solid var(--rule); padding: 6px 0; } .limits td:last-child { margin-bottom: 6px; } }
+/* Bank: headline and pipeline */
+.pg-bank .bank-h1 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 650; color: var(--ink); margin: 0 0 16px; max-width: 19em; }
+.bank-q { font-size: 18px; line-height: 1.5; color: var(--ink-2); border-left: 4px solid var(--acc); padding-left: 14px; margin: 0 0 26px; max-width: 46em; }
+.pipe { list-style: none; padding: 0; margin: 20px 0 8px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; counter-reset: p; }
+.pipe li { position: relative; margin: 0; padding: 12px; border-radius: 6px; border: 1.5px solid var(--acc); font-family: var(--sans) !important; font-size: 14.5px !important; line-height: 1.3 !important; }
+.pipe li.o-me { background: var(--acc); color: var(--paper); }
+.pipe li.o-anhme { background: var(--acc-t); }
+.pipe li b { display: block; }
+.pipe li span { font-size: 12.5px; opacity: .85; }
+.pipe li + li::before { content: "→"; position: absolute; left: -13px; top: 50%; transform: translateY(-50%); color: var(--ink-2); font-size: 13px; }
+.pipe-key { font-family: var(--sans) !important; font-size: 13px !important; color: var(--ink-2); display: flex; gap: 16px; margin: 0 0 18px !important; }
+.pipe-key span::before { content: ""; display: inline-block; width: 13px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid var(--acc); }
+.pipe-key .o-me::before { background: var(--acc); }
+.pipe-key .o-anhme::before { background: var(--acc-t); }
+.pg-bank .article h3 .who { vertical-align: 3px; margin-left: 8px; }
+@media (max-width: 900px) { .pipe { grid-template-columns: 1fr 1fr; } .pipe li + li::before { display: none; } }

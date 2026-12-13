@@ -415,3 +415,13 @@
 .shots { display: block !important; }
 .shots ol { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 @media (max-width: 700px) { .shots ol { grid-template-columns: 1fr !important; } }
+.jp.o-team a { background: var(--paper); border-style: solid; border-color: var(--ink-3); }
+.jkey .k-team::before { background: var(--paper); border-color: var(--ink-3); }
+.pg-hosp .canvas2 { margin: 6px 0 22px; }
+.pg-hosp .bank-h1 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 650; color: var(--ink); margin: 0 0 16px; max-width: 19em; }
+.rt { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 14px; }
+.rt th { text-align: left; font-size: 13px; color: var(--ink-2); padding: 0 12px 8px 0; border-bottom: 1px solid var(--ink); }
+.rt td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.rt td:first-child { white-space: nowrap; font-weight: 600; }
+.rt td:last-child { color: var(--ink-2); font-size: 14px; }
+@media (max-width: 600px) { .rt thead { display: none; } .rt td { display: block; padding: 2px 0; border: 0; } .rt tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); } .rt td:first-child { white-space: normal; } }

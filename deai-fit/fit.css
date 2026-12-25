@@ -105,3 +105,33 @@
   .ct tbody th { grid-column: 1; } .c-kind { grid-column: 2; grid-row: 1; } .c-from, .c-gain { grid-column: 1 / -1; }
   .work li b { min-width: 0; display: block; }
 }
+
+/* v3: short answers, gaps, folded table */
+.short { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0 8px; }
+.short a { display:block; padding:16px 18px; border:1px solid var(--rule); border-radius:6px; background:var(--surface); color:inherit; text-decoration:none; }
+.short a:hover { border-color:var(--ink-3); }
+.short a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.short b { display:block; font-size:15px; margin-bottom:6px; color:var(--ink); }
+.short span { display:block; font-size:14.5px; line-height:1.5; color:var(--ink-2); }
+.gaps { display:grid; grid-template-columns:repeat(2,1fr); gap:28px 36px; }
+.gap { border-top:2px solid var(--ink); padding-top:12px; }
+.gap .gn { margin:0; font-size:13px; color:var(--ink-3); }
+.gap h3 { margin:2px 0 10px; font-size:18px; }
+.gap dl { margin:0 0 12px; display:grid; grid-template-columns:72px 1fr; gap:6px 10px; font-size:14.5px; line-height:1.5; }
+.gap dt { color:var(--ink-3); font-weight:600; }
+.gap dd { margin:0; color:var(--ink-2); }
+.gc { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.gc li { font-size:12.5px; font-weight:600; padding:4px 8px; background:var(--rule-2, #EEF0F3); border-left:3px solid var(--acc, #4A6FA5); }
+.gc li.s-ulb, .th-from li.s-ulb { --acc:#2E5A88; } .gc li.s-upc, .th-from li.s-upc { --acc:#2F7D6B; } .gc li.s-tuw, .th-from li.s-tuw { --acc:#B07A2A; }
+.el { font-size:11.5px; font-weight:500; color:var(--ink-3); border:1px solid var(--rule); border-radius:3px; padding:0 5px; margin-left:4px; vertical-align:2px; }
+.none { color:var(--ink-3); }
+.note { font-size:13.5px; color:var(--ink-3); margin:12px 0 0; }
+.allc { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:4px 0; }
+.allc > summary { cursor:pointer; padding:14px 0; list-style:none; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; }
+.allc > summary::-webkit-details-marker { display:none; }
+.allc > summary::before { content:"+"; font-weight:600; width:14px; color:var(--ink-3); }
+.allc[open] > summary::before { content:"−"; }
+.allc .sh { font-size:19px; font-weight:600; color:var(--ink); }
+.allc .sm { font-size:14px; color:var(--ink-3); }
+.allc[open] { padding-bottom:20px; }
+@media (max-width: 860px) { .short, .gaps { grid-template-columns:1fr; } }

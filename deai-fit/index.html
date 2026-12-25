@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"){t="light"}r.setAttribute("data-theme",t);document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".theme-toggle");function sw(){var d=r.getAttribute("data-theme")==="dark";document.querySelectorAll("img[data-dark]").forEach(function(i){if(!i.dataset.light)i.dataset.light=i.getAttribute("src");var n=d?i.dataset.dark:i.dataset.light;if(i.getAttribute("src")!==n)i.setAttribute("src",n)});if(b){b.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");b.setAttribute("aria-pressed",d?"true":"false")}}sw();if(b)b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sw()})})})();</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../resources/img/icon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../resources/img/icon/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../resources/img/icon/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why DEAI – Binh Thanh Le</title>
+  <meta name="description" content="How my experience meets the DEAI curriculum, and where it leads." />
+  <meta name="author" content="Binh Thanh Le" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../resources/css/site.css?v=20261212a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="fit.css?v=1" />
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../">Binh Thanh Le</a>
+      <nav aria-label="Main"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/">Projects</a><a href="../writing/">Writing</a><a href="../cv/">CV</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" title="Light or dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap fit">
+  <header class="fit-head">
+    <p class="crumb">Binh Thanh Le, applicant for the Erasmus Mundus Joint Master in Data Engineering and AI, September 2027</p>
+    <h1>Why DEAI</h1>
+    <p class="fit-lede">I build credit-risk models at a digital bank. I learned data engineering by necessity; DEAI would teach it by design. This page shows how my work so far meets the curriculum, what it leaves out, and where it leads.</p>
+  </header>
+
+  <section class="fit-sec">
+    <h2>My work, mapped to the courses</h2>
+    <p class="fit-hint">Select a piece of my work to see the courses it connects to, and why.</p>
+    <div class="map" id="map">
+  <svg class="m-lines" aria-hidden="true"></svg>
+  <ol class="m-left"><li><button type="button" class="m-exp" data-e="e1" aria-pressed="false"><span class="m-where">Cake by VPBank, 2025–now</span><b>Six credit-scoring models</b><span class="m-what">From credit-bureau records and alternative data: telecom and bank transactions.</span></button></li><li><button type="button" class="m-exp" data-e="e2" aria-pressed="false"><span class="m-where">Cake by VPBank</span><b>Feature store, AutoML and data marts</b><span class="m-what">BigQuery, dbt and Airflow; features scattered across data marts.</span></button></li><li><button type="button" class="m-exp" data-e="e3" aria-pressed="false"><span class="m-where">Cake by VPBank</span><b>Personal data under strict controls</b><span class="m-what">Access-controlled data marts for the data my models use.</span></button></li><li><button type="button" class="m-exp" data-e="e4" aria-pressed="false"><span class="m-where">Cake by VPBank</span><b>Graph features from telecom data</b><span class="m-what">Built into gradient-boosted models; they improved performance.</span></button></li><li><button type="button" class="m-exp" data-e="e5" aria-pressed="false"><span class="m-where">Coc Coc, 2024–2025</span><b>Ad search at scale</b><span class="m-what">30 million ads, 7 million requests a day, about 30 ms.</span></button></li><li><button type="button" class="m-exp" data-e="e6" aria-pressed="false"><span class="m-where">UPP and hackathons, 2022–2025</span><b>LLM retrieval and agents</b><span class="m-what">Hybrid retrieval for RAG (MRR 0.95); agent pipelines that clean data and explain decisions.</span></button></li><li><button type="button" class="m-exp" data-e="e7" aria-pressed="false"><span class="m-where">FPT University, 2024</span><b>Research in NLP</b><span class="m-what">Pointer network for Vietnamese spelling correction, ICAISC 2024.</span></button></li></ol>
+  <ol class="m-right"><li class="m-sem s-ulb"><p class="m-semh"><b>ULB</b> <span>Semester 1, Brussels</span></p><ul><li class="m-course" data-c="adb"><span>Advanced Databases</span><em class="m-why"></em></li><li class="m-course" data-c="dbsa"><span>Database Systems Architecture</span><em class="m-why"></em></li><li class="m-course" data-c="dw"><span>Data Warehouses</span><em class="m-why"></em></li><li class="m-course" data-c="wm"><span>Management of Data Science and Business Workflows</span><em class="m-why"></em></li><li class="m-course" data-c="dm"><span>Data Mining</span><em class="m-why"></em></li></ul></li><li class="m-sem s-upc"><p class="m-semh"><b>UPC</b> <span>Semester 2, Barcelona</span></p><ul><li class="m-course" data-c="bdm"><span>Big Data Management</span><em class="m-why"></em></li><li class="m-course" data-c="sdm"><span>Semantic Data Management</span><em class="m-why"></em></li><li class="m-course" data-c="ml"><span>Machine Learning</span><em class="m-why"></em></li><li class="m-course" data-c="hpda"><span>High-Performance Data Analytics</span><em class="m-why"></em></li><li class="m-course" data-c="deais"><span>Data Engineering and AI Seminars</span><em class="m-why"></em></li><li class="m-course" data-c="dde"><span>Debates on Data Ethics</span><em class="m-why"></em></li></ul></li><li class="m-sem s-tuw"><p class="m-semh"><b>TU Wien</b> <span>Semester 3, Vienna: Knowledge-Driven Data Management and Intelligence</span></p><ul><li class="m-course" data-c="gd"><span>Management of Graph Data</span><em class="m-why"></em></li><li class="m-course" data-c="gai"><span>Graph AI</span><em class="m-why"></em></li><li class="m-course" data-c="sym"><span>Declarative Knowledge and Symbolic AI</span><em class="m-why"></em></li><li class="m-course" data-c="aie"><span>AI Ethics</span><em class="m-why"></em></li><li class="m-course" data-c="nlp"><span>Natural Language Processing and Information Extraction</span><em class="m-why"></em></li></ul></li><li class="m-sem s-th"><p class="m-semh"><b>Thesis</b> <span>Semester 4</span></p><ul><li class="m-course" data-c="thesis"><span>Trustworthy credit scoring with financial knowledge graphs</span><em class="m-why"></em></li></ul></li></ol>
+</div>
+<p class="m-key"><span class="k-d">Builds on what I do</span><span class="k-g">Fills a gap</span><span class="k-t">Leads to the thesis</span></p>
+<script>(function(){var L={"e1": [["ml", "d", "More rigorous methods to test whether a model is reliable."], ["dm", "d", "The full mining process behind the models I build."], ["wm", "d", "Fairness and explainability, built into the workflow."], ["aie", "g", "Fairness in automated decisions that affect people’s finances."], ["deais", "d", "A place to share how credit models are built and monitored in a real bank."]], "e2": [["dw", "d", "Dimensional modelling behind the data marts I use every day."], ["dbsa", "d", "Query processing and optimisation inside the engine."], ["bdm", "d", "DataOps and data governance at scale."], ["adb", "d", "Temporal databases, for records that change over time, like balances and limits."]], "e3": [["wm", "g", "Privacy in data science workflows, done by design."], ["bdm", "g", "Data governance, which I learned only on the job."], ["dde", "g", "Arguing the trade-offs of privacy, not only applying rules."]], "e4": [["sdm", "g", "Graph data models: RDF, RDFS and OWL."], ["gd", "g", "Storing and querying knowledge graphs and property graphs."], ["gai", "g", "Learning from the graph directly: embeddings and graph neural networks."], ["sym", "g", "Rules and reasoning, to explain graph-based decisions."], ["thesis", "t", "The question my thesis asks."]], "e5": [["dbsa", "d", "Why a query is fast or slow, below the service layer."], ["hpda", "d", "GPU and distributed computing for analytics at scale."], ["bdm", "d", "Distributed and NoSQL systems for high-volume data."]], "e6": [["nlp", "d", "Information extraction, the step before retrieval and agents."], ["sdm", "g", "Integrating varied data sources, which every agent pipeline needs."]], "e7": [["nlp", "d", "Neural NLP and sequence tagging, the field of my paper."]]};var m=document.getElementById("map"),svg=m.querySelector(".m-lines"),ex=m.querySelectorAll(".m-exp"),cs=m.querySelectorAll(".m-course"),cur="e1";
+function draw(){var r=m.getBoundingClientRect();svg.setAttribute("width",r.width);svg.setAttribute("height",r.height);svg.innerHTML="";
+if(window.innerWidth<860)return;var e=m.querySelector('.m-exp[data-e="'+cur+'"]').getBoundingClientRect();
+(L[cur]||[]).forEach(function(l){var c=m.querySelector('.m-course[data-c="'+l[0]+'"]');if(!c)return;var b=c.getBoundingClientRect();
+var x1=e.right-r.left,y1=e.top+e.height/2-r.top,x2=b.left-r.left-6,y2=b.top+b.height/2-r.top,mx=(x1+x2)/2;
+var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M"+x1+","+y1+" C"+mx+","+y1+" "+mx+","+y2+" "+x2+","+y2);p.setAttribute("class","ln k-"+l[1]);svg.appendChild(p)})}
+function set(k){cur=k;ex.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.e===k?"true":"false")});
+var by={};(L[k]||[]).forEach(function(l){by[l[0]]=l});
+cs.forEach(function(c){var l=by[c.dataset.c];c.className="m-course"+(l?" on k-"+l[1]:"");c.querySelector(".m-why").textContent=l?l[2]:""});draw()}
+ex.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.e)});b.addEventListener("mouseenter",function(){if(window.matchMedia("(hover:hover)").matches)set(b.dataset.e)})});
+window.addEventListener("resize",draw);if(document.fonts)document.fonts.ready.then(draw);set("e1")})();</script>
+  </section>
+
+  <section class="fit-sec">
+    <h2>Three problems I meet at work, and the courses that address them</h2>
+    <div class="probs">
+      <article><h3>Keeping model inputs consistent</h3><p>My features are spread across several data marts, and keeping them consistent between marts is hard.</p><p class="pc"><span class="s-ulb">Data Warehouses</span><span class="s-ulb">Database Systems Architecture</span><span class="s-upc">Big Data Management</span></p></article>
+      <article><h3>Protecting personal data</h3><p>Credit models use sensitive personal data. I want privacy designed in from the start, not only enforced by access rules.</p><p class="pc"><span class="s-ulb">Management of Data Science and Business Workflows</span><span class="s-upc">Big Data Management</span><span class="s-upc">Debates on Data Ethics</span></p></article>
+      <article><h3>Keeping models reliable and fair</h3><p>After deployment, a model must stay stable, explainable and fair across customer groups.</p><p class="pc"><span class="s-ulb">Management of Data Science and Business Workflows</span><span class="s-upc">Machine Learning</span><span class="s-tuw">AI Ethics</span></p></article>
+    </div>
+  </section>
+
+  <section class="fit-sec fit-thesis">
+    <h2>Where it leads: my thesis idea</h2>
+    <div class="th-grid">
+      <div>
+        <h3>Trustworthy credit scoring with financial knowledge graphs</h3>
+        <p>Many adults in Vietnam have little or no credit history, so lenders turn to alternative data. In my work, features built from telecom graphs improved our gradient-boosted models. Learning from the graph directly looks promising, but such models are hard to explain, and banks in Vietnam must be able to explain their credit decisions.</p>
+        <p>I would build a financial knowledge graph from alternative data and compare graph neural networks and knowledge-graph embeddings with gradient-boosted models on four questions:</p>
+        <ol class="th-q"><li><b>Performance</b> on the same data</li><li><b>Explainability</b> through rules derived from the graph</li><li><b>Fairness</b> across customer groups</li><li><b>Stability</b> over time, without frequent retraining</li></ol>
+      </div>
+      <aside class="th-from"><p>Builds on</p><ul><li class="s-tuw">Management of Graph Data</li><li class="s-tuw">Graph AI</li><li class="s-tuw">Declarative Knowledge and Symbolic AI</li><li class="s-tuw">AI Ethics</li></ul></aside>
+    </div>
+  </section>
+
+  <section class="fit-sec fit-after">
+    <h2>After DEAI</h2>
+    <p>I want to work as a data and AI engineer in Vietnam’s financial sector:</p>
+    <ul class="after"><li><b>Data platforms</b> that keep credit features consistent from training to production.</li><li><b>Data governance</b> that protects personal data by design.</li><li><b>Model validation and monitoring</b> that keep lending decisions reliable and fair.</li></ul>
+    <p class="fit-links"><a href="../">Portfolio</a><a href="../research/">Research</a><a href="../projects/">Projects</a><a href="../resources/cv/LeThanhBinh_CV.pdf">CV (PDF)</a><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></p>
+  </section>
+</main>
+  <footer>
+    <div class="wrap">
+      <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+      <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+      <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+      <span>Updated December 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

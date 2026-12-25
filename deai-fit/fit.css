@@ -417,3 +417,19 @@ html.deckmode .sl[hidden] { display:none; }
 html.deckmode .sl.title .sl-in { flex-direction:row; padding:0; }
 html.deckmode .tl-left { flex:1.8; min-width:0; padding:52px 48px 40px 60px; display:flex; flex-direction:column; justify-content:center; }
 html.deckmode .tl-right { flex:1; }
+.gleg { margin-top:12px; padding:10px 14px; border-radius:8px; background:var(--surface); border:1px solid var(--rule); }
+.gleg-h { margin:0 0 6px; font-size:12.5px; font-weight:700; color:var(--ink-3); }
+.gleg ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; }
+.gleg li { display:flex; gap:8px; align-items:flex-start; font-size:13.5px; line-height:1.4; color:var(--ink-2); }
+.gleg li b { color:var(--ink); font-weight:600; }
+.gq-k { flex:none; display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:12px; font-weight:600; }
+.semsl .note { margin-top:6px; }
+@media (max-width: 899px) { .gleg ul { grid-template-columns:1fr; } }
+html.deckmode .semsl .sl-in { padding-top:30px; }
+html.deckmode .semsl .sl-h { margin-bottom:10px; padding-bottom:8px; }
+html.deckmode .semsl .sl-h h2 { font-size:28px; margin:2px 0 2px; }
+html.deckmode .semsl .mx th, html.deckmode .semsl .mx td { padding:7px 10px; }
+html.deckmode .semsl .mx thead th { padding-top:6px; padding-bottom:6px; }
+html.deckmode .semsl .mx-key { margin-bottom:8px; }
+html.deckmode .semsl .gleg { margin-top:10px; padding:8px 14px; }
+html.deckmode .sl-f { padding-top:8px; padding-bottom:14px; }

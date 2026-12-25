@@ -1,17 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"){t="light"}r.setAttribute("data-theme",t);document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".theme-toggle");function sw(){var d=r.getAttribute("data-theme")==="dark";document.querySelectorAll("img[data-dark]").forEach(function(i){if(!i.dataset.light)i.dataset.light=i.getAttribute("src");var n=d?i.dataset.dark:i.dataset.light;if(i.getAttribute("src")!==n)i.setAttribute("src",n)});if(b){b.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");b.setAttribute("aria-pressed",d?"true":"false")}}sw();if(b)b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sw()})})})();</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3LNV66EG8G"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LNV66EG8G');</script>
   <meta charset="UTF-8" />
   <link rel="icon" href="../resources/img/icon/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../resources/img/icon/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="../resources/img/icon/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV – Binh Thanh Le</title>
-  <meta http-equiv="refresh" content="0; url=../resources/cv/LeThanhBinh_CV.pdf" />
-  <link rel="canonical" href="https://binhthanhlee.github.io/resources/cv/LeThanhBinh_CV.pdf" />
-  <meta name="robots" content="noindex" />
+  <meta name="description" content="CV of Binh Thanh Le." />
+  <meta name="author" content="Binh Thanh Le" />
+  <link rel="canonical" href="https://binhthanhlee.github.io/cv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://binhthanhlee.github.io/cv/" />
+  <meta property="og:site_name" content="Binh Thanh Le" />
+  <meta property="og:title" content="CV – Binh Thanh Le" />
+  <meta property="og:description" content="Binh Thanh Le: Senior Data Scientist in credit scoring at Cake by VPBank; CGPA 9.00/10 in AI at FPT University; published at ICAISC 2024. Applying for a master&#x27;s in Data Engineering and AI." />
+  <meta property="og:image" content="https://binhthanhlee.github.io/resources/img/covers/cover-research.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../resources/css/site.css?v=20261226a" />
+  <link rel="stylesheet" href="../resources/css/home.css?v=8" />
 </head>
 <body>
-  <p>Opening the CV. If it doesn't open, <a href="../resources/cv/LeThanhBinh_CV.pdf">download the CV (PDF)</a>.</p>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../">Binh Thanh Le</a>
+      <nav aria-label="Main"><a href="../">Home</a><a href="../research/">Research</a><a href="../projects/">Projects</a><a href="../writing/">Writing</a><a href="./" aria-current="page">CV</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" title="Light or dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap pf-cvpage">
+  <section class="pf-cvhead">
+    <h1>CV</h1>
+    <p>Binh Thanh Le, Senior Data Scientist at Cake by VPBank, Hanoi. Willing to relocate. <a class="pf-cv" href="../resources/cv/LeThanhBinh_CV.pdf">Download PDF</a></p>
+  </section>
+<section class="sec" id="experience">
+      <h2 class="label">Experience</h2>
+      <div class="body">
+        <article class="entry">
+          <span class="when">Jun 2025 – present</span>
+          <div>
+            <img class="logo" src="../resources/logo/logo-cake.png" alt="Cake by VPBank" width="160" height="84">
+            <h3>Senior Data Scientist, Credit Scoring</h3>
+            <p class="where"><a href="https://cake.vn">Cake by VPBank</a>, Hanoi · promoted from Data Scientist in Jul 2026</p>
+            <ul>
+              <li>Built <b>6 credit scoring models</b> from credit bureau and alternative data (transactions, telco, postal).</li>
+              <li>Cut the credit card <b>roll rate by 30%</b> at a stable approval rate; raised Paylater spending by <b>10%</b> at a stable bad rate.</li>
+              <li>Built the bank's <b>feature store</b>, <b>AutoML</b> system and access-controlled data marts (BigQuery, dbt, Airflow).</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <span class="when">Apr 2024 – May 2025</span>
+          <div>
+            <img class="logo" src="../resources/logo/logo-coccoc.png" alt="Coc Coc" width="160" height="160">
+            <h3>Data Scientist, Search and Advertising</h3>
+            <p class="where"><a href="https://coccoc.com/en">Coc Coc</a> (Vietnamese search engine and browser), Hanoi</p>
+            <ul>
+              <li>Raised shopping-ad search accuracy <b>from 65% to 85%</b> with embedding retrieval and ranking.</li>
+              <li>Built a search service over <b>30 million ads</b>: <b>7 million requests a day</b> at about 30 ms (95th percentile).</li>
+              <li><b>Doubled</b> the click-through rate of new-tab ads with browser-history recommendations.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <span class="when">Dec 2022 – Mar 2024</span>
+          <div>
+            <h3>Data Scientist, LLM Applications</h3>
+            <p class="where"><a href="https://www.upp-technology.com/en/">UPP Global Technology JSC</a>, Hanoi · full-time, during my studies</p>
+            <ul>
+              <li>Built hybrid document retrieval for a RAG system, reaching a <b>mean reciprocal rank of 0.95</b>.</li>
+              <li>Built a Mistral-based assistant that fixes Salesforce bugs, and a multi-agent healthcare chatbot in Korean.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+<section class="sec" id="education">
+      <h2 class="label">Education</h2>
+      <div class="body">
+        <article class="entry">
+          <span class="when">Oct 2020 – Apr 2024</span>
+          <div>
+            <h3><a href="https://daihoc.fpt.edu.vn/en/">FPT University</a>, Hanoi</h3>
+            <p class="where">Bachelor in Information Technology, specialisation in Artificial Intelligence · 145 credits (198 ECTS), taught in English and Vietnamese</p>
+            <div class="facts-inline">
+              <div><b>9.00/10</b><span>CGPA</span></div>
+              <div><b>Excellent</b><span>highest degree class</span></div>
+              <div><b>9.9/10</b><span>thesis grade</span></div>
+              <div><b>Full</b><span>tuition scholarship</span></div>
+            </div>
+            <p class="line"><b>Thesis:</b> <a href="../research/"><em>Handling OOV Problem in Vietnamese Spelling Error Correction</em></a> · supervised by Assoc. Prof. Phan Duy Hung · published at ICAISC 2024</p>
+            <p class="line"><b>Selected coursework:</b> Artificial Intelligence, Machine Learning, Deep Learning, Big Data, Data Mining, Introduction to Databases, Data Structures and Algorithms, Statistics and Probability, Discrete Mathematics, Ethics in IT</p>
+          </div>
+        </article>
+      </div>
+    </section>
+<section class="sec" id="publications">
+      <h2 class="label">Publications</h2>
+      <div class="body">
+        <article class="entry pubentry">
+          <span class="when">2024</span>
+          <div>
+            <h3><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Utilizing Pointer Generator Network for Vietnamese Spelling Error Correction</a></h3>
+            <p class="authors">Nguyen Ba Chuan, <u>Le Thanh Binh</u> (me), Phan Duy Hung</p>
+            <p class="where">ICAISC 2024 · Springer LNCS (Scopus-indexed)</p>
+            <p class="claim">A copy mechanism lets the model keep words it has never seen. Over our BPE baseline on the same data, the copy path with punctuation handling raised error-detection F1 from <b>55.7 to 71.8</b> and precision from 57.1 to 90.0.</p>
+            <figure><a href="../research/"><img src="../resources/img/research/detection-prf.png" data-dark="../resources/img/research/detection-prf-dark.png" alt="Precision, recall and F1 for error detection: the pointer model reaches precision 90.0 and F1 71.8" width="1536" height="576" loading="lazy"></a></figure>
+            <p class="where">My role: error generator and data preparation, adapting and training the model, experiments, paper writing.</p>
+            <div class="links"><a href="../research/">Read the method and results</a><a href="https://doi.org/10.1007/978-3-031-84353-2_3">Paper</a><a href="https://github.com/binhthanhlee/Pointer-Network">Code</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+<section class="sec" id="honours">
+      <h2 class="label">Honours and awards</h2>
+      <div class="body">
+        <ul class="dlist">
+          <li><span class="when">2025</span><span><b>Second Prize, Hack &lt;CX&gt; Together 2025</b><span class="d">Banking hackathon by BK Fintech, HUST × Techcombank; 106 registered teams. <a href="https://fintech.hust.edu.vn/news/final-round-hack-cx-together-2025#:~:text=Second%20Prize%20%E2%80%93%20BHDL%20(FPT%20University)">Official results</a></span></span></li>
+          <li><span class="when">2024</span><span><b>Runner-up, NRC × FPT Hackathon 2024</b><span class="d">AI pipeline for hospital data</span></span></li>
+          <li><span class="when">2021 – 2024</span><span><b>Full-tuition scholarship</b><span class="d">For the entire bachelor's degree, FPT University</span></span></li>
+          <li><span class="when">2022</span><span><b>Second Prize (Division B), F Talent Code 2022</b><span class="d">FPT University programming contest</span></span></li>
+          <li><span class="when">2021</span><span><b>Highest-scoring student of the semester</b><span class="d">Fall 2021, FPT University</span></span></li>
+        </ul>
+      </div>
+    </section>
+<section class="sec" id="skills">
+      <h2 class="label">Skills and languages</h2>
+      <div class="body">
+        <dl class="kv">
+          <dt>Domain</dt><dd>Credit scoring, alternative data, search and recommendation, LLMs and retrieval</dd>
+          <dt>Machine learning</dt><dd>Python, PyTorch, scikit-learn, Transformers, LangChain, LangGraph</dd>
+          <dt>Data engineering</dt><dd>SQL, BigQuery, dbt, Airflow, PostgreSQL, Milvus</dd>
+          <dt>MLOps</dt><dd>MLflow, Docker, Kubernetes, FastAPI, Git</dd>
+          <dt>Languages</dt><dd>Vietnamese (native); English: IELTS Academic 7.0, CEFR C1 (December 2026)</dd>
+        </dl>
+      </div>
+    </section>
+</main>
+  <footer>
+    <div class="wrap">
+      <span><a href="mailto:binhlethanhfptu@gmail.com">binhlethanhfptu@gmail.com</a></span>
+      <span><a href="https://www.linkedin.com/in/binhthanhlee/">LinkedIn</a></span>
+      <span><a href="https://github.com/binhthanhlee">GitHub</a></span>
+      <span>Updated December 2026</span>
+    </div>
+  </footer>
 </body>
 </html>

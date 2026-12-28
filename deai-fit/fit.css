@@ -559,3 +559,4 @@ html.deckmode .dk-theme:focus-visible { outline:2px solid #7FA6D6; outline-offse
 .lg-fpt { height:30px; padding:5px 10px; }
 .tl-right img.lg-fpt { width:auto; height:30px; border:0; border-radius:6px; object-fit:contain; margin:0; padding:6px 10px; background:#fff; }
 .tl-right img.lg-fpt { height:44px; padding:6px 12px; }
+.tl-right img.lg-fpt { height:52px; padding:6px 12px; }

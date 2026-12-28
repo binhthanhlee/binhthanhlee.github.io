@@ -555,3 +555,7 @@ html.deckmode .dk-theme:focus-visible { outline:2px solid #7FA6D6; outline-offse
 [data-theme="dark"] .dk-theme .i-sun, [data-theme="dark"] .dk-theme .t-d { display:inline; }
 [data-theme="dark"] .dk-theme .i-moon, [data-theme="dark"] .dk-theme .t-l { display:none; }
 @media print { .dk-theme { display:none !important; } }
+.lg-deai, .lg-deai-ty { background:#fff; border-radius:8px; padding:4px; box-sizing:content-box; }
+.lg-fpt { height:30px; padding:5px 10px; }
+.tl-right img.lg-fpt { width:auto; height:30px; border:0; border-radius:6px; object-fit:contain; margin:0; padding:6px 10px; background:#fff; }
+.tl-right img.lg-fpt { height:44px; padding:6px 12px; }
